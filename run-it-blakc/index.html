@@ -286,18 +286,20 @@ section>.wrap{position:relative;z-index:1}
 @keyframes spc{to{transform:translateX(calc(-50% - 17px))}}
 .sp-c{flex:none;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;text-align:center;text-decoration:none;border:3px dashed #3a4a41;color:var(--g);font:800 12px/1.35 var(--b);letter-spacing:.16em;text-transform:uppercase;transition:transform .2s}
 .sp-c:hover{transform:scale(1.07)}
-.sp-c.on{background:var(--cr);border:4px solid var(--g);overflow:hidden}
+.sp-c.on{background:var(--cr);border:0;overflow:hidden}
+.sp-row{display:flex;flex-wrap:wrap;gap:34px;margin-top:30px}
 .sp-c.on img{width:100%;height:100%;object-fit:contain;padding:14px}
-@media(max-width:860px){.sp-c{width:110px;height:110px;font-size:10px}.sp-track{gap:22px}}
+@media(max-width:860px){.sp-c{width:calc(50% - 10px);height:auto;aspect-ratio:1;max-width:150px;font-size:10px}.sp-row{gap:20px;justify-content:center}}
 
 .runsgrid{display:grid;grid-template-columns:280px 1fr;gap:44px;align-items:start}
-.flagcol{position:sticky;top:84px}
+.flagcol{position:relative;align-self:stretch}
+.flagcol:after{content:"";position:absolute;left:20px;top:630px;bottom:-96px;width:6px;background:linear-gradient(90deg,#666,#e6e6e6 50%,#555)}
 #flagcv{width:280px;height:640px;display:block}
 .mis h2 em{font-style:normal;color:#fff;text-shadow:4px 4px 0 var(--k)}
 .pill>div{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center}
 .pill svg{width:50px;height:50px;stroke:var(--g);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:860px){.runsgrid{grid-template-columns:1fr;gap:10px}.flagcol{position:static}#flagcv{width:150px;height:343px}.first{grid-template-columns:1fr}}
-@media(min-width:861px) and (max-width:1100px){.runsgrid{grid-template-columns:200px 1fr;gap:28px}#flagcv{width:200px;height:457px}}
+@media(max-width:860px){.runsgrid{grid-template-columns:1fr;gap:10px}.flagcol:after{display:none}#flagcv{width:150px;height:343px}.first{grid-template-columns:1fr}}
+@media(min-width:861px) and (max-width:1100px){.runsgrid{grid-template-columns:200px 1fr;gap:28px}#flagcv{width:200px;height:457px}.flagcol:after{left:14px;top:450px;width:4px}}
 
 footer{padding:70px 0 50px;text-align:center}
 footer img{width:260px;margin:0 auto 22px}
@@ -380,7 +382,7 @@ section{padding:70px 0}
   <div class="wrap">
     <div class="top"><h2>Our Sponsors</h2><a class="btn alt" href="#sponsors">Become a Sponsor</a></div>
   </div>
-  <div class="sp-car"><div class="sp-track"><a class="sp-c on" target="_blank" rel="noopener" href="https://www.rubyjeansjuicery.com" title="Ruby Jean's Juicery"><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"></a><a class="sp-c" href="#sponsors">Your<br>brand<br>here</a><a class="sp-c on" target="_blank" rel="noopener" href="https://www.rubyjeansjuicery.com" title="Ruby Jean's Juicery"><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"></a><a class="sp-c" href="#sponsors">Your<br>brand<br>here</a><a class="sp-c on" target="_blank" rel="noopener" href="https://www.rubyjeansjuicery.com" title="Ruby Jean's Juicery"><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"></a><a class="sp-c" href="#sponsors">Your<br>brand<br>here</a><a class="sp-c on" target="_blank" rel="noopener" href="https://www.rubyjeansjuicery.com" title="Ruby Jean's Juicery"><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"></a><a class="sp-c" href="#sponsors">Your<br>brand<br>here</a><a class="sp-c on" target="_blank" rel="noopener" href="https://www.rubyjeansjuicery.com" title="Ruby Jean's Juicery"><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"></a><a class="sp-c" href="#sponsors">Your<br>brand<br>here</a><a class="sp-c on" target="_blank" rel="noopener" href="https://www.rubyjeansjuicery.com" title="Ruby Jean's Juicery"><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"></a><a class="sp-c" href="#sponsors">Your<br>brand<br>here</a><a class="sp-c on" target="_blank" rel="noopener" href="https://www.rubyjeansjuicery.com" title="Ruby Jean's Juicery"><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"></a><a class="sp-c" href="#sponsors">Your<br>brand<br>here</a><a class="sp-c on" target="_blank" rel="noopener" href="https://www.rubyjeansjuicery.com" title="Ruby Jean's Juicery"><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"></a><a class="sp-c" href="#sponsors">Your<br>brand<br>here</a></div></div>
+  <div class="wrap"><div class="sp-row"><a class="sp-c on" target="_blank" rel="noopener" href="https://www.rubyjeansjuicery.com" title="Ruby Jean's Juicery"><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"></a><a class="sp-c" href="#sponsors">Your<br>brand<br>here</a><a class="sp-c" href="#sponsors">Your<br>brand<br>here</a><a class="sp-c" href="#sponsors">Your<br>brand<br>here</a></div></div>
 </section>
 
 <section id="runs" class="on-k">
@@ -647,7 +649,7 @@ const IG_FEED='';
 (()=>{const cv=$('#flagcv');if(!cv)return;const c=cv.getContext('2d'),S=2,TW=220*S,TH=600*S,tex=document.createElement('canvas');tex.width=TW;tex.height=TH;
  const lg=new Image(),qr=new Image();let n=0,on=false,t0=performance.now();lg.onload=qr.onload=()=>{if(++n==2){build();frame()}};lg.src='images/logo-cream.png';qr.src='images/qr-instagram.png';
  function build(){const x=tex.getContext('2d');x.scale(S,S);x.beginPath();x.moveTo(0,0);x.bezierCurveTo(100,-6,220,36,220,180);x.bezierCurveTo(220,400,186,520,164,600);x.lineTo(0,600);x.closePath();
-  const g=x.createLinearGradient(0,0,220,0);g.addColorStop(0,'#1b1b1b');g.addColorStop(.5,'#2b2b2b');g.addColorStop(1,'#151515');x.fillStyle=g;x.fill();x.lineWidth=3;x.strokeStyle='#11F68E';x.stroke();x.save();x.clip();
+  const g=x.createLinearGradient(0,0,220,0);g.addColorStop(0,'#1b1b1b');g.addColorStop(.5,'#2b2b2b');g.addColorStop(1,'#151515');x.fillStyle=g;x.fill();x.lineWidth=2;x.strokeStyle='#3a3a3a';x.stroke();x.save();x.clip();
   const w=400,h=w*lg.naturalHeight/lg.naturalWidth;x.translate(104,250);x.rotate(Math.PI/2);x.drawImage(lg,-w/2,-h/2,w,h);x.restore();
   x.fillStyle='#ECE8DE';x.fillRect(50,486,66,66);x.drawImage(qr,52,488,62,62);x.fillStyle='#ECE8DE';x.font='800 9px Archivo,sans-serif';x.textAlign='center';x.fillText('@RUNITBLAKC',83,566)}
  function frame(){const t=(performance.now()-t0)/1000;c.setTransform(S,0,0,S,0,0);c.clearRect(0,0,280,640);
