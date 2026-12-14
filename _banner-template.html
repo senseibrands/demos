@@ -1,0 +1,17 @@
+<!-- Standard proposal banner. Paste before </body>. Replace {{CLIENT_NAME}}, {{ACCENT}} (hex), {{ACCENT_RGB}} (r,g,b), and the button href. -->
+<div id="sb-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0A0B0F;color:#fff;border-top:5px solid {{ACCENT}};box-shadow:0 -10px 40px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:18px 24px;font-family:Montserrat,system-ui,sans-serif;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px;text-align:left">
+<span style="font:700 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9CDD6">Built for {{CLIENT_NAME}} by <span style="color:{{ACCENT}}">Sensei Brands</span></span>
+<span id="sb-line" style="font:700 26px Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.1;text-wrap:balance">Your site's <span style="color:{{ACCENT}}">already built.</span> Say the word and <span style="color:{{ACCENT}}">it's yours.</span></span>
+</div>
+<a id="sb-btn" href="#" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;background:{{ACCENT}};color:#0A0B0F;font:700 17px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;white-space:nowrap">Make It Mine</a>
+</div>
+<style>
+#sb-bar{animation:sbUp .7s cubic-bezier(.2,.9,.3,1.2) .8s both}
+#sb-btn{transition:background .2s,color .2s,transform .2s;animation:sbPulse 2.4s ease-out 2s infinite}
+#sb-btn:hover{background:#fff!important;color:#0A0B0F!important;transform:translateY(-2px) scale(1.04);animation:none}
+@keyframes sbUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes sbPulse{0%{box-shadow:0 0 0 0 rgba({{ACCENT_RGB}},.75)}70%{box-shadow:0 0 0 18px rgba({{ACCENT_RGB}},0)}100%{box-shadow:0 0 0 0 rgba({{ACCENT_RGB}},0)}}
+@media(prefers-reduced-motion:reduce){#sb-bar,#sb-btn{animation:none}}
+</style>
+<style>body{padding-bottom:100px}@media(max-width:900px){body{padding-bottom:190px}#sb-bar>div{text-align:center!important}#sb-line{font-size:20px!important}}</style>
