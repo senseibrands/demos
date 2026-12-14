@@ -38,8 +38,10 @@ section{padding:96px 0;position:relative}
 .dots{position:absolute;pointer-events:none;background-image:radial-gradient(currentColor 34%,transparent 36%);background-size:14px 14px;-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent 100%);mask-image:radial-gradient(closest-side,#000 20%,transparent 100%)}
 
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 24px;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--g)}
-nav img{height:42px}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:10px 24px;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--g)}
+nav .nr{display:flex;align-items:center;justify-content:flex-end;gap:26px}
+nav .nlogo{grid-column:2}
+nav img{height:46px}
 nav ul{display:flex;gap:26px;list-style:none;font:800 13px var(--b);letter-spacing:.14em;text-transform:uppercase}
 nav ul a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent;transition:.15s}
 nav ul a:hover{color:var(--g);border-color:var(--g)}
@@ -258,18 +260,9 @@ details p{margin-top:14px;max-width:70ch}
 </style></head>
 <body>
 <nav>
-  <a href="index.html#top"><img src="images/logo-cream.png" alt="Run It BlaKC Social Run Club"></a>
-  <ul>
-    <li><a href="index.html#runs">Runs</a></li>
-    <li><a href="index.html#mission">Mission</a></li>
-    <li><a href="index.html#routes">Routes</a></li>
-    <li><a href="index.html#races">Races</a></li>
-    <li><a href="index.html#gallery">Gallery</a></li>
-    <li><a href="index.html#merch">Merch</a></li>
-    <li><a href="index.html#sponsors">Sponsors</a></li>
-    <li><a href="press.html" style="color:var(--g)">Press</a></li>
-  </ul>
-  <a class="btn" href="index.html#join">Join Free</a>
+  <ul><li><a href="index.html#runs">Runs</a></li><li><a href="index.html#mission">Mission</a></li><li><a href="index.html#routes">Routes</a></li><li><a href="index.html#races">Races</a></li><li><a href="index.html#founder">Founder</a></li></ul>
+  <a class="nlogo" href="index.html#top"><img src="images/logo-cream.png" alt="Run It BlaKC Social Run Club"></a>
+  <div class="nr"><ul><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#merch">Merch</a></li><li><a href="index.html#sponsors">Sponsors</a></li><li><a href="press.html" style="color:var(--g)">Press</a></li></ul><a class="btn" href="index.html#join">Join Free</a></div>
 </nav>
 <header class="ph green"><div class="wrap"><span class="eyebrow">Press and blog</span><h1>The word<br>is out</h1><p class="lede" style="font-weight:600">Stories written about Run It BlaKC, plus news straight from the club.</p></div></header>
 <section class="on-k"><div class="wrap"><span class="eyebrow">In the press</span><h2>As seen on</h2><div class="arts"><a class="art rv" target="_blank" rel="noopener" href="https://www.kctv5.com/2024/08/28/kansas-citys-first-black-run-club-is-reshaping-community-narrative-its-movement/"><small>KCTV5 &middot; Aug 28, 2024</small><h3>Kansas City's first Black run club is reshaping the community narrative: 'It's a movement'</h3><p>A TV feature on founder Jai Southall, the club's start and why it matters to Kansas City.</p><b>READ THE STORY &#9654;</b></a><a class="art rv" target="_blank" rel="noopener" href="https://www.visitkc.com/blog/celebrating-black-history-month-2026/"><small>Visit KC &middot; 2026</small><h3>Celebrating Black History Month 2026</h3><p>The city's tourism guide names Run It BlaKC as a group to join and support.</p><b>READ THE STORY &#9654;</b></a><a class="art rv" target="_blank" rel="noopener" href="https://www.axios.com/local/kansas-city/2025/08/12/running-club-guide-kc"><small>Axios Kansas City &middot; Aug 12, 2025</small><h3>Your guide to running clubs in Kansas City</h3><p>Our Tuesday and Saturday runs at Ruby Jean's Juicery, listed in the weekly guide.</p><b>READ THE STORY &#9654;</b></a><a class="art rv" target="_blank" rel="noopener" href="https://kctoday.6amcity.com/fitness/running-clubs-in-kansas-city"><small>KCtoday &middot; City guide</small><h3>Running clubs in Kansas City</h3><p>A roundup of local clubs, with Run It BlaKC featured and our photo up top.</p><b>READ THE STORY &#9654;</b></a><a class="art rv" target="_blank" rel="noopener" href="https://www.runningdiversity.com/blog/ridc-rep-your-run-crew"><small>Running Industry Diversity Coalition &middot; National directory</small><h3>RIDC Run Club Directory: BIPOC-Led Crews Across the U.S.</h3><p>Run It BlaKC represents Kansas City in the national directory of BIPOC-led run crews.</p><b>READ THE STORY &#9654;</b></a></div>
