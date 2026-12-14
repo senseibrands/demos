@@ -8,7 +8,7 @@
 <meta name="description" content="Run It BlaKC is Kansas City's social run club. All faces, all paces. Tuesdays 6PM and Saturdays 8AM at Ruby Jean's Juicery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Montserrat:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik+Dirt&family=Archivo:wght@400;600;800&family=Montserrat:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--g:#11F68E;--k:#0B0B0B;--c:#2C2B2B;--cr:#ECE8DE;--d:'Anton',Impact,sans-serif;--b:'Archivo',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -39,6 +39,10 @@ section{padding:96px 0;position:relative}
 nav{position:fixed;top:0;left:0;right:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:10px 24px;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--g)}
 nav .nr{display:flex;align-items:center;justify-content:flex-end;gap:26px}
 nav .nlogo{grid-column:2}
+nav>ul{justify-content:flex-end}
+nav .nr{justify-content:flex-start}
+nav .nr .btn{margin-left:auto}
+nav{gap:34px}
 nav img{height:46px}
 nav ul{display:flex;gap:26px;list-style:none;font:800 13px var(--b);letter-spacing:.14em;text-transform:uppercase}
 nav ul a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent;transition:.15s}
@@ -49,11 +53,16 @@ nav .btn{min-height:42px;padding:0 18px;background:var(--g);color:var(--k);borde
 /* hero */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:96px 0 112px;overflow:hidden}
 .hero>.wrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:100%}
-.hero h1{font-size:clamp(64px,min(15.5vw,17vh),250px);line-height:.86}
+.hero{background:#000}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.25) 80%);pointer-events:none}
+.hero>.wrap,.hero .tapes{z-index:2}
+.hero h1{font-size:clamp(52px,min(11.5vw,13.5vh),180px);line-height:.92;color:var(--g)}
 .hero h1 span{display:block}
-.hero h1 .o{color:transparent;-webkit-text-stroke:3px var(--k)}
+.hero h1 .o{font-family:'Rubik Dirt',var(--d);letter-spacing:.02em;font-size:.86em;line-height:1.08;width:fit-content;color:transparent;background:radial-gradient(circle,var(--g) 46%,transparent 50%) 0 0/.075em .075em,linear-gradient(180deg,var(--g) 18%,rgba(17,246,142,0) 82%);-webkit-background-clip:text;background-clip:text}
 .hero .logo{width:min(300px,56vw,30vh);margin-bottom:20px}
 .hero .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.hero .dots{color:var(--g);opacity:.35}
+.hero .next{background:var(--g);color:var(--k)}.hero .next b{color:var(--k)}.hero .next .pulse{background:var(--k)}
 .next{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px;background:var(--k);color:var(--cr);padding:10px 18px;font:800 14px var(--b);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-1.5deg)}
 .next b{color:var(--g);font:400 26px var(--d);letter-spacing:.03em}
 .pulse{width:11px;height:11px;border-radius:50%;background:var(--g);animation:pl 1.4s infinite}
@@ -68,7 +77,7 @@ nav .btn{min-height:42px;padding:0 18px;background:var(--g);color:var(--k);borde
 .tape.w div{animation-direction:reverse}
 @keyframes mq{to{transform:translateX(-50%)}}
 
-.hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply;opacity:.6;pointer-events:none}
+.hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1);opacity:.7;pointer-events:none}
 .hero .tapes{z-index:1}
 /* runs */
 .runs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
@@ -235,9 +244,12 @@ section>.wrap{position:relative;z-index:1}
 .smk img{height:34px}.smk b{display:block;font:400 17px var(--d);letter-spacing:.03em}
 @media(max-width:860px){.fgrid,.fins{grid-template-columns:1fr}.sil{max-width:340px}}
 
-.mail{background:var(--cr);color:var(--k);padding:56px 0}
-.mail .wrap{display:grid;grid-template-columns:150px 1fr 1.15fr;gap:36px;align-items:center}
-.mega{width:150px;animation:shout 2.6s ease-in-out infinite}
+.mail{background:var(--c);color:var(--cr);padding:64px 0}
+.mail .eyebrow{background:var(--g);color:var(--k)}
+.mail .btn{background:var(--g);color:var(--k);border-color:var(--g)}
+.mail input{border-color:var(--cr)}
+.mail .wrap{display:grid;grid-template-columns:250px 1fr 1.1fr;gap:36px;align-items:center}
+.mega{width:250px;animation:shout 2.6s ease-in-out infinite}
 @keyframes shout{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(-14deg) scale(1.07)}}
 .mail .eyebrow{margin-bottom:12px}
 .mail h2{font-size:clamp(40px,4.4vw,62px)}
@@ -256,7 +268,16 @@ section>.wrap{position:relative;z-index:1}
 .ig .handle{font:400 clamp(40px,5vw,70px) var(--d);line-height:1}
 .igbox{background:var(--cr);padding:10px;min-height:420px}
 .igbox .instagram-media{margin:0 auto!important;min-width:0!important;width:100%!important}
-@media(max-width:860px){.mail .wrap{grid-template-columns:84px 1fr;gap:16px 18px}.mega{width:84px}.mail form{grid-column:1/-1;grid-template-columns:1fr}.ig{grid-template-columns:1fr}.gban{min-height:70vh}}
+@media(max-width:860px){.mail .wrap{grid-template-columns:120px 1fr;gap:16px 18px}.mega{width:120px}.mail form{grid-column:1/-1;grid-template-columns:1fr}.ig{grid-template-columns:1fr}.gban{min-height:70vh}}
+
+.flag{position:absolute;right:max(24px,calc(50% - 600px));top:-6px;width:150px;height:470px;z-index:1;pointer-events:none;transform:scale(.56);transform-origin:top right}
+.flag:before{content:"";position:absolute;left:8px;top:0;bottom:0;width:5px;background:linear-gradient(90deg,#777,#ddd,#666);border-radius:3px}
+.flag .cloth{position:absolute;left:12px;top:6px;width:132px;height:400px;background:linear-gradient(100deg,#0b0b0b,#1d1d1d 45%,#0b0b0b);clip-path:path("M0 0 C60 -4 132 20 132 110 C132 240 110 340 96 400 L0 400 Z");transform-origin:left center;animation:wave 4s ease-in-out infinite;box-shadow:inset 0 0 0 1px #333}
+.flag .cloth img.lg{position:absolute;width:250px;max-width:none;left:50%;top:150px;transform:translate(-56%,-50%) rotate(90deg)}
+.flag .cloth img.qr{position:absolute;left:30px;top:318px;width:52px}
+@keyframes wave{0%,100%{transform:skewY(0deg) scaleX(1)}50%{transform:skewY(-3deg) scaleX(.94)}}
+
+@media(max-width:860px){.flag{display:none}}
 
 footer{padding:70px 0 50px;text-align:center}
 footer img{width:260px;margin:0 auto 22px}
@@ -278,7 +299,7 @@ section{padding:70px 0}
 .stat{min-width:0;padding:8px 10px}.stat b{font-size:22px}
 .hud{padding:12px}
 .tape{font-size:19px}
-.hero .o{-webkit-text-stroke-width:2px}
+
 }
 @media(max-width:520px){.shop{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}}
@@ -289,6 +310,7 @@ section{padding:70px 0}
 <symbol id="fp" viewBox="0 0 40 90"><path d="M20 2c11 0 17 10 17 24 0 12-5 22-8 30H11C8 48 3 38 3 26 3 12 9 2 20 2z"/><path d="M11 62h18c2 8 1 18-2 24-3 4-11 4-14 0-3-6-4-16-2-24z"/></symbol>
 <symbol id="person" viewBox="0 0 200 220"><circle cx="100" cy="70" r="44"/><path d="M14 220c0-56 36-88 86-88s86 32 86 88z"/></symbol>
 <filter id="grit"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
+<pattern id="htk" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.1" fill="#0B0B0B"/></pattern>
 <pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.1" fill="#ECE8DE"/></pattern>
 <linearGradient id="htg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#000"/></linearGradient>
 <mask id="htm"><rect width="260" height="200" fill="url(#htg)"/></mask>
@@ -300,11 +322,11 @@ section{padding:70px 0}
   <div class="nr"><ul><li><a href="gallery.html">Gallery</a></li><li><a href="#merch">Merch</a></li><li><a href="#sponsors">Sponsors</a></li><li><a href="press.html">Press</a></li></ul><a class="btn" href="#join">Join Free</a></div>
 </nav>
 
-<header class="hero green" id="top">
+<header class="hero on-k" id="top">
   <video class="bg" autoplay muted loop playsinline preload="auto" src="https://d8j0ntlcm91z4.cloudfront.net/user_2zCZgVymvJEDWQKnrJy5P0V4KNp/hf_20261214_175634_ff7030b7-b492-4f23-9d69-ba2d70e3b02a.mp4"></video>
   <div class="dots d1"></div><div class="dots d2"></div>
   <div class="wrap" style="position:relative">
-    <img class="logo" src="images/logo-black.png" alt="Run It BlaKC Social Run Club">
+    <img class="logo" src="images/logo-cream.png" alt="Run It BlaKC Social Run Club">
     <h1><span>All Faces.</span><span class="o">All Paces.</span></h1>
     <p class="lede" style="font-weight:600">Kansas City's social run club. Walk it, jog it or run it. Nobody finishes alone.</p>
     <div class="next"><i class="pulse"></i>Next run <b id="nxName">Saturday 8AM</b> starts in <b id="nxIn">--</b></div>
@@ -321,9 +343,9 @@ section{padding:70px 0}
 
 <section class="mail" id="list">
   <div class="wrap">
-    <svg class="mega" viewBox="0 0 260 200" aria-hidden="true"><g filter="url(#grit)"><g fill="#0B0B0B"><polygon points="70,66 196,18 196,160 70,116"/><ellipse cx="198" cy="89" rx="15" ry="73"/><rect x="28" y="64" width="48" height="54" rx="7"/><rect x="14" y="74" width="18" height="34" rx="4"/><rect x="46" y="112" width="20" height="56" rx="6" transform="rotate(12 56 140)"/></g>
-<g mask="url(#htm)"><polygon points="70,66 196,18 196,160 70,116" fill="url(#ht)"/><rect x="28" y="64" width="48" height="54" rx="7" fill="url(#ht)"/></g>
-<g fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"><path d="M224 60q14 29 0 58"/><path d="M240 40q24 49 0 98"/></g></g></svg>
+    <svg class="mega" viewBox="0 0 260 200" aria-hidden="true"><g filter="url(#grit)"><g fill="#fff"><polygon points="70,66 196,18 196,160 70,116"/><ellipse cx="198" cy="89" rx="15" ry="73"/><rect x="28" y="64" width="48" height="54" rx="7"/><rect x="14" y="74" width="18" height="34" rx="4"/><rect x="46" y="112" width="20" height="56" rx="6" transform="rotate(12 56 140)"/></g>
+<g mask="url(#htm)"><polygon points="70,66 196,18 196,160 70,116" fill="url(#htk)"/><rect x="28" y="64" width="48" height="54" rx="7" fill="url(#htk)"/></g>
+<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"><path d="M224 60q14 29 0 58"/><path d="M240 40q24 49 0 98"/></g></g></svg>
     <div class="mtx"><span class="eyebrow">Mailing list</span><h2>Never miss a run</h2><p>Run changes, events, race sign-ups and merch drops, straight to your inbox.</p></div>
     <form data-msg="You're on the list. Check your inbox.">
       <input required placeholder="First name" aria-label="First name">
@@ -348,10 +370,57 @@ section{padding:70px 0}
 </section>
 
 <section id="runs" class="on-k">
+  <div class="flag" aria-hidden="true"><div class="cloth"><img class="lg" src="images/logo-cream.png" alt=""><img class="qr" src="images/qr-instagram.png" alt=""></div></div>
   <div class="wrap">
     <span class="eyebrow">Every week</span>
     <h2 class="rv">Two runs.<br>One starting line.</h2>
     <p class="lede rv">We meet at Ruby Jean's Juicery, 3000 Troost Ave, Kansas City, MO. Around here we call it 3000 Truth.</p>
+    <div class="runs">
+      <div class="run rv">
+        <div class="day">Truth<br>Tuesdays</div><div class="t">6PM</div>
+        <ul><li>Up to 2 miles</li><li>Ruby Jean's Juicery, 3000 Truth</li><li>Walkers, joggers and runners</li></ul>
+      </div>
+      <div class="run f rv">
+        <div class="day">Saturdays</div><div class="t">8AM</div>
+        <ul><li>Up to 6 miles</li><li>Ruby Jean's Juicery, 3000 Truth</li><li>Stay after and connect</li></ul>
+      </div>
+    </div>
+    <div class="first">
+      <div class="rv"><b>01</b><h3>Show up</h3><p>No sign-up needed for your first run. Come a few minutes early and say hello.</p></div>
+      <div class="rv"><b>02</b><h3>Pick your pace</h3><p>Walk, jog or run. Choose your distance and move with your group.</p></div>
+      <div class="rv"><b>03</b><h3>Hit the tunnel</h3><p>Finishers line up and cheer in everyone behind them. Every single time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mission" class="green">
+  <div class="dots" style="width:420px;height:420px;right:-120px;bottom:-120px"></div>
+  <div class="wrap mis">
+    <div>
+      <span class="eyebrow">The mission</span>
+      <h2 class="rv">More than a run club. A movement.</h2>
+      <p class="lede rv" style="font-weight:600">Run It BlaKC started in May 2024 to give Kansas City's Black community a place to move together, feel safe and build trust. Everybody is welcome. Every finisher gets celebrated.</p>
+      <div class="row rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="#join">Run With Us</a><a class="btn alt" href="#sponsors">Back the Mission</a></div>
+    </div>
+    <div class="pill">
+      <div class="rv"><h3>Health</h3><p>We move to change the numbers on obesity and high blood pressure in our community.</p></div>
+      <div class="rv"><h3>Safety</h3><p>A space where you can show up, breathe and feel secure with your people around you.</p></div>
+      <div class="rv"><h3>Community</h3><p>Free water at every run, school supply drives and real connection after the miles.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="routes" class="on-k">
+  <div class="wrap">
+    <div class="rhead">
+      <div><span class="eyebrow">Route select</span><h2>Choose your course</h2></div>
+      <span class="insert">SWIPE TO SELECT &#9654;</span>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="cv"></canvas>
+      <div class="hud">
+        <div>
+          <div><span class="lvl" id="rLvl">EASY</span><div class="rname" id="rName">Truth Tuesday</div></div>
           <div class="count"><span id="rIdx">01</span>/03</div>
         </div>
         <div class="stats">
