@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rochester Sports Garden | Indoor Sports Leagues in Rochester, NY</title>
+<link rel="icon" href="images/logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Oswald:wght@700&family=Montserrat:wght@700&display=swap">
+<style>
+:root{--navy:#080B26;--card:#12163A;--line:#262B55;--blue:#1B14D6;--gold:#FFC933;--light:#F3F4FA;--ink:#080B26;--mute:#C5C8DA;--mute2:#3C4160}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);font-family:Inter,system-ui,sans-serif;color:#F5F6FB}
+h1,h2,h3{margin:0;font-family:'Barlow Condensed',Inter,sans-serif;text-transform:uppercase;text-wrap:balance;font-weight:800}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto}
+.sec{padding:96px clamp(20px,5vw,64px)}
+.light{background:var(--light);color:var(--ink)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.light .eyebrow{color:var(--blue)}
+.h2{font-size:clamp(44px,6vw,76px);line-height:.92}
+.lede{font-size:18px;line-height:1.55;color:var(--mute);max-width:660px}
+.light .lede{color:var(--mute2)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:700;font-size:16px;border:1.5px solid transparent;transition:transform .15s,background .15s,color .15s}
+.btn:hover{transform:translateY(-2px)}
+.gold{background:var(--gold);color:var(--ink)}.gold:hover{background:#fff}
+.ghost{border-color:#F5F6FB;color:#F5F6FB}.ghost:hover{background:#F5F6FB;color:var(--ink)}
+.ghostd{border-color:var(--ink);color:var(--ink)}.ghostd:hover{background:var(--ink);color:#fff}
+.bluebtn{background:var(--blue);color:#fff}.bluebtn:hover{background:var(--ink)}
+.hero{position:relative;min-height:calc(100vh - 96px);display:flex;flex-direction:column;background:var(--navy) center/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,38,.82) 0%,rgba(8,11,38,.45) 38%,rgba(8,11,38,.96) 100%)}
+.hero>*{position:relative}
+.sporthero{min-height:78vh}
+.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding:20px clamp(20px,5vw,64px)}
+.brand{display:flex;align-items:center;gap:12px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.04em}
+.brand img{width:64px;height:58px;object-fit:contain;background:#fff;border-radius:14px;padding:4px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;font-size:15px;font-weight:500}
+.links a{padding:12px 0}.links a:hover{color:var(--gold)}
+.herobody{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:24px;padding:40px clamp(20px,5vw,64px) 48px}
+.h1{font-size:clamp(56px,10vw,148px);line-height:.88;max-width:1100px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px;margin-top:12px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:12px;min-height:136px;padding:20px 8px 16px;border-radius:18px;background:rgba(8,11,38,.76);border:1px solid rgba(245,246,251,.24);backdrop-filter:blur(8px);color:#F5F6FB;transition:transform .15s,border-color .15s,background .15s}
+.tile svg{color:var(--gold)}
+.tile span{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;text-transform:uppercase;line-height:1}
+.tile:hover{transform:translateY(-4px);border-color:var(--gold);background:var(--blue)}
+.grid{display:grid;gap:18px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.gc{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.card{display:flex;flex-direction:column;gap:16px;padding:26px;border-radius:20px;background:#fff;border:1px solid #D6D9EA;color:var(--ink)}
+.dark{background:var(--card);border-color:var(--card);color:#F5F6FB}
+.dash{background:transparent;border:1.5px dashed #4A5090;color:#F5F6FB}
+.card h3{font-size:34px;line-height:1}
+.card p{font-size:15px;line-height:1.5;color:var(--mute2)}
+.dark p,.dash p{color:var(--mute)}
+.card b{color:var(--ink);font-weight:600}
+.tag{align-self:flex-start;padding:7px 14px;border-radius:999px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tagg{background:var(--gold);color:var(--ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.price{font-size:14px;font-weight:600;color:var(--mute2)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.acts .btn{flex:1 1 150px;min-height:50px;font-size:15px;padding:0 18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 36px;padding:22px 26px;border-radius:16px;background:var(--navy);color:#F5F6FB;font-size:15px;line-height:1.5}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #4A5090;background:transparent;color:#F5F6FB;font-size:14px;font-weight:600}
+.pill:hover{border-color:var(--gold)}
+.pill.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.toggle{display:flex;padding:5px;border-radius:999px;background:#DDE0F0}
+.toggle button{min-height:48px;padding:0 22px;border:0;border-radius:999px;background:transparent;color:var(--ink);font-size:15px;font-weight:600}
+.toggle .on{background:var(--blue);color:#fff}
+.between{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.icon{display:flex;align-items:center;justify-content:center;width:160px;height:160px;border-radius:50%;background:rgba(8,11,38,.8);border:1px solid rgba(245,246,251,.24);color:var(--gold);flex:none}
+.rowline{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
+.rowline:last-child{border-bottom:0}
+.rowline span:last-child{color:var(--gold);font-weight:600;text-align:right}
+.feature{width:100%;aspect-ratio:16/7;object-fit:cover;border-radius:20px;display:block}
+.band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:38px;border-radius:24px;background:var(--gold);color:var(--ink)}
+.num{font-family:'Barlow Condensed',sans-serif;font-size:64px;font-weight:800;line-height:.9;color:var(--gold)}
+.ul{text-decoration:underline;font-weight:600;font-size:15px}
+footer{border-top:1px solid var(--line)}
+@media(max-width:700px){.sec{padding:64px 20px}.hero{min-height:auto}.icon{width:110px;height:110px}.icon svg{width:70px;height:70px}.links{font-size:14px;gap:2px 18px}.brand span{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<footer id="visit" class="sec">
+<div class="wrap stack" style="gap:56px">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px">
+<div class="stack" style="gap:18px">
+<h2 class="h2">Come play</h2>
+<p style="font-size:18px;line-height:1.6;color:var(--mute)">1460 East Henrietta Road<br>Rochester, NY 14623</p>
+<a href="tel:+15854272240" style="font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:800;color:var(--gold)">(585) 427-2240</a>
+</div>
+<div class="stack">
+<p class="eyebrow">Hours</p>
+<div class="rowline"><span>Monday to Thursday</span><span>3:30 PM – 10 PM</span></div>
+<div class="rowline"><span>Friday</span><span>5 PM – 10 PM</span></div>
+<div class="rowline"><span>Saturday</span><span>10 AM – 10 PM</span></div>
+<div class="rowline"><span>Sunday</span><span>10 AM – 8 PM</span></div>
+</div>
+<div class="stack">
+<p class="eyebrow">Quick links</p>
+<a href="https://apps.daysmartrecreation.com/dash/x/#/online/rochester/leagues?location=1">Schedules &amp; standings</a>
+<a href="https://www.rocsportsgarden.com/rsg-registration-waiver">Registration &amp; waiver</a>
+<a href="https://www.rocsportsgarden.com/birthday-parties">Birthday parties</a>
+<a href="https://www.rocsportsgarden.com/overtime-eats">Overtime Eats &amp; Drink</a>
+<a href="https://apps.daysmartrecreation.com/dash/x/rochester/login">Log in or create account</a>
+</div>
+</div>
+<div class="between" style="padding-top:28px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)">
+<p>Rochester Sports Garden · Locally owned since 1995</p>
+<div style="display:flex;gap:24px"><a href="https://www.instagram.com/rocsportsgarden/">Instagram</a><a href="https://www.facebook.com/RochesterSportsGarden/">Facebook</a></div>
+</div>
+</div>
+</footer>
+
+<script>
+(function(){
+var ds='https://apps.daysmartrecreation.com/dash/x/#/online/rochester/';
+var tel='tel:+15854272240';
+var login='https://apps.daysmartrecreation.com/dash/x/rochester/login';
+const SPORTS = [
+      { id: 'soccer', label: 'Adult Soccer', isLeague: true, hasSolo: true, offerTitle: 'Leagues & sign-up', blurb: 'Men’s, women’s and coed indoor leagues five nights a week on two boarded turf fields.', team: ds + 'programs/1/levels?&', facts: [['Format', '5 players + keeper, 18+, two 25-minute halves'], ['Team fee', '$750 for 8 weeks, $585 for 6 weeks'], ['Good to know', '$25 referee fee per game, $110 deposit, $5 annual player fee']] },
+      { id: 'youth', label: 'Youth Soccer', isLeague: true, hasSolo: false, offerTitle: 'Leagues & sign-up', blurb: 'Saturday leagues for boys and girls from U9 through U18. Coaches register the team.', team: ds + 'programs/2/level?&facility_ids=1', facts: [['Format', 'Saturday games, two 25-minute halves'], ['Team fee', '$300 to $600 by age group'], ['Good to know', '$100 deposit online, $40 off each team for multi-team clubs']] },
+      { id: 'basketball', label: 'Basketball', isLeague: true, hasSolo: true, offerTitle: 'Leagues & sign-up', blurb: 'Men’s and women’s 4v4 leagues on two hardwood courts, from entry level to advanced.', team: ds + 'programs/3/levels?&', facts: [['Format', '4v4, up to 8 per roster, 18+, two 20-minute halves'], ['Team fee', '$340 for 8 weeks'], ['Good to know', '$25 referee fee per game, $100 deposit, $20 off for returning teams']] },
+      { id: 'dodgeball', label: 'Dodgeball', isLeague: true, hasSolo: true, offerTitle: 'Leagues & sign-up', blurb: 'Coed recreational dodgeball on Wednesday nights. First-timers welcome.', team: ds + 'programs/20/levels?&', facts: [['Format', '6v6 coed, 18+, two referees per match'], ['Team fee', '$340 for 8 weeks, $240 for 6 weeks'], ['Good to know', '$30 referee fee per game per team']] },
+      { id: 'pickleball', label: 'Pickleball', offerTitle: 'Book a court', blurb: 'Indoor pickleball courts to rent by the hour, any day of the week.', facts: [['Rate', '$40 per hour, full court'], ['Players', 'Up to 12 per court'], ['Cancel', 'At least 4 hours ahead, no penalty']],
+        cards: [['Rental', '$40 / hour', 'Pickleball court', [['Book', 'Call the front desk'], ['Pay', 'Before play starts; over 2 hours is paid at booking'], ['Multi-week', 'Ask about a standing weekly time']], 'Call to book', tel]] },
+      { id: 'cages', label: 'Batting Cages', offerTitle: 'Rent a cage', blurb: 'Four indoor cages with auto-fed machines, adjustable for speed and pitch height.', facts: [['Cages', 'Two for Little League baseball and slow pitch, two for fast pitch and slow pitch softball'], ['Walk-ins', 'Open daily'], ['Rentals', 'Reserve at least one day ahead']],
+        cards: [['Rental', '$25', 'One cage · 30 minutes', [['Book', 'Call at least one day ahead']], 'Call to reserve', tel], ['Rental', '$50', 'One cage · 1 hour', [['Book', 'Call at least one day ahead']], 'Call to reserve', tel], ['Rental', '$85', 'Two cages · 1 hour', [['Book', 'Call at least one day ahead']], 'Call to reserve', tel], ['Walk-in', 'From $2.50', 'Tokens', [['1 token', '15 pitches, $2.50'], ['6 tokens', '90 pitches, $12.50'], ['25 tokens', '375 pitches, $50. Tokens never expire']], 'Get directions', '#visit']] },
+      { id: 'tabletennis', label: 'Table Tennis', offerTitle: 'Play at the club', blurb: 'Home of the Genesee Valley Table Tennis Club, with Butterfly tables on tournament flooring.', facts: [['Open', '7 days a week'], ['Tables', 'Butterfly'], ['Floor', 'Tournament flooring']],
+        cards: [['Club', 'Ask at the front desk', 'Genesee Valley Table Tennis Club', [['Open', '7 days a week'], ['Tables', 'Butterfly, on tournament flooring']], 'Call the front desk', tel]] },
+      { id: 'crossfit', label: 'CrossFit RSG', offerTitle: 'Join a class', blurb: 'A 2,400 sq ft studio equipped by Rogue Fitness, with a private changing area for members.', facts: [['Classes', '6 days a week'], ['Equipment', 'Concept 2 rowers, Echo bikes, Rogue rig'], ['Space', '2,400 sq ft studio']],
+        cards: [['Membership', 'Membership', 'CrossFit RSG classes', [['Schedule', 'Classes 6 days a week'], ['Coaching', 'Community training']], 'See classes & join', 'https://crossfitrsg.com/']] }
+    ];
+    const men = 'http://member.daysmartrecreation.com/#/online/rochester/programs/level/1219?facility_ids=1';
+    const women = 'https://member.daysmartrecreation.com/#/online/rochester/programs/level/1218?facility_ids=1';
+    const bball = ds + 'teams/9928';
+    const adult = 'Advanced, Intermediate, Entry';
+    const L = [
+      ['soccer', 'Mon', "Women's Soccer", '6:00 to 11:00 PM', adult, 'Fall started 9/14 · Winter dates TBD', 'Team $585–$750', women, 'Join as free agent'],
+      ['soccer', 'Tue', "Men's Soccer", '6:00 to 11:00 PM', 'Advanced only', 'Fall started 9/8 · Winter dates TBD', 'Team $585–$750', men, 'Join as free agent'],
+      ['soccer', 'Wed', 'Coed Soccer', '6:00 to 11:00 PM', adult, 'Fall started 9/9 · Winter dates TBD', 'Team $585–$750', ds + 'teams/9016', 'Join Garden Squad · $80'],
+      ['soccer', 'Thu', "Men's Soccer", '6:00 to 11:00 PM', adult, 'Fall started 9/10 · Winter dates TBD', 'Team $585–$750', men, 'Join as free agent'],
+      ['soccer', 'Sun', 'Coed Soccer', '11:00 AM to 11:00 PM', adult, 'Fall started 9/13 · Winter dates TBD', 'Team $585–$750', ds + 'teams/9744', 'Join Garden Dragons · $80'],
+      ['youth', 'Sat', 'U9 Boys & Girls', 'Kickoffs 11:00 AM to 4:30 PM', '7v7 · Boys 1–3, 4–6 · Girls 1–2, 3–5', '4/10 to 5/8 · 4 games', 'Team $300'],
+      ['youth', 'Sat', 'U10 Boys & Girls', 'Kickoffs 10:30 AM to 7:30 PM', '6v6 · Boys 1–3, 4–6 · Girls 1–2, 3–5', 'Fall 10/24 to 11/21 · Spring 3/27 to 5/8', 'Team $340–$440'],
+      ['youth', 'Sat', 'U11/12 Boys & Girls', 'Kickoffs 10:30 AM to 7:30 PM', '6v6', 'Fall 10/24 to 11/21 · Spring 3/27 to 5/8', 'Team $340–$440'],
+      ['youth', 'Sat', 'U13–15 Boys', 'Kickoffs 6:00 to 9:30 PM', '6v6 · max 24 per roster', '2/6 to 4/10 · 8 games', 'Team $600'],
+      ['youth', 'Sat', 'U16–18 Boys', 'Kickoffs 6:00 to 9:30 PM', '6v6 · max 24 per roster', '2/6 to 4/10 · 8 games', 'Team $600'],
+      ['youth', 'Sat', 'U16–18 Girls', 'Kickoffs 6:00 to 9:00 PM', '6v6 · max 24 per roster', '12/5 to 1/23 · 6 games', 'Team $440'],
+      ['basketball', 'Mon', "Women's Basketball", '6:00 to 10:00 PM', 'Intermediate, Entry', 'Fall started 9/14 · Winter dates TBD', 'Team $340', ds + 'teams/8950', 'Join as a player · $74'],
+      ['basketball', 'Wed', "Men's Over 35", '6:00 to 11:00 PM', 'Over 35', 'Fall started 10/7 · Winter dates TBD', 'Team $340', bball, 'Join free agent list'],
+      ['basketball', 'Thu', "Men's Basketball", '6:00 to 11:00 PM', adult, 'Fall started 9/10 · Winter dates TBD', 'Team $340', bball, 'Join free agent list'],
+      ['basketball', 'Sat', "Men's Basketball", '11:00 AM to 9:00 PM', adult, 'Fall started 8/22 · Winter dates TBD', 'Team $340', bball, 'Join free agent list'],
+      ['basketball', 'Sun', "Men's Basketball", '12:00 to 9:00 PM', adult, 'Fall started 9/27 · Winter dates TBD', 'Team $340', bball, 'Join free agent list'],
+      ['dodgeball', 'Wed', 'Coed Recreational', '6:00 to 10:00 PM', 'Entry, first-timers welcome', 'Start dates TBD', 'Team $240–$340', ds + 'teams/7881', 'Join free agent list']
+    ];
+
+    
+var ICONS={soccer:'<circle cx="24" cy="24" r="20"/><path d="M24 15 L32.6 21.2 L29.3 31.3 H18.7 L15.4 21.2 Z"/><path d="M24 15 V4 M32.6 21.2 L43 17.8 M29.3 31.3 L35.8 40.2 M18.7 31.3 L12.2 40.2 M15.4 21.2 L5 17.8"/>',youth:'<path d="M5 40 V10 H43 V40"/><path d="M5 18 H43 M15 10 V26 M24 10 V22 M33 10 V26"/><circle cx="24" cy="34" r="6"/>',basketball:'<circle cx="24" cy="24" r="20"/><path d="M24 4 V44 M4 24 H44 M10 9.8 C18 17 18 31 10 38.2 M38 9.8 C30 17 30 31 38 38.2"/>',dodgeball:'<circle cx="29" cy="24" r="15"/><path d="M22 16 A11 11 0 0 1 35 14 M3 15 H10 M1 24 H8 M3 33 H10"/>',pickleball:'<rect x="6" y="4" width="22" height="27" rx="10"/><path d="M17 31 V44"/><circle cx="37" cy="35" r="7"/><path d="M35 33 h.01 M39.5 34 h.01 M36.5 38 h.01"/>',cages:'<path d="M7 38 L10 41 L34 19 C38 15 42 11 43 7 C43.5 5 41.5 3 39.5 3.5 C35.5 4.5 31.5 8.5 27.5 12.5 Z"/><circle cx="12" cy="14" r="6"/><path d="M8 11 C11 12 13 15 12.5 19"/>',tabletennis:'<circle cx="20" cy="19" r="14"/><path d="M30 29 L41 40" stroke-width="5"/><circle cx="40" cy="10" r="4"/>',crossfit:'<circle cx="24" cy="30" r="14"/><path d="M15.5 19 C10 6 38 6 32.5 19"/><path d="M19 30 H29"/>'};
+var state={mode:'team',album:null};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function svg(k,s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[k]+'</svg>'}
+function route(){var h=location.hash.replace(/^#\/?/,'');return SPORTS.some(function(s){return s.id===h})?h:'home'}
+function nav(home){
+  return '<nav class="nav" aria-label="Main"><a class="brand" href="#/"><img src="images/logo.jpg" alt="Rochester Sports Garden logo"><span>Rochester Sports Garden</span></a><div class="links">'+
+  (home?'<a href="#sports" data-scroll="sports">Sports</a><a href="#events" data-scroll="events">Events &amp; Tournaments</a><a href="#more" data-scroll="more">Rentals &amp; Parties</a>':'<a href="#/">All sports</a>')+
+  '<a href="#visit" data-scroll="visit">Visit</a><a href="'+login+'">Log in</a><a class="btn gold" style="min-height:46px;padding:0 22px" href="'+(home?'#sports" data-scroll="sports':'#signup" data-scroll="signup')+'">Sign up</a></div></nav>';
+}
+function eventCards(dark){
+  var c=dark?'card dark':'card';
+  function one(tag,title,body,btn){return '<article class="'+c+'"><span class="tag tagg">'+tag+'</span><h3>'+title+'</h3><p>'+body+'</p><div class="acts"><a class="btn '+(dark?'gold':'bluebtn')+'" href="'+login+'">'+btn+'</a></div></article>'}
+  return one('Tournament','Your next tournament','The date, divisions and entry fee show here, with one button to register a team.','Register a team')+
+         one('Event','Camps and clinics','Skills camps, clinics and open nights get their own card the day you announce them.','Register')+
+         '<article class="card '+(dark?'dash':'')+'"><span class="tag">Host</span><h3>Run your own</h3><p>Hosting a tournament, camp or clinic? Rent the space and we will help you set it up.</p><div class="acts"><a class="btn '+(dark?'ghost':'ghostd')+'" href="'+tel+'">Call (585) 427-2240</a></div></article>';
+}
+function home(){
+  var tiles=SPORTS.map(function(s){return '<a class="tile" href="#/'+s.id+'">'+svg(s.id,52)+'<span>'+esc(s.label)+'</span></a>'}).join('');
+  return '<header class="hero" style="background-image:url(images/soccer.jpg)">'+nav(true)+
+  '<div class="herobody"><p class="eyebrow">Locally owned since 1995 · Rochester, NY</p><h1 class="h1">Play. Train. Compete. Connect.</h1>'+
+  '<p class="lede" style="font-size:20px;color:#E3E5F2">Pick your sport. Its page has every league, event and tournament, with a Register button on each one.</p>'+
+  '<div id="sports" class="tiles">'+tiles+'</div></div></header>'+
+  '<section id="events" class="sec light"><div class="wrap stack" style="gap:36px"><div class="stack"><p class="eyebrow">What’s on</p><h2 class="h2">Events &amp; tournaments</h2><p class="lede">The next dates across every sport. Each one also lives on its own sport page.</p></div><div class="grid g3">'+eventCards(false)+'</div></div></section>'+
+  '<section class="sec"><div class="wrap band"><div class="stack" style="flex:1 1 420px;gap:10px"><h2 style="font-size:48px;line-height:1">Watch any game live or on replay</h2><p style="font-size:16px;line-height:1.55;max-width:620px">Games stream on LiveBarn from any device, live and on demand. Use promo code <strong>ROCH-LIVE</strong> for 10% off.</p></div><a class="btn" style="background:var(--ink);color:#fff" href="https://livebarn.com/en/register">Start watching</a></div></section>'+
+  '<section id="more" class="sec light"><div class="wrap stack" style="gap:36px"><h2 class="h2" style="max-width:760px">More under one roof</h2><div class="grid g4">'+
+  [['Turf rentals','Two boarded fields. $135 per hour, $165 at prime time.','Book the turf','https://www.rocsportsgarden.com/turf'],['Court rentals','Two hardwood courts at $40 per hour for a full court.','Book a court','https://www.rocsportsgarden.com/courts'],['Birthday parties','Field or court time for the whole crew, hosted at the Garden.','Plan a party','https://www.rocsportsgarden.com/birthday-parties'],['Overtime Eats & Drink','Food and drinks on site for after the final whistle.','View the menu','https://www.rocsportsgarden.com/overtime-eats']].map(function(c){return '<a class="card" href="'+c[3]+'"><h3>'+esc(c[0])+'</h3><p>'+c[1]+'</p><span style="margin-top:auto;font-weight:700;color:var(--blue)">'+c[2]+' →</span></a>'}).join('')+
+  '</div></div></section>';
+}
+function sport(id){
+  var cur=SPORTS.filter(function(s){return s.id===id})[0];
+  var solo=cur.hasSolo&&state.mode==='solo';
+  var cards,albums;
+  if(cur.isLeague){
+    var mine=L.filter(function(r){return r[0]===id});
+    albums=mine.map(function(r){return {key:r[1]+r[2],label:r[1]+' · '+r[2],title:r[1]+' '+r[2]}});
+    cards=mine.filter(function(r){return !solo||r[7]}).map(function(r){return {tag:r[1],price:r[6],name:r[2],lines:[['When',r[3]],['Level',r[4]],['Season',r[5]]],cta:solo?r[8]:'Register team',url:solo?r[7]:cur.team,key:r[1]+r[2]}});
+  }else{
+    albums=[{key:id,label:cur.label,title:cur.label}];
+    cards=cur.cards.map(function(c){return {tag:c[0],price:c[1],name:c[2],lines:c[3],cta:c[4],url:c[5]==='#visit'?'https://www.google.com/maps/search/?api=1&query=1460+East+Henrietta+Road+Rochester+NY+14623':c[5]}});
+  }
+  var ak=albums.some(function(a){return a.key===state.album})?state.album:albums[0].key;
+  var at=albums.filter(function(a){return a.key===ak})[0].title;
+  var pills=SPORTS.map(function(s){return '<a class="pill'+(s.id===id?' on':'')+'" style="display:inline-flex;align-items:center" href="#/'+s.id+'">'+esc(s.label)+'</a>'}).join('');
+  var facts=cur.facts.map(function(f){return '<p><strong>'+esc(f[0])+'</strong> · '+esc(f[1])+'</p>'}).join('');
+  var cardHtml=cards.map(function(c){
+    return '<article class="card"><div class="top"><span class="tag">'+esc(c.tag)+'</span><span class="price">'+esc(c.price)+'</span></div><h3>'+esc(c.name)+'</h3><div class="stack" style="gap:8px">'+
+    c.lines.map(function(l){return '<p><b>'+esc(l[0])+'</b> · '+esc(l[1])+'</p>'}).join('')+'</div><div class="acts"><a class="btn gold" href="'+esc(c.url)+'">'+esc(c.cta)+'</a>'+
+    (c.key?'<a class="btn ghostd" href="#sport-media" data-scroll="sport-media" data-album="'+esc(c.key)+'">Photos &amp; video</a>':'')+'</div></article>'}).join('');
+  var toggle=cur.hasSolo?'<div class="toggle" role="group" aria-label="How are you joining"><button type="button" data-mode="team" aria-pressed="'+(!solo)+'" class="'+(solo?'':'on')+'">I have a team</button><button type="button" data-mode="solo" aria-pressed="'+solo+'" class="'+(solo?'on':'')+'">I’m a free agent</button></div>':'';
+  var records=cur.isLeague?[['Reigning champions','Your champions'],['Most titles, all time','Team name · total'],['Season scoring leader','Player name · total'],['Longest win streak','Team name · games']]:[['Member of the month','Player name'],['Most visits this season','Player name · total'],['Longest streak','Player name · weeks']];
+  return '<header class="hero sporthero" style="background-image:url(images/'+id+'.jpg)">'+nav(false)+
+  '<div class="herobody"><div class="pills">'+pills+'</div><div style="display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px;margin-top:20px"><span class="icon">'+svg(id,104)+'</span>'+
+  '<div class="stack" style="flex:1 1 420px;gap:16px"><h1 class="h1" style="font-size:clamp(56px,9vw,128px)">'+esc(cur.label)+'</h1><p class="lede" style="color:#E3E5F2;font-size:19px">'+esc(cur.blurb)+'</p>'+
+  '<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn gold" href="#signup" data-scroll="signup">'+esc(cur.offerTitle)+'</a><a class="btn ghost" href="#sport-events" data-scroll="sport-events">Events &amp; tournaments</a><a class="btn ghost" href="#records" data-scroll="records">Record holders</a><a class="btn ghost" href="#sport-media" data-scroll="sport-media">Photos &amp; video</a></div></div></div></div></header>'+
+  '<section id="signup" class="sec light"><div class="wrap stack" style="gap:32px"><div class="between"><h2 class="h2">'+esc(cur.offerTitle)+'</h2>'+toggle+'</div><div class="facts">'+facts+'</div><div class="grid gc">'+cardHtml+'</div>'+
+  (cur.isLeague?'<div style="display:flex;flex-wrap:wrap;gap:12px 28px"><a class="ul" href="'+ds+'leagues?location=1">Schedules &amp; standings →</a><a class="ul" href="https://www.rocsportsgarden.com/rsg-registration-waiver">Player registration &amp; waiver →</a><a class="ul" href="https://www.rocsportsgarden.com/faq">League FAQ →</a></div>':'')+'</div></section>'+
+  '<section id="sport-events" class="sec"><div class="wrap stack" style="gap:32px"><div class="stack"><p class="eyebrow">'+esc(cur.label)+'</p><h2 class="h2">Events &amp; tournaments</h2></div><div class="grid g3">'+eventCards(true)+'</div></div></section>'+
+  '<section id="records" class="sec light"><div class="wrap grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:center"><div class="stack"><p class="eyebrow">Record holders</p><h2 class="h2">Something to chase</h2><p class="lede">Champions and league records for '+esc(cur.label)+', updated after every session. Get your name on the board.</p></div>'+
+  '<div class="card dark" style="gap:4px;padding:30px 34px"><h3 style="margin-bottom:8px">'+esc(at)+'</h3>'+records.map(function(r){return '<div class="rowline"><span>'+r[0]+'</span><span>'+r[1]+'</span></div>'}).join('')+'</div></div></section>'+
+  '<section id="sport-media" class="sec"><div class="wrap stack" style="gap:28px"><div class="between"><div class="stack"><p class="eyebrow">From the players</p><h2 class="h2">Photos &amp; video</h2><p class="lede">Pick a league to see what its players and teams have shared.</p></div><a class="btn gold" href="mailto:?subject=Photos%20for%20Rochester%20Sports%20Garden">Upload your photos &amp; clips</a></div>'+
+  '<div class="pills" role="group" aria-label="League">'+albums.map(function(a){return '<button type="button" class="pill'+(a.key===ak?' on':'')+'" aria-pressed="'+(a.key===ak)+'" data-album="'+esc(a.key)+'">'+esc(a.label)+'</button>'}).join('')+'</div>'+
+  '<h3 style="font-size:38px;line-height:1">'+esc(at)+'</h3><img class="feature" src="images/'+id+'.jpg" alt="'+esc(cur.label)+' at Rochester Sports Garden">'+
+  '<p class="lede" style="max-width:none;font-size:15px">Want the full game? Every match streams live and on replay on <a style="color:#fff;font-weight:700;text-decoration:underline" href="https://livebarn.com/en/register">LiveBarn</a>. Promo code ROCH-LIVE takes 10% off.</p></div></section>';
+}
+var app=document.getElementById('app'),last=null;
+function render(top){var r=route();app.innerHTML=r==='home'?home():sport(r);if(top||r!==last)window.scrollTo(0,0);last=r;
+  document.title=(r==='home'?'':SPORTS.filter(function(s){return s.id===r})[0].label+' | ')+'Rochester Sports Garden';}
+window.addEventListener('hashchange',function(){var h=location.hash;if(h===''||h==='#/'||h.indexOf('#/')===0){state.album=null;render(true)}});
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-mode],[data-album],[data-scroll]');if(!t)return;
+  if(t.dataset.mode){state.mode=t.dataset.mode;render(false);return}
+  var sc=t.dataset.scroll;
+  if(t.dataset.album){state.album=t.dataset.album;render(false)}
+  if(sc){e.preventDefault();var el=document.getElementById(sc);if(el)el.scrollIntoView({behavior:'smooth'})}
+});
+render(true);
+})();
+</script>
+<div id="sb-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0A0B0F;color:#fff;border-top:5px solid #FFC933;box-shadow:0 -10px 40px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:18px 24px;font-family:Montserrat,system-ui,sans-serif;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px;text-align:left">
+<span style="font:700 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9CDD6">Built for Rochester Sports Garden by <span style="color:#FFC933">Sensei Brands</span></span>
+<span id="sb-line" style="font:700 26px Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.1;text-wrap:balance">Your site's <span style="color:#FFC933">already built.</span> Say the word and <span style="color:#FFC933">it's yours.</span></span>
+</div>
+<a id="sb-btn" href="#" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;background:#FFC933;color:#0A0B0F;font:700 17px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;white-space:nowrap">Make It Mine</a>
+</div>
+<style>
+#sb-bar{animation:sbUp .7s cubic-bezier(.2,.9,.3,1.2) .8s both}
+#sb-btn{transition:background .2s,color .2s,transform .2s;animation:sbPulse 2.4s ease-out 2s infinite}
+#sb-btn:hover{background:#fff!important;color:#0A0B0F!important;transform:translateY(-2px) scale(1.04);animation:none}
+@keyframes sbUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes sbPulse{0%{box-shadow:0 0 0 0 rgba(255,201,51,.75)}70%{box-shadow:0 0 0 18px rgba(255,201,51,0)}100%{box-shadow:0 0 0 0 rgba(255,201,51,0)}}
+@media(prefers-reduced-motion:reduce){#sb-bar,#sb-btn{animation:none}}
+</style>
+<style>body{padding-bottom:100px}@media(max-width:900px){body{padding-bottom:190px}#sb-bar>div{text-align:center!important}#sb-line{font-size:20px!important}}</style>
+</body>
+</html>
