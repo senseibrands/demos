@@ -9,6 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Montserrat:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <style>
 :root{--g:#11F68E;--k:#0B0B0B;--c:#2C2B2B;--cr:#ECE8DE;--d:'Anton',Impact,sans-serif;--b:'Archivo',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -95,7 +97,10 @@ nav .btn{min-height:42px;padding:0 18px;background:var(--g);color:var(--k);borde
 .insert{font:800 13px var(--b);letter-spacing:.24em;color:var(--g);animation:bl 1.1s steps(2) infinite}
 @keyframes bl{50%{opacity:.15}}
 .stage{position:relative;margin-top:34px;border:3px solid var(--g);background:#050806;box-shadow:0 0 60px rgba(17,246,142,.18);touch-action:pan-y;user-select:none}
-.stage canvas{display:block;width:100%;height:min(62vh,560px);cursor:grab}
+.stage #map{width:100%;height:min(68vh,620px);cursor:grab;background:#050806}
+.mk{background:var(--g);color:var(--k);font:800 11px var(--b);letter-spacing:.12em;padding:3px 7px;box-shadow:0 0 12px rgba(17,246,142,.7)}
+.mk.s{background:#fff;font-size:12px;padding:5px 9px}
+.hud{background:linear-gradient(#050806cc,transparent 26%,transparent 70%,#050806cc)}
 .hud{position:absolute;inset:0;pointer-events:none;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
 .hud>div{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
 .lvl{font:800 13px var(--b);letter-spacing:.22em;background:var(--g);color:var(--k);padding:6px 12px;display:inline-block}
@@ -210,6 +215,41 @@ label.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(
 .slot.open:hover{border-color:var(--g);background:rgba(17,246,142,.08);transform:translateY(-4px)}
 @media(max-width:860px){.mail .wrap,.mail form{grid-template-columns:1fr}.slots{grid-template-columns:1fr 1fr}.slot.on{grid-column:1/-1}}
 
+/* footprints, megaphone, founder, finishers */
+.trail{position:absolute;height:120px;pointer-events:none;transform-origin:left center;z-index:0}
+.trail svg{position:absolute;width:34px;height:76px;opacity:0;transition:opacity .4s}
+.trail.in svg{opacity:.17}
+section>.wrap{position:relative;z-index:1}
+.mail{position:relative;overflow:hidden}
+.mega{position:absolute;right:max(16px,calc(50% - 640px));top:50%;margin-top:-95px;width:240px;pointer-events:none;animation:shout 2.6s ease-in-out infinite}
+@keyframes shout{0%,100%{transform:scaleX(-1) rotate(8deg) scale(1)}50%{transform:scaleX(-1) rotate(3deg) scale(1.07)}}
+.mail .wrap{padding-right:290px}
+.fgrid blockquote,.founder blockquote{text-wrap:balance}
+.starthere span{display:block}
+.starthere{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:26px;background:var(--cr);color:var(--k);padding:16px 22px;width:fit-content;max-width:100%}
+.starthere img{height:64px}
+.starthere small{font:800 12px var(--b);letter-spacing:.2em;display:block}
+.starthere b{font:400 30px var(--d);text-transform:uppercase;line-height:1}
+.fgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.sil{background:var(--c);position:relative;overflow:hidden;aspect-ratio:4/5;display:grid;place-items:end center}
+.sil .dots{inset:-20%;color:var(--g);opacity:.55}
+.sil svg{position:relative;width:86%;display:block}
+.fgrid blockquote{font:400 clamp(34px,4.4vw,62px) var(--d);text-transform:uppercase;line-height:1;color:var(--g);margin:16px 0}
+.fins{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.fin{background:var(--k);color:var(--cr);position:relative;transition:transform .2s}
+.fin:hover{transform:translate(-5px,-5px);box-shadow:10px 10px 0 var(--c)}
+.fin .sil{aspect-ratio:1;background:#161616}
+.fin .medal{position:absolute;right:16px;top:16px}
+.fin .tx{padding:20px 22px 24px}
+.fin small{font:800 12px var(--b);letter-spacing:.18em;color:var(--g);text-transform:uppercase}
+.slot.on{background:var(--cr);color:var(--k)}
+.slot.on img{max-height:84px;margin:0 auto 8px}
+.host img{height:90px;background:var(--cr);padding:10px;margin-top:10px}
+.smk{display:flex;align-items:center;gap:8px;background:var(--cr);color:var(--k);padding:6px 10px 6px 6px;font:800 10px var(--b);letter-spacing:.14em;line-height:1.2;box-shadow:0 0 0 3px var(--g),0 0 22px rgba(17,246,142,.8);position:relative}
+.smk:after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--g)}
+.smk img{height:34px}.smk b{display:block;font:400 17px var(--d);letter-spacing:.03em}
+@media(max-width:860px){.fgrid,.fins{grid-template-columns:1fr}.mega{width:120px;right:6px;top:12px;margin-top:0}.mail .wrap{padding-right:24px}.mail h2{padding-right:110px}.sil{max-width:340px}}
+
 footer{padding:70px 0 50px;text-align:center}
 footer img{width:260px;margin:0 auto 22px}
 footer .links{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font:800 13px var(--b);letter-spacing:.16em;text-transform:uppercase;margin:18px 0}
@@ -237,6 +277,14 @@ section{padding:70px 0}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="fp" viewBox="0 0 40 90"><path d="M20 2c11 0 17 10 17 24 0 12-5 22-8 30H11C8 48 3 38 3 26 3 12 9 2 20 2z"/><path d="M11 62h18c2 8 1 18-2 24-3 4-11 4-14 0-3-6-4-16-2-24z"/></symbol>
+<symbol id="person" viewBox="0 0 200 220"><circle cx="100" cy="70" r="44"/><path d="M14 220c0-56 36-88 86-88s86 32 86 88z"/></symbol>
+<filter id="grit"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7"/></filter>
+<pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.1" fill="#ECE8DE"/></pattern>
+<linearGradient id="htg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".7" stop-color="#000"/></linearGradient>
+<mask id="htm"><rect width="260" height="200" fill="url(#htg)"/></mask>
+</defs></svg>
 
 <nav>
   <a href="#top"><img src="images/logo-cream.png" alt="Run It BlaKC Social Run Club"></a>
@@ -245,9 +293,11 @@ section{padding:70px 0}
     <li><a href="#mission">Mission</a></li>
     <li><a href="#routes">Routes</a></li>
     <li><a href="#races">Races</a></li>
+    <li><a href="#founder">Founder</a></li>
     <li><a href="#gallery">Gallery</a></li>
     <li><a href="#merch">Merch</a></li>
     <li><a href="#sponsors">Sponsors</a></li>
+    <li><a href="press.html">Press</a></li>
   </ul>
   <a class="btn" href="#join">Join Free</a>
 </nav>
@@ -272,6 +322,9 @@ section{padding:70px 0}
 </header>
 
 <section class="mail" id="list" style="padding:46px 0">
+  <svg class="mega" viewBox="0 0 260 200" aria-hidden="true"><g filter="url(#grit)"><g fill="#0B0B0B"><polygon points="70,66 196,18 196,160 70,116"/><ellipse cx="198" cy="89" rx="15" ry="73"/><rect x="28" y="64" width="48" height="54" rx="7"/><rect x="14" y="74" width="18" height="34" rx="4"/><rect x="46" y="112" width="20" height="56" rx="6" transform="rotate(12 56 140)"/></g>
+<g mask="url(#htm)"><polygon points="70,66 196,18 196,160 70,116" fill="url(#ht)"/><rect x="28" y="64" width="48" height="54" rx="7" fill="url(#ht)"/></g>
+<g fill="none" stroke="#0B0B0B" stroke-width="8" stroke-linecap="round"><path d="M224 60q14 29 0 58"/><path d="M240 40q24 49 0 98"/></g></g></svg>
   <div class="wrap">
     <div><span class="eyebrow">Mailing list</span><h2>Never miss a run</h2><p style="font-weight:600;margin-top:8px">Run changes, events, race sign-ups and merch drops, straight to your inbox.</p></div>
     <form data-msg="You're on the list. Check your inbox.">
@@ -287,7 +340,7 @@ section{padding:70px 0}
     <div class="top"><div><span class="eyebrow">Our sponsors</span><h2>The people behind the miles</h2></div><a class="btn alt" href="#sponsors">Become a Sponsor</a></div>
     <p class="lede" style="margin-top:10px">Our sponsors keep the water cold, the events free and the movement growing across Kansas City.</p>
     <div class="slots">
-      <div class="slot on"><div><small>HOME BASE PARTNER</small><b>Ruby Jean's Juicery</b></div></div>
+      <a class="slot on" target="_blank" rel="noopener" href="https://www.rubyjeansjuicery.com"><div><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"><small>HOME BASE PARTNER</small><b>Ruby Jean's Juicery</b></div></a>
       <a class="slot open" href="#sponsors">Your brand here</a>
       <a class="slot open" href="#sponsors">Your brand here</a>
       <a class="slot open" href="#sponsors">Your brand here</a>
@@ -296,10 +349,12 @@ section{padding:70px 0}
 </section>
 
 <section id="runs" class="on-k">
+  <div class="trail" data-n="10" style="right:0;top:120px;color:var(--g);transform:rotate(-12deg)"></div>
   <div class="wrap">
     <span class="eyebrow">Every week</span>
     <h2 class="rv">Two runs.<br>One starting line.</h2>
     <p class="lede rv">We meet at Ruby Jean's Juicery, 3000 Troost Ave, Kansas City, MO. Around here we call it 3000 Truth.</p>
+    <div class="starthere rv"><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"><div><small>WE START HERE</small><b>Ruby Jean's Juicery</b><span style="font-weight:600">3000 Troost Ave, Kansas City, MO</span></div><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Ruby+Jean%27s+Juicery+3000+Troost+Ave+Kansas+City+MO">Directions</a></div>
     <div class="runs">
       <div class="run rv">
         <div class="day">Truth<br>Tuesdays</div><div class="t">6PM</div>
@@ -319,6 +374,7 @@ section{padding:70px 0}
 </section>
 
 <section id="mission" class="green">
+  <div class="trail" data-n="12" style="right:0;top:26px;transform:rotate(-7deg)"></div>
   <div class="dots" style="width:420px;height:420px;right:-120px;bottom:-120px"></div>
   <div class="wrap mis">
     <div>
@@ -342,7 +398,7 @@ section{padding:70px 0}
       <span class="insert">SWIPE TO SELECT &#9654;</span>
     </div>
     <div class="stage" id="stage">
-      <canvas id="cv"></canvas>
+      <div id="map"></div>
       <div class="hud">
         <div>
           <div><span class="lvl" id="rLvl">EASY</span><div class="rname" id="rName">Truth Tuesday</div></div>
@@ -363,11 +419,12 @@ section{padding:70px 0}
       <div class="pips" id="pips"></div>
       <a class="btn" id="runThis" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Ruby+Jean%27s+Juicery+3000+Troost+Ave+Kansas+City+MO">Run This Route</a>
     </div>
-    <p class="rnote">Every route starts and ends at Ruby Jean's Juicery. Drag the course to spin it.</p>
+    <p class="rnote">Real Kansas City streets, buildings and hills. Every route starts and ends at Ruby Jean's Juicery. Drag to spin the city.</p>
   </div>
 </section>
 
 <section id="join" class="green">
+  <div class="trail" data-n="9" style="right:0;top:90px;transform:rotate(10deg)"></div>
   <div class="wrap">
     <span class="eyebrow">Membership</span>
     <h2 class="rv">Join the club.<br>Fuel the movement.</h2>
@@ -410,6 +467,7 @@ section{padding:70px 0}
 </section>
 
 <section id="races" class="on-k">
+  <div class="trail" data-n="10" style="right:2%;top:110px;color:var(--g);transform:rotate(-10deg)"></div>
   <div class="wrap">
     <span class="eyebrow">2027 race calendar</span>
     <h2 class="rv">We train together.<br>We finish together.</h2>
@@ -422,25 +480,31 @@ section{padding:70px 0}
   </div>
 </section>
 
-<section id="people" class="green">
-  <div class="wrap">
-    <span class="eyebrow">The people</span>
-    <h2 class="rv">Founder and finishers</h2>
-    <div class="ppl">
-      <div class="founder rv">
-        <div class="big">JAI</div>
-        <span class="lvl">FOUNDER</span>
-        <h3 style="margin-top:12px">Najai "Jai" Southall</h3>
-        <blockquote>"All paces and all faces."</blockquote>
-        <p>Jai holds a degree in exercise science and kinesiology. She challenged herself to run a mile every day for a year, wanted more people to run with, and built the club Kansas City was missing.</p>
-      </div>
-      <div class="cards">
-        <div class="card rv"><div class="medal">5K</div><div><small>Finisher spotlight</small><h3>First 5K</h3><p>From the first Tuesday walk to a finish line.</p></div></div>
-        <div class="card rv"><div class="medal">13.1</div><div><small>Finisher spotlight</small><h3>First Half Marathon</h3><p>Saturday long runs turned into race day.</p></div></div>
-        <div class="card rv"><div class="medal">26.2</div><div><small>Finisher spotlight</small><h3>Marathon Finisher</h3><p>The full distance, with the club at the tunnel.</p></div></div>
-        <a class="btn" href="#join">Crossed a Finish Line? Tell Us</a>
-      </div>
+<section id="founder" class="on-k">
+  <div class="wrap fgrid">
+    <div class="sil rv"><div class="dots"></div><svg viewBox="0 0 200 220" fill="#fff"><use href="#person"/></svg></div>
+    <div>
+      <span class="eyebrow">The founder</span>
+      <h2 class="rv">Najai "Jai" Southall</h2>
+      <blockquote class="rv">"All paces and all faces."</blockquote>
+      <p class="lede rv">Jai holds a degree in exercise science and kinesiology. She challenged herself to run a mile every day for a year, wanted more people to run with, and built the club Kansas City was missing.</p>
+      <div class="rv" style="margin-top:26px"><a class="btn" href="#join">Run With Jai</a></div>
     </div>
+  </div>
+</section>
+
+<section id="finishers" class="green">
+  <div class="trail" data-n="9" style="right:2%;top:70px;transform:rotate(-8deg)"></div>
+  <div class="wrap">
+    <span class="eyebrow">Finisher spotlight</span>
+    <h2 class="rv">They finished.<br>We celebrate.</h2>
+    <p class="lede rv" style="font-weight:600">Every month we spotlight members who crossed a finish line. Your name could be next.</p>
+    <div class="fins">
+      <div class="fin rv"><div class="sil"><svg viewBox="0 0 200 220" fill="#fff"><use href="#person"/></svg></div><div class="medal">5K</div><div class="tx"><small>Finisher spotlight</small><h3>First 5K</h3><p>From the first Tuesday walk to a finish line.</p></div></div>
+      <div class="fin rv"><div class="sil"><svg viewBox="0 0 200 220" fill="#fff"><use href="#person"/></svg></div><div class="medal">13.1</div><div class="tx"><small>Finisher spotlight</small><h3>First Half Marathon</h3><p>Saturday long runs turned into race day.</p></div></div>
+      <div class="fin rv"><div class="sil"><svg viewBox="0 0 200 220" fill="#fff"><use href="#person"/></svg></div><div class="medal">26.2</div><div class="tx"><small>Finisher spotlight</small><h3>Marathon Finisher</h3><p>The full distance, with the club at the tunnel.</p></div></div>
+    </div>
+    <div style="margin-top:28px"><a class="btn" href="#join">Crossed a Finish Line? Tell Us</a></div>
   </div>
 </section>
 
@@ -477,7 +541,7 @@ section{padding:70px 0}
         <div class="rv"><h3>Mile Marker</h3><p>Sponsor an event or race day, with on-site and social features.</p></div>
         <div class="rv"><h3>Finish Line</h3><p>Season partner. Your brand on the gear, the site and the tunnel.</p></div>
       </div>
-      <div class="host rv">Home base partner<b>Ruby Jean's Juicery</b></div>
+      <div class="host rv">Home base partner<b>Ruby Jean's Juicery</b><img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt="Ruby Jean's Juicery"></div>
     </div>
     <div class="rv" style="background:var(--c);padding:34px;align-self:start">
       <h3 style="margin-bottom:18px">Become a sponsor</h3>
@@ -493,13 +557,13 @@ section{padding:70px 0}
   </div>
 </section>
 
-<div class="press"><small>AS SEEN ON</small><span>KCTV5</span><span>Visit KC</span><span>Axios Kansas City</span><span>KCtoday</span></div>
+<div class="press"><small>AS SEEN ON</small><span>KCTV5</span><span>Visit KC</span><span>Axios Kansas City</span><span>KCtoday</span><a class="btn" href="press.html">Read the Stories</a></div>
 
 <footer>
   <div class="wrap">
     <img src="images/logo-cream.png" alt="Run It BlaKC Social Run Club">
     <p>Ruby Jean's Juicery, 3000 Troost Ave, Kansas City, MO<br>Tuesdays 6PM and Saturdays 8AM</p>
-    <div class="links"><a href="#runs">Runs</a><a href="#routes">Routes</a><a href="#join">Membership</a><a href="#merch">Merch</a><a href="#sponsors">Sponsors</a><a target="_blank" rel="noopener" href="https://www.instagram.com/runitblakc/">Instagram</a></div>
+    <div class="links"><a href="#runs">Runs</a><a href="#routes">Routes</a><a href="#join">Membership</a><a href="#merch">Merch</a><a href="#sponsors">Sponsors</a><a href="press.html">Press and Blog</a><a target="_blank" rel="noopener" href="https://www.instagram.com/runitblakc/">Instagram</a></div>
     <p style="opacity:.6;font-size:14px">&copy; 2026 Run It BlaKC Social Run Club. All faces, all paces.</p>
   </div>
 </footer>
@@ -528,6 +592,8 @@ tick();setInterval(tick,30000);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(e=>io.observe(e));
 
+/* footprint trails */
+$$('.trail').forEach(t=>{const n=+t.dataset.n;t.style.width=n*62+'px';for(let i=0;i<n;i++){t.insertAdjacentHTML('beforeend','<svg viewBox="0 0 40 90" fill="currentColor" style="left:'+i*62+'px;top:'+(i%2?58:4)+'px;transform:rotate('+(90+(i%2?6:-6))+'deg);transition-delay:'+i*.13+'s"><use href="#fp"/></svg>')}io.observe(t)});
 /* toast + forms */
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 $$('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();toast(f.dataset.msg);f.reset()}));
@@ -535,54 +601,57 @@ $$('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toa
 $$('#amts button').forEach(b=>b.addEventListener('click',()=>{$$('#amts button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#amt').textContent=b.textContent;$('#tierSel').options[1].textContent='Pace Setter: '+b.textContent+' a month'}));
 $$('[data-tier]').forEach(b=>b.addEventListener('click',()=>{$('#tierSel').selectedIndex=b.dataset.tier=='Free Member'?0:1}));
 
-/* ROUTES. Swap each pts array for the club's real course (Strava export) when ready. */
-const ROUTES=[
- {lvl:'EASY',name:'Truth Tuesday',mi:2,diff:2,pts:[[0,0],[4,0],[4,-3],[0,-3],[-3,-3],[-3,0]]},
- {lvl:'MEDIUM',name:'The Middle Four',mi:4,diff:4,pts:[[0,0],[5,0],[5,-3],[2,-3],[2,-6],[-3,-6],[-3,-2],[-6,-2],[-6,2],[-2,2],[-2,0]]},
- {lvl:'ADVANCED',name:'Saturday Six',mi:6,diff:6,pts:[[0,0],[6,0],[6,-4],[3,-4],[3,-7],[7,-7],[7,-10],[-1,-10],[-1,-6],[-5,-6],[-5,-9],[-8,-9],[-8,-2],[-4,-2],[-4,3],[1,3],[1,1],[0,1]]}
-];
-function smooth(p,n){for(let k=0;k<n;k++){const q=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}p=q}return p}
-ROUTES.forEach(r=>{const xs=r.pts.map(p=>p[0]),zs=r.pts.map(p=>p[1]);const cx=(Math.min(...xs)+Math.max(...xs))/2,cz=(Math.min(...zs)+Math.max(...zs))/2,sp=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs));
-  r.start=[(r.pts[0][0]-cx)/sp*10,(r.pts[0][1]-cz)/sp*10];r.path=smooth(r.pts,3).map(p=>[(p[0]-cx)/sp*10,(p[1]-cz)/sp*10])});
-const cv=$('#cv'),cx=cv.getContext('2d');let cur=0,yaw=.6,spin=.004,slide=0,W,H,run=0,vis=false;
-function size(){const r=cv.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;cx.setTransform(dp,0,0,dp,0,0)}
-addEventListener('resize',size);size();
-function pr(x,y,z){const c=Math.cos(yaw),s=Math.sin(yaw),xr=x*c-z*s,zr=x*s+z*c,P=1.02,D=19,zv=D+zr*Math.cos(P),f=Math.min(W,H*1.5)*1.05;return[W/2+slide+f*xr/zv,H*.56-f*(zr*Math.sin(P)+y*Math.cos(P))/zv,f/zv]}
-function line(pts,close){cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));if(close)cx.closePath();cx.stroke()}
-function draw(){
-  if(!vis){requestAnimationFrame(draw);return}
-  const R=ROUTES[cur];cx.clearRect(0,0,W,H);yaw+=spin;slide*=.82;
-  cx.lineWidth=1;cx.strokeStyle='rgba(17,246,142,.16)';
-  for(let i=-9;i<=9;i+=1.5){line([pr(i,0,-9),pr(i,0,9)]);line([pr(-9,0,i),pr(9,0,i)])}
-  const P=R.path.map(p=>pr(p[0],0,p[1]));
-  cx.lineJoin='round';cx.lineCap='round';
-  cx.strokeStyle='rgba(17,246,142,.18)';cx.lineWidth=26;line(P,1);
-  cx.strokeStyle='#0d3a26';cx.lineWidth=15;line(P,1);
-  cx.shadowColor='#11F68E';cx.shadowBlur=18;cx.strokeStyle='#11F68E';cx.lineWidth=5;line(P,1);cx.shadowBlur=0;
-  cx.setLineDash([10,14]);cx.strokeStyle='rgba(236,232,222,.7)';cx.lineWidth=1.5;line(P,1);cx.setLineDash([]);
-  /* mile posts */
-  for(let m=1;m<R.mi;m++){const p=R.path[Math.floor(R.path.length*m/R.mi)],a=pr(p[0],0,p[1]),b=pr(p[0],1.1,p[1]);cx.strokeStyle='#ECE8DE';cx.lineWidth=2;line([a,b]);cx.fillStyle='#ECE8DE';cx.font='800 '+Math.max(10,b[2]*.42)+'px Archivo,sans-serif';cx.textAlign='center';cx.fillText('MI '+m,b[0],b[1]-6)}
-  /* start flag */
-  const a=pr(R.start[0],0,R.start[1]),b=pr(R.start[0],2.2,R.start[1]);cx.strokeStyle='#fff';cx.lineWidth=3;line([a,b]);
-  cx.fillStyle='#11F68E';cx.fillRect(b[0],b[1],b[2]*3.4,b[2]*1.1);cx.fillStyle='#0B0B0B';cx.font='800 '+b[2]*.62+'px Archivo,sans-serif';cx.textAlign='left';cx.fillText('START',b[0]+b[2]*.3,b[1]+b[2]*.8);
-  /* runner */
-  run=(run+.0016*6/R.mi)%1;const n=R.path.length,fi=run*n,i0=Math.floor(fi),q=fi-i0,A=R.path[i0],B=R.path[(i0+1)%n],rp=pr(A[0]+(B[0]-A[0])*q,.25,A[1]+(B[1]-A[1])*q);
-  cx.shadowColor='#fff';cx.shadowBlur=24;cx.fillStyle='#fff';cx.beginPath();cx.arc(rp[0],rp[1],Math.max(5,rp[2]*.3),0,7);cx.fill();cx.shadowBlur=0;
-  requestAnimationFrame(draw)}
-new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);draw();
-function show(i,dir){cur=(i+3)%3;const R=ROUTES[cur];slide=(dir||0)*W;
+/* ROUTES on a real 3D map of Kansas City. Swap each RAW string for the club's Strava course when ready. */
+const RAW={"easy": "2838,7189,2860,7179,2851,7042,3339,7027,3339,7041,3682,7030,3693,7384,3678,7395,3702,7746,3490,7753,3493,7745,3464,7742,2768,7772,2742,7242,2756,7241,2758,7231,2863,7226,2860,7179,2838,7189", "med": "2838,7189,2860,7179,2813,6314,2818,6140,2693,6138,1435,6190,1422,6205,1409,6206,1456,7094,1455,7348,1488,7633,1523,7632,1533,7775,1555,7814,2889,7767,2860,7179,2838,7189", "adv": "2838,7189,2860,7179,2896,7419,3316,7403,3314,7397,3355,7396,3357,7426,3449,7468,3499,7527,3585,7521,3587,7568,3693,7564,3678,7395,3693,7384,3682,7030,3667,7017,3602,5692,3271,5703,3265,5599,1401,5665,1433,6194,1433,6204,1409,6206,1456,7094,1455,7348,1488,7633,1523,7632,1541,7802,1557,7815,1781,7810,2889,7767,2860,7179,2838,7189"};
+const dec=t=>{const a=t.split(',').map(Number),o=[];for(let i=0;i<a.length;i+=2)o.push([a[i]/1e5-94.6,a[i+1]/1e5+39]);return o};
+const hav=(a,b)=>{const r=Math.PI/180,x=(b[0]-a[0])*r*Math.cos((a[1]+b[1])/2*r),y=(b[1]-a[1])*r;return Math.hypot(x,y)*6371000};
+const ROUTES=[{lvl:'EASY',name:'Truth Tuesday',diff:2,c:dec(RAW.easy)},{lvl:'MEDIUM',name:'The Middle Four',diff:4,c:dec(RAW.med)},{lvl:'ADVANCED',name:'Saturday Six',diff:6,c:dec(RAW.adv)}];
+ROUTES.forEach(r=>{r.cum=[0];for(let i=1;i<r.c.length;i++)r.cum.push(r.cum[i-1]+hav(r.c[i-1],r.c[i]));r.m=r.cum[r.cum.length-1];r.mi=r.m/1609.34});
+function at(r,d){let i=1;while(i<r.cum.length-1&&r.cum[i]<d)i++;const q=(d-r.cum[i-1])/((r.cum[i]-r.cum[i-1])||1),A=r.c[i-1],B=r.c[i];return[A[0]+(B[0]-A[0])*q,A[1]+(B[1]-A[1])*q]}
+const st=$('#stage');let cur=0,ready=false,flying=false,vis=false,run=0,map=null,marks=[];
+const fc=g=>({type:'Feature',geometry:g,properties:{}});
+if(window.maplibregl){
+ map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',center:ROUTES[0].c[0],zoom:14.2,pitch:62,bearing:-25,interactive:false,maxPitch:75,attributionControl:{compact:true}});
+ map.on('load',()=>{
+  const sty=map.getStyle(),src=Object.keys(sty.sources).find(k=>sty.sources[k].type=='vector'),sym=(sty.layers.find(l=>l.type=='symbol')||{}).id;
+  try{map.addSource('dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14});
+   map.addSource('dem2',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14});
+   map.setTerrain({source:'dem',exaggeration:2});
+   map.addLayer({id:'hills',type:'hillshade',source:'dem2',paint:{'hillshade-shadow-color':'#000','hillshade-highlight-color':'#1f7a52','hillshade-accent-color':'#0b2a1c','hillshade-exaggeration':.7}},sym)}catch(e){}
+  sty.layers.filter(l=>l['source-layer']=='building').forEach(l=>map.setLayoutProperty(l.id,'visibility','none'));
+  const h=['coalesce',['get','render_height'],6];
+  map.addLayer({id:'b3d',type:'fill-extrusion',source:src,'source-layer':'building',minzoom:12,paint:{'fill-extrusion-color':['interpolate',['linear'],h,0,'#14291f',25,'#1b5239',90,'#11c474',200,'#11F68E'],'fill-extrusion-height':h,'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':.9}});
+  map.addSource('rt',{type:'geojson',data:fc({type:'LineString',coordinates:ROUTES[0].c})});
+  map.addSource('rn',{type:'geojson',data:fc({type:'Point',coordinates:ROUTES[0].c[0]})});
+  const lay={'line-join':'round','line-cap':'round'};
+  map.addLayer({id:'rg',type:'line',source:'rt',layout:lay,paint:{'line-color':'#11F68E','line-width':22,'line-blur':14,'line-opacity':.55}});
+  map.addLayer({id:'rl',type:'line',source:'rt',layout:lay,paint:{'line-color':'#11F68E','line-width':6}});
+  map.addLayer({id:'rd',type:'line',source:'rt',layout:lay,paint:{'line-color':'#fff','line-width':1.5,'line-dasharray':[2,3]}});
+  map.addLayer({id:'rr',type:'circle',source:'rn',paint:{'circle-radius':9,'circle-color':'#fff','circle-stroke-color':'#11F68E','circle-stroke-width':4,'circle-blur':.1}});
+  ready=true;show(cur)});
+ new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(st);
+ (function loop(){if(ready&&vis){const R=ROUTES[cur];if(!flying&&sx===null)map.setBearing(map.getBearing()+.06);run=(run+.0009*6/R.mi)%1;map.getSource('rn').setData(fc({type:'Point',coordinates:at(R,run*R.m)}))}requestAnimationFrame(loop)})();
+}else{$('#map').innerHTML='<p style="padding:40px">The 3D map could not load. Refresh to try again.</p>'}
+function mk(t,c,ll){const e=document.createElement('div');e.className='mk '+c;e.textContent=t;marks.push(new maplibregl.Marker({element:e,anchor:'bottom',offset:[0,-10]}).setLngLat(ll).addTo(map))}
+function show(i,dir){cur=(i+3)%3;const R=ROUTES[cur];
   $('#rLvl').textContent=R.lvl;$('#rName').textContent=R.name;$('#rIdx').textContent='0'+(cur+1);
-  $('#rDist').textContent=R.mi.toFixed(1)+' MI';$('#rW').textContent=R.mi*18+' MIN';$('#rJ').textContent=R.mi*12+' MIN';$('#rR').textContent=R.mi*9+' MIN';
+  $('#rDist').textContent=R.mi.toFixed(1)+' MI';$('#rW').textContent=Math.round(R.mi*18)+' MIN';$('#rJ').textContent=Math.round(R.mi*12)+' MIN';$('#rR').textContent=Math.round(R.mi*9)+' MIN';
   $('#rMeter').innerHTML=[1,2,3,4,5,6].map(k=>'<i class="'+(k<=R.diff?'on':'')+'"></i>').join('');
-  $$('#pips button').forEach((b,k)=>b.classList.toggle('on',k==cur))}
+  $$('#pips button').forEach((b,k)=>b.classList.toggle('on',k==cur));
+  if(!ready)return;run=0;
+  map.getSource('rt').setData(fc({type:'LineString',coordinates:R.c}));
+  marks.forEach(m=>m.remove());marks=[];{const e=document.createElement('div');e.className='smk';e.innerHTML='<img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt=""><span>START HERE<b>Ruby Jean\'s Juicery</b></span>';marks.push(new maplibregl.Marker({element:e,anchor:'bottom',offset:[0,-16]}).setLngLat(R.c[0]).addTo(map))}for(let m=1;m<R.mi-.3;m++)mk('MI '+m,'',at(R,m*1609.34));
+  const bb=R.c.reduce((b,c)=>b.extend(c),new maplibregl.LngLatBounds(R.c[0],R.c[0])),small=st.clientWidth<700,bearing=map.getBearing()+(dir||0)*80;
+  const cam=map.cameraForBounds(bb,{padding:small?{top:120,bottom:150,left:20,right:20}:{top:110,bottom:120,left:80,right:80},bearing});
+  flying=true;map.flyTo({center:cam.center,zoom:cam.zoom-.25,pitch:62,bearing,duration:1800,essential:true});map.once('moveend',()=>flying=false)}
 $('#pips').innerHTML=ROUTES.map(r=>'<button>'+r.lvl+'</button>').join('');
 $$('#pips button').forEach((b,k)=>b.addEventListener('click',()=>show(k,k>cur?1:-1)));
 $('#prev').onclick=()=>show(cur-1,-1);$('#nextR').onclick=()=>show(cur+1,1);
-let sx=null,sy0,drag=0;const st=$('#stage');
-st.addEventListener('pointerdown',e=>{if(e.target.closest('.arrow'))return;sx=e.clientX;sy0=e.clientX;drag=0});
-addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-sy0;sy0=e.clientX;drag=e.clientX-sx;yaw+=dx*.006});
-addEventListener('pointerup',()=>{if(sx===null)return;if(Math.abs(drag)>W*.22)show(cur+(drag<0?1:-1),drag<0?1:-1);sx=null});
-st.addEventListener('keydown',e=>{if(e.key=='ArrowRight')show(cur+1,1);if(e.key=='ArrowLeft')show(cur-1,-1)});st.tabIndex=0;
+var sx=null,lastX,drag=0;
+st.addEventListener('pointerdown',e=>{if(e.target.closest('.arrow'))return;sx=lastX=e.clientX;drag=0});
+addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-lastX;lastX=e.clientX;drag=e.clientX-sx;if(ready&&!flying)map.setBearing(map.getBearing()-dx*.3)});
+addEventListener('pointerup',()=>{if(sx===null)return;const d=drag;sx=null;if(Math.abs(d)>st.clientWidth*.3)show(cur+(d<0?1:-1),d<0?1:-1)});
+st.tabIndex=0;st.addEventListener('keydown',e=>{if(e.key=='ArrowRight')show(cur+1,1);if(e.key=='ArrowLeft')show(cur-1,-1)});
 show(0);
 
 /* gallery tiles */
