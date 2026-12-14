@@ -303,10 +303,35 @@ section>.wrap{position:relative;z-index:1}
 .mis h2 em{font-style:normal;color:#fff}
 .pill>div{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center}
 .pill svg{width:50px;height:50px;stroke:var(--g);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:860px){.runsgrid{grid-template-columns:1fr;gap:10px}.flagcol:after{display:none}#flagcv{width:150px;height:343px}.first{grid-template-columns:1fr}}
+@media(max-width:860px){.runsgrid{grid-template-columns:1fr;gap:10px}.flagcol:after{display:none}.first{grid-template-columns:1fr}}
 @media(min-width:861px) and (max-width:1100px){.runsgrid{grid-template-columns:200px 1fr;gap:28px}#flagcv{width:200px;height:457px}.flagcol:after{left:14px;top:450px;width:4px}}
 
 .tagr{display:inline-block;font:800 11px var(--b);letter-spacing:.18em;text-transform:uppercase;border:2px solid var(--g);color:var(--g);padding:3px 8px;margin-bottom:8px}
+
+@media(max-width:860px){
+.hero{padding-top:84px;min-height:calc(100svh + 70px)}
+.hero .next .lbl2{display:none}
+.hero .tape{font-size:15px;padding:6px 0}
+.arrow{top:40%;bottom:auto;transform:none;width:40px;height:40px;font-size:20px;background:rgba(11,11,11,.6)}
+.arrow.l{left:6px}.arrow.r{right:6px}
+.hero>.wrap{justify-content:flex-end}
+.hero h1{font-size:clamp(56px,17vw,110px);line-height:.9}
+.hero .lede{font-size:15px;margin-top:12px}
+.hero .next{transform:none;margin-top:12px;padding:8px 12px;gap:4px 10px;font-size:10.5px;flex-wrap:nowrap;white-space:nowrap;background:rgba(0,0,0,.7);color:var(--cr);border-left:4px solid var(--g)}
+.hero .next b{font-size:17px;color:var(--g)}
+.hero .next .pulse{background:var(--g);width:8px;height:8px}
+.hero .row{margin-top:14px;gap:8px;flex-wrap:nowrap;width:100%}
+.hero .row .btn{flex:1;min-height:46px;padding:0 8px;font-size:11.5px;letter-spacing:.06em}
+.hero .tapes{margin:22px -5% 8px}
+.hero:after{background:linear-gradient(0deg,#000 0,rgba(0,0,0,.9) 30%,rgba(0,0,0,0) 70%)}
+#runs{position:relative}
+.flagcol{position:absolute;right:10px;top:40px}
+#flagcv{width:92px;height:210px}
+#runs h2,#runs .lede{padding-right:96px}
+.mis h2{font-size:8.3vw}
+.mis h2 .nw{white-space:nowrap}
+.mis h2 em{display:block}
+}
 
 footer{padding:70px 0 50px;text-align:center}
 footer img{width:260px;margin:0 auto 22px}
@@ -322,9 +347,10 @@ section{padding:70px 0}
 .runs,.first,.mis,.tiers,.where,.ppl,.sp,.two{grid-template-columns:1fr}
 .shop{grid-template-columns:1fr 1fr}
 .gal{grid-template-columns:1fr 1fr}
-.race{grid-template-columns:96px 1fr}.race .btn{grid-column:1/-1}
-.race .dt{font-size:32px}
-.arrow{width:46px;height:46px;top:auto;bottom:118px;transform:none}
+.race{display:block;border:3px solid #2e2e2e;padding:18px 18px 16px;margin-bottom:12px}.race:hover{padding-left:18px}
+.race .dt{font-size:36px;display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.race .dt small{display:inline;font-size:12px}
+.race .tagr{float:right;margin-top:-46px}.race h3{font-size:26px}.race p{margin-top:4px}.race .btn{width:100%;margin-top:14px;min-height:46px}
+
 .stat{min-width:0;padding:8px 10px}.stat b{font-size:22px}
 .hud{padding:12px}
 .tape{font-size:19px}
@@ -358,7 +384,7 @@ section{padding:70px 0}
   <div class="wrap" style="position:relative">
     <h1><span>All Faces.</span><span class="o">All Paces.</span></h1>
     <p class="lede" style="font-weight:600">Kansas City's social run club. Walk it, jog it or run it.<br>Nobody finishes alone.</p>
-    <div class="next"><i class="pulse"></i>Next run <b id="nxName">Saturday 8AM</b> starts in <b id="nxIn">--</b></div>
+    <div class="next"><i class="pulse"></i>Next run <b id="nxName">Saturday 8AM</b> <span class="lbl2">starts in</span> <b id="nxIn">--</b></div>
     <div class="row">
       <a class="btn" href="#join">Become a Member</a>
       <a class="btn alt" href="#routes">Pick Your Route</a>
@@ -423,7 +449,7 @@ section{padding:70px 0}
   <div class="wrap mis">
     <div>
       <span class="eyebrow">The mission</span>
-      <h2 class="rv">More than a run club. <em>A movement.</em></h2>
+      <h2 class="rv"><span class="nw">More than a run club.</span> <em>A movement.</em></h2>
       <p class="lede rv" style="font-weight:600">Run It BlaKC started in May 2024 to give Kansas City's Black community a place to move together, feel safe and build trust. Everybody is welcome. Every finisher gets celebrated.</p>
       <div class="row rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="#join">Run With Us</a><a class="btn alt" href="#sponsors">Back the Mission</a></div>
     </div>
