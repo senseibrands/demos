@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Montserrat:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
-<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<link href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
 <style>
 :root{--g:#11F68E;--k:#0B0B0B;--c:#2C2B2B;--cr:#ECE8DE;--d:'Anton',Impact,sans-serif;--b:'Archivo',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -98,7 +98,7 @@ nav .btn{min-height:42px;padding:0 18px;background:var(--g);color:var(--k);borde
 @keyframes bl{50%{opacity:.15}}
 .stage{position:relative;margin-top:34px;border:3px solid var(--g);background:#050806;box-shadow:0 0 60px rgba(17,246,142,.18);touch-action:pan-y;user-select:none}
 .stage #map{width:100%;height:min(68vh,620px);cursor:grab;background:#050806}
-.mk{background:var(--g);color:var(--k);font:800 11px var(--b);letter-spacing:.12em;padding:3px 7px;box-shadow:0 0 12px rgba(17,246,142,.7)}
+.mk{width:max-content;background:var(--g);color:var(--k);font:800 11px var(--b);letter-spacing:.12em;padding:3px 7px;box-shadow:0 0 12px rgba(17,246,142,.7)}
 .mk.s{background:#fff;font-size:12px;padding:5px 9px}
 .hud{background:linear-gradient(#050806cc,transparent 26%,transparent 70%,#050806cc)}
 .hud{position:absolute;inset:0;pointer-events:none;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
@@ -245,7 +245,7 @@ section>.wrap{position:relative;z-index:1}
 .slot.on{background:var(--cr);color:var(--k)}
 .slot.on img{max-height:84px;margin:0 auto 8px}
 .host img{height:90px;background:var(--cr);padding:10px;margin-top:10px}
-.smk{display:flex;align-items:center;gap:8px;background:var(--cr);color:var(--k);padding:6px 10px 6px 6px;font:800 10px var(--b);letter-spacing:.14em;line-height:1.2;box-shadow:0 0 0 3px var(--g),0 0 22px rgba(17,246,142,.8);position:relative}
+.smk{width:max-content;white-space:nowrap;display:flex;align-items:center;gap:8px;background:var(--cr);color:var(--k);padding:6px 10px 6px 6px;font:800 10px var(--b);letter-spacing:.14em;line-height:1.2;box-shadow:0 0 0 3px var(--g),0 0 22px rgba(17,246,142,.8);position:relative}
 .smk:after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--g)}
 .smk img{height:34px}.smk b{display:block;font:400 17px var(--d);letter-spacing:.03em}
 @media(max-width:860px){.fgrid,.fins{grid-template-columns:1fr}.mega{width:120px;right:6px;top:12px;margin-top:0}.mail .wrap{padding-right:24px}.mail h2{padding-right:110px}.sil{max-width:340px}}
@@ -616,7 +616,7 @@ if(window.maplibregl){
   const sty=map.getStyle(),src=Object.keys(sty.sources).find(k=>sty.sources[k].type=='vector'),sym=(sty.layers.find(l=>l.type=='symbol')||{}).id;
   try{map.addSource('dem',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14});
    map.addSource('dem2',{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14});
-   map.setTerrain({source:'dem',exaggeration:2});
+   map.setTerrain({source:'dem',exaggeration:1.5});
    map.addLayer({id:'hills',type:'hillshade',source:'dem2',paint:{'hillshade-shadow-color':'#000','hillshade-highlight-color':'#1f7a52','hillshade-accent-color':'#0b2a1c','hillshade-exaggeration':.7}},sym)}catch(e){}
   sty.layers.filter(l=>l['source-layer']=='building').forEach(l=>map.setLayoutProperty(l.id,'visibility','none'));
   const h=['coalesce',['get','render_height'],6];
@@ -628,6 +628,7 @@ if(window.maplibregl){
   map.addLayer({id:'rl',type:'line',source:'rt',layout:lay,paint:{'line-color':'#11F68E','line-width':6}});
   map.addLayer({id:'rd',type:'line',source:'rt',layout:lay,paint:{'line-color':'#fff','line-width':1.5,'line-dasharray':[2,3]}});
   map.addLayer({id:'rr',type:'circle',source:'rn',paint:{'circle-radius':9,'circle-color':'#fff','circle-stroke-color':'#11F68E','circle-stroke-width':4,'circle-blur':.1}});
+  const ac=document.querySelector('.maplibregl-ctrl-attrib');if(ac){ac.classList.remove('maplibregl-compact-show');ac.removeAttribute('open')}
   ready=true;show(cur)});
  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(st);
  (function loop(){if(ready&&vis){const R=ROUTES[cur];if(!flying&&sx===null)map.setBearing(map.getBearing()+.06);run=(run+.0009*6/R.mi)%1;map.getSource('rn').setData(fc({type:'Point',coordinates:at(R,run*R.m)}))}requestAnimationFrame(loop)})();
@@ -643,7 +644,7 @@ function show(i,dir){cur=(i+3)%3;const R=ROUTES[cur];
   marks.forEach(m=>m.remove());marks=[];{const e=document.createElement('div');e.className='smk';e.innerHTML='<img src="https://images.squarespace-cdn.com/content/v1/657b930f03e2cd20d33ab6ad/22fb8114-13d9-4659-9b3e-9e42f662e956/NewFace-01.png?format=500w" alt=""><span>START HERE<b>Ruby Jean\'s Juicery</b></span>';marks.push(new maplibregl.Marker({element:e,anchor:'bottom',offset:[0,-16]}).setLngLat(R.c[0]).addTo(map))}for(let m=1;m<R.mi-.3;m++)mk('MI '+m,'',at(R,m*1609.34));
   const bb=R.c.reduce((b,c)=>b.extend(c),new maplibregl.LngLatBounds(R.c[0],R.c[0])),small=st.clientWidth<700,bearing=map.getBearing()+(dir||0)*80;
   const cam=map.cameraForBounds(bb,{padding:small?{top:120,bottom:150,left:20,right:20}:{top:110,bottom:120,left:80,right:80},bearing});
-  flying=true;map.flyTo({center:cam.center,zoom:cam.zoom-.25,pitch:62,bearing,duration:1800,essential:true});map.once('moveend',()=>flying=false)}
+  flying=true;map.flyTo({center:cam.center,zoom:cam.zoom-.25,pitch:62,bearing,duration:1800,essential:true});map.once('moveend',()=>{const c=map.project(bb.getCenter()),dx=c.x-st.clientWidth/2,dy=c.y-st.clientHeight/2;if(Math.hypot(dx,dy)>30){map.panBy([dx,dy],{duration:500});map.once('moveend',()=>flying=false)}else flying=false})}
 $('#pips').innerHTML=ROUTES.map(r=>'<button>'+r.lvl+'</button>').join('');
 $$('#pips button').forEach((b,k)=>b.addEventListener('click',()=>show(k,k>cur?1:-1)));
 $('#prev').onclick=()=>show(cur-1,-1);$('#nextR').onclick=()=>show(cur+1,1);
