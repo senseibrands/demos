@@ -216,9 +216,6 @@ label.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(
 @media(max-width:860px){.mail .wrap,.mail form{grid-template-columns:1fr}.slots{grid-template-columns:1fr 1fr}.slot.on{grid-column:1/-1}}
 
 /* footprints, megaphone, founder, finishers */
-.trail{position:absolute;height:120px;pointer-events:none;transform-origin:left center;z-index:0}
-.trail svg{position:absolute;width:34px;height:76px;opacity:0;transition:opacity .4s}
-.trail.in svg{opacity:.17}
 section>.wrap{position:relative;z-index:1}
 .mail{position:relative;overflow:hidden}
 .mega{position:absolute;right:max(16px,calc(50% - 640px));top:50%;margin-top:-95px;width:240px;pointer-events:none;animation:shout 2.6s ease-in-out infinite}
@@ -349,7 +346,6 @@ section{padding:70px 0}
 </section>
 
 <section id="runs" class="on-k">
-  <div class="trail" data-n="10" style="right:0;top:120px;color:var(--g);transform:rotate(-12deg)"></div>
   <div class="wrap">
     <span class="eyebrow">Every week</span>
     <h2 class="rv">Two runs.<br>One starting line.</h2>
@@ -374,7 +370,6 @@ section{padding:70px 0}
 </section>
 
 <section id="mission" class="green">
-  <div class="trail" data-n="12" style="right:0;top:26px;transform:rotate(-7deg)"></div>
   <div class="dots" style="width:420px;height:420px;right:-120px;bottom:-120px"></div>
   <div class="wrap mis">
     <div>
@@ -424,7 +419,6 @@ section{padding:70px 0}
 </section>
 
 <section id="join" class="green">
-  <div class="trail" data-n="9" style="right:0;top:90px;transform:rotate(10deg)"></div>
   <div class="wrap">
     <span class="eyebrow">Membership</span>
     <h2 class="rv">Join the club.<br>Fuel the movement.</h2>
@@ -467,7 +461,6 @@ section{padding:70px 0}
 </section>
 
 <section id="races" class="on-k">
-  <div class="trail" data-n="10" style="right:2%;top:110px;color:var(--g);transform:rotate(-10deg)"></div>
   <div class="wrap">
     <span class="eyebrow">2027 race calendar</span>
     <h2 class="rv">We train together.<br>We finish together.</h2>
@@ -494,7 +487,6 @@ section{padding:70px 0}
 </section>
 
 <section id="finishers" class="green">
-  <div class="trail" data-n="9" style="right:2%;top:70px;transform:rotate(-8deg)"></div>
   <div class="wrap">
     <span class="eyebrow">Finisher spotlight</span>
     <h2 class="rv">They finished.<br>We celebrate.</h2>
@@ -592,8 +584,6 @@ tick();setInterval(tick,30000);
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 $$('.rv').forEach(e=>io.observe(e));
 
-/* footprint trails */
-$$('.trail').forEach(t=>{const n=+t.dataset.n;t.style.width=n*62+'px';for(let i=0;i<n;i++){t.insertAdjacentHTML('beforeend','<svg viewBox="0 0 40 90" fill="currentColor" style="left:'+i*62+'px;top:'+(i%2?58:4)+'px;transform:rotate('+(90+(i%2?6:-6))+'deg);transition-delay:'+i*.13+'s"><use href="#fp"/></svg>')}io.observe(t)});
 /* toast + forms */
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
 $$('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();toast(f.dataset.msg);f.reset()}));
@@ -630,7 +620,7 @@ if(window.maplibregl){
   map.addLayer({id:'rr',type:'circle',source:'rn',paint:{'circle-radius':9,'circle-color':'#fff','circle-stroke-color':'#11F68E','circle-stroke-width':4,'circle-blur':.1}});
   const ac=document.querySelector('.maplibregl-ctrl-attrib');if(ac){ac.classList.remove('maplibregl-compact-show');ac.removeAttribute('open')}
   ready=true;show(cur)});
- new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(st);
+ let seen=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&ready&&!seen){seen=true;show(cur)}}).observe(st);
  (function loop(){if(ready&&vis){const R=ROUTES[cur];if(!flying&&sx===null)map.setBearing(map.getBearing()+.06);run=(run+.0009*6/R.mi)%1;map.getSource('rn').setData(fc({type:'Point',coordinates:at(R,run*R.m)}))}requestAnimationFrame(loop)})();
 }else{$('#map').innerHTML='<p style="padding:40px">The 3D map could not load. Refresh to try again.</p>'}
 function mk(t,c,ll){const e=document.createElement('div');e.className='mk '+c;e.textContent=t;marks.push(new maplibregl.Marker({element:e,anchor:'bottom',offset:[0,-10]}).setLngLat(ll).addTo(map))}
