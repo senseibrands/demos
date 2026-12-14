@@ -84,8 +84,8 @@ nav .btn{min-height:42px;padding:0 18px;background:var(--g);color:var(--k);borde
 .run{padding:34px;border:3px solid var(--g);position:relative;overflow:hidden;transition:transform .2s}
 .run:hover{transform:translateY(-6px) rotate(-.6deg)}
 .run.f{background:var(--g);color:var(--k)}
-.run .day{font:400 clamp(44px,5.2vw,82px) var(--d);line-height:.9;text-transform:uppercase}
-.run .t{font:400 clamp(34px,4vw,56px) var(--d);line-height:1}
+.run .day{white-space:nowrap;font:400 clamp(32px,3.5vw,52px) var(--d);line-height:.9;text-transform:uppercase}
+.run .t{margin-top:6px;font:400 clamp(44px,5vw,76px) var(--d);line-height:1}
 .run ul{list-style:none;margin-top:18px;font-weight:600}
 .run li{padding:8px 0;border-top:2px solid currentColor}
 .first{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
@@ -301,6 +301,8 @@ section>.wrap{position:relative;z-index:1}
 @media(max-width:860px){.runsgrid{grid-template-columns:1fr;gap:10px}.flagcol:after{display:none}#flagcv{width:150px;height:343px}.first{grid-template-columns:1fr}}
 @media(min-width:861px) and (max-width:1100px){.runsgrid{grid-template-columns:200px 1fr;gap:28px}#flagcv{width:200px;height:457px}.flagcol:after{left:14px;top:450px;width:4px}}
 
+.tagr{display:inline-block;font:800 11px var(--b);letter-spacing:.18em;text-transform:uppercase;border:2px solid var(--g);color:var(--g);padding:3px 8px;margin-bottom:8px}
+
 footer{padding:70px 0 50px;text-align:center}
 footer img{width:260px;margin:0 auto 22px}
 footer .links{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font:800 13px var(--b);letter-spacing:.16em;text-transform:uppercase;margin:18px 0}
@@ -340,7 +342,7 @@ section{padding:70px 0}
 </defs></svg>
 
 <nav>
-  <ul><li><a href="#runs">Runs</a></li><li><a href="#mission">Mission</a></li><li><a href="#routes">Routes</a></li><li><a href="#races">Races</a></li><li><a href="#founder">Founder</a></li></ul>
+  <ul><li><a href="#runs">Runs</a></li><li><a href="#mission">Mission</a></li><li><a href="#routes">Routes</a></li><li><a href="#races">Events</a></li><li><a href="#founder">Founder</a></li></ul>
   <a class="nlogo" href="#top"><img src="images/logo-cream.png" alt="Run It BlaKC Social Run Club"></a>
   <div class="nr"><ul><li><a href="gallery.html">Gallery</a></li><li><a href="#merch">Merch</a></li><li><a href="#sponsors">Sponsors</a></li><li><a href="press.html">Press</a></li></ul><a class="btn" href="#join">Join Free</a></div>
 </nav>
@@ -394,7 +396,7 @@ section{padding:70px 0}
     <p class="lede rv">We meet at Ruby Jean's Juicery, 3000 Troost Ave, Kansas City, MO. Around here we call it 3000 Truth.</p>
     <div class="runs">
       <div class="run rv">
-        <div class="day">Truth<br>Tuesdays</div><div class="t">6PM</div>
+        <div class="day">Truth Tuesdays</div><div class="t">6PM</div>
         <ul><li>Up to 2 miles</li><li>Ruby Jean's Juicery, 3000 Truth</li><li>Walkers, joggers and runners</li></ul>
       </div>
       <div class="run f rv">
@@ -516,13 +518,13 @@ section{padding:70px 0}
 
 <section id="races" class="on-k">
   <div class="wrap">
-    <span class="eyebrow">2027 race calendar</span>
-    <h2 class="rv">We train together.<br>We finish together.</h2>
-    <p class="lede rv">Pick a race, train with the club and look for the green at the finish line.</p>
+    <span class="eyebrow">Beyond the weekly runs</span>
+    <h2 class="rv">2027 Events</h2>
+    <p class="lede rv">Races, socials and pop-ups outside our Tuesday and Saturday runs. Pick one, train with the club and look for the green at the finish line.</p>
     <div style="margin-top:40px">
-      <div class="race rv"><div class="dt">APR 10<small>SATURDAY</small></div><div><h3>Rock the Parkway</h3><p>Half Marathon and 5K. Kansas City, MO.</p></div><a class="btn alt" href="#join">Train With Us</a></div>
-      <div class="race rv"><div class="dt">MAY 22<small>SATURDAY</small></div><div><h3>Hospital Hill Run</h3><p>Half Marathon, 10K and 5K. Crown Center, Kansas City, MO.</p></div><a class="btn alt" href="#join">Train With Us</a></div>
-      <div class="race rv"><div class="dt">OCT 30<small>SATURDAY</small></div><div><h3>Kansas City Marathon</h3><p>Marathon, half marathon, 10K and 5K. Kansas City, MO.</p></div><a class="btn alt" href="#join">Train With Us</a></div>
+      <div class="race rv"><div class="dt">APR 10<small>SATURDAY</small></div><div><span class="tagr">Race</span><h3>Rock the Parkway</h3><p>Half Marathon and 5K. Kansas City, MO.</p></div><a class="btn alt" href="#join">Train With Us</a></div>
+      <div class="race rv"><div class="dt">MAY 22<small>SATURDAY</small></div><div><span class="tagr">Race</span><h3>Hospital Hill Run</h3><p>Half Marathon, 10K and 5K. Crown Center, Kansas City, MO.</p></div><a class="btn alt" href="#join">Train With Us</a></div>
+      <div class="race rv"><div class="dt">OCT 30<small>SATURDAY</small></div><div><span class="tagr">Race</span><h3>Kansas City Marathon</h3><p>Marathon, half marathon, 10K and 5K. Kansas City, MO.</p></div><a class="btn alt" href="#join">Train With Us</a></div>
     </div>
   </div>
 </section>
