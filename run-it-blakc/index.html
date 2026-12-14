@@ -190,6 +190,24 @@ label.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(
 .press{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:center;padding:34px 24px;background:var(--cr);color:var(--k);font:400 30px var(--d);text-transform:uppercase}
 .press small{font:800 12px var(--b);letter-spacing:.22em}
 
+/* mailing list + sponsor strip */
+.mail{background:var(--cr);color:var(--k);padding:46px 0}
+.mail .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center}
+.mail h2{font-size:clamp(36px,4.6vw,64px)}
+.mail form{grid-template-columns:1fr 1fr auto;gap:10px}
+.mail input{background:#fff}
+.spon{padding:54px 0;border-bottom:3px solid #222}
+.spon .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.spon h2{font-size:clamp(34px,4.4vw,60px)}
+.slots{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:14px;margin-top:26px}
+.slot{min-height:130px;display:grid;place-items:center;text-align:center;padding:18px;text-decoration:none;transition:.2s}
+.slot.on{background:var(--g);color:var(--k)}
+.slot.on small{font:800 11px var(--b);letter-spacing:.2em;display:block;margin-bottom:6px}
+.slot.on b{font:400 34px var(--d);text-transform:uppercase;line-height:1}
+.slot.open{border:3px dashed #3a4a41;color:var(--g);font:800 13px var(--b);letter-spacing:.16em;text-transform:uppercase}
+.slot.open:hover{border-color:var(--g);background:rgba(17,246,142,.08);transform:translateY(-4px)}
+@media(max-width:860px){.mail .wrap,.mail form{grid-template-columns:1fr}.slots{grid-template-columns:1fr 1fr}.slot.on{grid-column:1/-1}}
+
 footer{padding:70px 0 50px;text-align:center}
 footer img{width:260px;margin:0 auto 22px}
 footer .links{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font:800 13px var(--b);letter-spacing:.16em;text-transform:uppercase;margin:18px 0}
@@ -249,6 +267,30 @@ section{padding:70px 0}
     <div class="tape w"><div id="t2"></div></div>
   </div>
 </header>
+
+<section class="mail" id="list" style="padding:46px 0">
+  <div class="wrap">
+    <div><span class="eyebrow">Mailing list</span><h2>Never miss a run</h2><p style="font-weight:600;margin-top:8px">Run changes, events, race sign-ups and merch drops, straight to your inbox.</p></div>
+    <form data-msg="You're on the list. Check your inbox.">
+      <input required placeholder="First name" aria-label="First name">
+      <input required type="email" placeholder="Email" aria-label="Email">
+      <button class="btn">Join the List</button>
+    </form>
+  </div>
+</section>
+
+<section class="spon on-k" id="partners" style="padding:54px 0">
+  <div class="wrap">
+    <div class="top"><div><span class="eyebrow">Our sponsors</span><h2>The people behind the miles</h2></div><a class="btn alt" href="#sponsors">Become a Sponsor</a></div>
+    <p class="lede" style="margin-top:10px">Our sponsors keep the water cold, the events free and the movement growing across Kansas City.</p>
+    <div class="slots">
+      <div class="slot on"><div><small>HOME BASE PARTNER</small><b>Ruby Jean's Juicery</b></div></div>
+      <a class="slot open" href="#sponsors">Your brand here</a>
+      <a class="slot open" href="#sponsors">Your brand here</a>
+      <a class="slot open" href="#sponsors">Your brand here</a>
+    </div>
+  </div>
+</section>
 
 <section id="runs" class="on-k">
   <div class="wrap">
