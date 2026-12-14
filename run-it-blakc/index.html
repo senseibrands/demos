@@ -229,11 +229,12 @@ section>.wrap{position:relative;z-index:1}
 .sil .dots{inset:-20%;color:var(--g);opacity:.55}
 .sil svg{position:relative;width:86%;display:block}
 .fgrid blockquote{font:400 clamp(34px,4.4vw,62px) var(--d);text-transform:uppercase;line-height:1;color:var(--g);margin:16px 0}
-.fins{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.fins{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.fin .sil img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .fin{background:var(--k);color:var(--cr);position:relative;transition:transform .2s}
 .fin:hover{transform:translate(-5px,-5px);box-shadow:10px 10px 0 var(--c)}
 .fin .sil{aspect-ratio:1;background:#161616}
-.fin .medal{position:absolute;right:16px;top:16px}
+.fin .medal{position:absolute;right:12px;bottom:12px;width:62px;height:62px;font-size:21px;z-index:2}
 .fin .tx{padding:20px 22px 24px}
 .fin small{font:800 12px var(--b);letter-spacing:.18em;color:var(--g);text-transform:uppercase}
 .slot.on{background:var(--cr);color:var(--k)}
@@ -242,7 +243,7 @@ section>.wrap{position:relative;z-index:1}
 .smk{width:max-content;white-space:nowrap;display:flex;align-items:center;gap:8px;background:var(--cr);color:var(--k);padding:6px 10px 6px 6px;font:800 10px var(--b);letter-spacing:.14em;line-height:1.2;box-shadow:0 0 0 3px var(--g),0 0 22px rgba(17,246,142,.8);position:relative}
 .smk:after{content:"";position:absolute;left:50%;bottom:-13px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--g)}
 .smk img{height:34px}.smk b{display:block;font:400 17px var(--d);letter-spacing:.03em}
-@media(max-width:860px){.fgrid,.fins{grid-template-columns:1fr}.sil{max-width:340px}}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}.fins{grid-template-columns:1fr 1fr;gap:12px}.fin .medal{width:46px;height:46px;font-size:16px;right:8px;bottom:8px}.fin .tx{padding:14px}.sil{max-width:340px}}
 
 .mail{background:var(--c);color:var(--cr);padding:64px 0}
 .mail .eyebrow{background:var(--g);color:var(--k)}
@@ -514,11 +515,12 @@ section{padding:70px 0}
   <div class="wrap">
     <span class="eyebrow">Finisher spotlight</span>
     <h2 class="rv">They finished.<br>We celebrate.</h2>
-    <p class="lede rv" style="font-weight:600">Every month we spotlight members who crossed a finish line. Your name could be next.</p>
+    <p class="lede rv" style="font-weight:600">Run It BlaKC ran the Stars &amp; Stripes 5K, and these members brought home the medals. Your name could be next.</p>
     <div class="fins">
-      <div class="fin rv"><div class="sil"><svg viewBox="0 0 200 220" fill="#fff"><use href="#person"/></svg></div><div class="medal">5K</div><div class="tx"><small>Finisher spotlight</small><h3>First 5K</h3><p>From the first Tuesday walk to a finish line.</p></div></div>
-      <div class="fin rv"><div class="sil"><svg viewBox="0 0 200 220" fill="#fff"><use href="#person"/></svg></div><div class="medal">13.1</div><div class="tx"><small>Finisher spotlight</small><h3>First Half Marathon</h3><p>Saturday long runs turned into race day.</p></div></div>
-      <div class="fin rv"><div class="sil"><svg viewBox="0 0 200 220" fill="#fff"><use href="#person"/></svg></div><div class="medal">26.2</div><div class="tx"><small>Finisher spotlight</small><h3>Marathon Finisher</h3><p>The full distance, with the club at the tunnel.</p></div></div>
+      <div class="fin rv"><div class="sil"><img src="images/finisher-1.jpg" alt="5K Finisher, Stars and Stripes 5K finisher"><div class="medal">5K</div></div><div class="tx"><small>Stars &amp; Stripes 5K</small><h3>5K Finisher</h3></div></div>
+      <div class="fin rv"><div class="sil"><img src="images/finisher-2.jpg" alt="Vanessa, Stars and Stripes 5K finisher"><div class="medal">5K</div></div><div class="tx"><small>Stars &amp; Stripes 5K</small><h3>Vanessa</h3></div></div>
+      <div class="fin rv"><div class="sil"><img src="images/finisher-3.jpg" alt="5K Finisher, Stars and Stripes 5K finisher"><div class="medal">5K</div></div><div class="tx"><small>Stars &amp; Stripes 5K</small><h3>5K Finisher</h3></div></div>
+      <div class="fin rv"><div class="sil"><img src="images/finisher-4.jpg" alt="Red, Stars and Stripes 5K finisher"><div class="medal">5K</div></div><div class="tx"><small>Stars &amp; Stripes 5K</small><h3>Red</h3></div></div>
     </div>
     <div style="margin-top:28px"><a class="btn" href="#join">Crossed a Finish Line? Tell Us</a></div>
   </div>
