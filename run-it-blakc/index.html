@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Run It BlaKC | Social Run Club | Kansas City</title>
+<meta name="description" content="Run It BlaKC is Kansas City's social run club. All faces, all paces. Tuesdays 6PM and Saturdays 8AM at Ruby Jean's Juicery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&family=Montserrat:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#11F68E;--k:#0B0B0B;--c:#2C2B2B;--cr:#ECE8DE;--d:'Anton',Impact,sans-serif;--b:'Archivo',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--k);color:var(--cr);font:400 17px/1.55 var(--b);overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--d);font-weight:400;text-transform:uppercase;line-height:.95;letter-spacing:.01em;text-wrap:balance}
+h2{font-size:clamp(44px,7vw,96px)}
+h3{font-size:clamp(26px,3vw,38px)}
+p{text-wrap:pretty}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:96px 0;position:relative}
+.eyebrow{font:800 13px var(--b);letter-spacing:.22em;text-transform:uppercase;display:inline-block;background:var(--k);color:var(--g);padding:7px 12px;margin-bottom:18px}
+.on-k .eyebrow{background:var(--g);color:var(--k)}
+.lede{font-size:clamp(17px,1.6vw,21px);max-width:60ch;margin-top:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;font:800 15px var(--b);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:3px solid var(--k);background:var(--k);color:var(--g);cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s,color .15s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--k)}
+.btn.alt{background:transparent;color:var(--k)}
+.on-k .btn{background:var(--g);color:var(--k);border-color:var(--g)}
+.on-k .btn:hover{box-shadow:6px 6px 0 var(--cr)}
+.on-k .btn.alt{background:transparent;color:var(--g)}
+.green{background:var(--g);color:var(--k)}
+.char{background:var(--c)}
+.dots{position:absolute;pointer-events:none;background-image:radial-gradient(currentColor 34%,transparent 36%);background-size:14px 14px;-webkit-mask-image:radial-gradient(closest-side,#000 20%,transparent 100%);mask-image:radial-gradient(closest-side,#000 20%,transparent 100%)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px 24px;background:rgba(11,11,11,.92);backdrop-filter:blur(8px);border-bottom:3px solid var(--g)}
+nav img{height:42px}
+nav ul{display:flex;gap:26px;list-style:none;font:800 13px var(--b);letter-spacing:.14em;text-transform:uppercase}
+nav ul a{text-decoration:none;padding:6px 0;border-bottom:3px solid transparent;transition:.15s}
+nav ul a:hover{color:var(--g);border-color:var(--g)}
+nav .btn{min-height:42px;padding:0 18px;background:var(--g);color:var(--k);border-color:var(--g);font-size:13px}
+@media(max-width:980px){nav ul{display:none}}
+
+/* hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:96px 0 112px;overflow:hidden}
+.hero>.wrap{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:100%}
+.hero h1{font-size:clamp(64px,min(15.5vw,17vh),250px);line-height:.86}
+.hero h1 span{display:block}
+.hero h1 .o{color:transparent;-webkit-text-stroke:3px var(--k)}
+.hero .logo{width:min(300px,56vw,30vh);margin-bottom:20px}
+.hero .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.next{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px;background:var(--k);color:var(--cr);padding:10px 18px;font:800 14px var(--b);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-1.5deg)}
+.next b{color:var(--g);font:400 26px var(--d);letter-spacing:.03em}
+.pulse{width:11px;height:11px;border-radius:50%;background:var(--g);animation:pl 1.4s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(17,246,142,.8)}100%{box-shadow:0 0 0 14px rgba(17,246,142,0)}}
+.hero .d1{width:560px;height:560px;right:-160px;top:-120px}
+.hero .d2{width:460px;height:460px;left:-180px;bottom:-140px}
+.tapes{margin:44px -5% 26px;transform:rotate(-3deg);position:relative}
+.tape{overflow:hidden;white-space:nowrap;font:400 26px var(--d);text-transform:uppercase;letter-spacing:.04em;padding:8px 0}
+.tape.k{background:var(--k);color:var(--g)}
+.tape.w{background:var(--cr);color:var(--k)}
+.tape div{display:inline-block;animation:mq 26s linear infinite}
+.tape.w div{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* runs */
+.runs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
+.run{padding:34px;border:3px solid var(--g);position:relative;overflow:hidden;transition:transform .2s}
+.run:hover{transform:translateY(-6px) rotate(-.6deg)}
+.run.f{background:var(--g);color:var(--k)}
+.run .day{font:400 clamp(54px,7vw,104px) var(--d);line-height:.9;text-transform:uppercase}
+.run .t{font:400 clamp(34px,4vw,56px) var(--d);line-height:1}
+.run ul{list-style:none;margin-top:18px;font-weight:600}
+.run li{padding:8px 0;border-top:2px solid currentColor}
+.first{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:22px}
+.first div{background:var(--c);padding:26px}
+.first b{font:400 44px var(--d);color:var(--g);display:block;line-height:1}
+.first h3{margin:8px 0}
+
+/* mission */
+.mis{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.pill{display:grid;gap:14px}
+.pill div{background:var(--k);color:var(--cr);padding:22px 24px;transition:transform .2s}
+.pill div:hover{transform:translateX(10px)}
+.pill h3{color:var(--g);margin-bottom:6px}
+
+/* routes */
+#routes{background:radial-gradient(120% 80% at 50% 0,#14251c 0,var(--k) 60%);overflow:hidden}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.insert{font:800 13px var(--b);letter-spacing:.24em;color:var(--g);animation:bl 1.1s steps(2) infinite}
+@keyframes bl{50%{opacity:.15}}
+.stage{position:relative;margin-top:34px;border:3px solid var(--g);background:#050806;box-shadow:0 0 60px rgba(17,246,142,.18);touch-action:pan-y;user-select:none}
+.stage canvas{display:block;width:100%;height:min(62vh,560px);cursor:grab}
+.hud{position:absolute;inset:0;pointer-events:none;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.hud>div{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.lvl{font:800 13px var(--b);letter-spacing:.22em;background:var(--g);color:var(--k);padding:6px 12px;display:inline-block}
+.rname{font:400 clamp(38px,6vw,84px) var(--d);text-transform:uppercase;line-height:.9;margin-top:8px;text-shadow:0 0 24px rgba(17,246,142,.5)}
+.count{font:400 30px var(--d);color:var(--g)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.stat{background:rgba(11,11,11,.82);border:2px solid var(--g);padding:10px 14px;min-width:104px}
+.stat small{display:block;font:800 11px var(--b);letter-spacing:.18em;color:var(--g)}
+.stat b{font:400 30px var(--d);line-height:1.05}
+.meter{display:flex;gap:4px;margin-top:6px}
+.meter i{width:16px;height:22px;background:#24352c;transform:skewX(-14deg)}
+.meter i.on{background:var(--g);box-shadow:0 0 10px var(--g)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:58px;height:58px;border:3px solid var(--g);background:rgba(11,11,11,.85);color:var(--g);font:400 30px var(--d);cursor:pointer;transition:.15s;z-index:3}
+.arrow:hover{background:var(--g);color:var(--k)}
+.arrow.l{left:14px}.arrow.r{right:14px}
+.rfoot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-top:20px}
+.pips{display:flex;gap:10px}
+.pips button{font:800 13px var(--b);letter-spacing:.16em;text-transform:uppercase;padding:12px 18px;background:transparent;color:var(--cr);border:2px solid #3a4a41;cursor:pointer;transition:.15s}
+.pips button.on{background:var(--g);color:var(--k);border-color:var(--g)}
+.rnote{font-size:14px;opacity:.7;margin-top:14px}
+
+/* membership */
+.tiers{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin-top:44px}
+.tier{background:var(--k);color:var(--cr);padding:34px;position:relative}
+.tier.p{outline:6px solid var(--k);outline-offset:6px}
+.tier .price{font:400 76px var(--d);line-height:1;color:var(--g)}
+.tier .price small{font:800 15px var(--b);letter-spacing:.14em;color:var(--cr)}
+.tier ul{list-style:none;margin:18px 0 24px}
+.tier li{padding:9px 0 9px 30px;border-top:1px solid #333;position:relative;font-weight:600}
+.tier li:before{content:"";position:absolute;left:2px;top:15px;width:14px;height:8px;border-left:3px solid var(--g);border-bottom:3px solid var(--g);transform:rotate(-45deg)}
+.amts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.amts button{font:400 26px var(--d);padding:8px 18px;background:transparent;color:var(--cr);border:2px solid #444;cursor:pointer}
+.amts button.on{background:var(--g);color:var(--k);border-color:var(--g)}
+.tag{position:absolute;top:-16px;right:20px;background:var(--g);color:var(--k);font:800 12px var(--b);letter-spacing:.18em;padding:8px 12px;transform:rotate(3deg)}
+.where{margin-top:56px;display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.bar{margin:14px 0}
+.bar span{display:flex;justify-content:space-between;font:800 13px var(--b);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.bar i{display:block;height:20px;background:var(--k);width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.in .bar i{width:var(--w)}
+form{display:grid;gap:12px}
+input,select,textarea{width:100%;font:600 16px var(--b);padding:15px;border:3px solid var(--k);background:var(--cr);color:var(--k)}
+.on-k input,.on-k select,.on-k textarea{border-color:#444;background:#161616;color:var(--cr)}
+label.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600}
+label.ck input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--g)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* races */
+.race{display:grid;grid-template-columns:150px 1fr auto;gap:24px;align-items:center;padding:24px 0;border-top:3px solid #333;transition:.2s}
+.race:hover{border-color:var(--g);padding-left:14px}
+.race .dt{font:400 54px var(--d);line-height:.9;color:var(--g)}
+.race .dt small{display:block;font:800 13px var(--b);letter-spacing:.2em;color:var(--cr)}
+.race p{opacity:.75;font-size:15px}
+
+/* people */
+.ppl{display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:44px}
+.founder{background:var(--k);color:var(--cr);padding:38px;position:relative;overflow:hidden}
+.founder .big{font:400 clamp(120px,17vw,230px) var(--d);line-height:.9;color:var(--g);margin-bottom:14px}
+.founder blockquote{font:400 clamp(30px,3.4vw,46px) var(--d);text-transform:uppercase;line-height:1;margin:18px 0}
+.cards{display:grid;gap:14px}
+.card{background:var(--k);color:var(--cr);padding:22px 24px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;transition:transform .2s}
+.card:hover{transform:translate(-4px,-4px);box-shadow:8px 8px 0 var(--c)}
+.medal{width:78px;height:78px;border-radius:50%;background:var(--g);color:var(--k);display:grid;place-items:center;font:400 26px var(--d);box-shadow:inset 0 0 0 5px var(--k),inset 0 0 0 8px var(--g)}
+.card small{font:800 12px var(--b);letter-spacing:.18em;color:var(--g);text-transform:uppercase}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:40px}
+.gal button{aspect-ratio:1;border:0;padding:0;cursor:zoom-in;overflow:hidden;background:#111}
+.gal button:nth-child(1),.gal button:nth-child(6){grid-column:span 2;grid-row:span 2}
+.gal canvas{width:100%;height:100%;display:block;transition:transform .4s}
+.gal button:hover canvas{transform:scale(1.07) rotate(-1deg)}
+.lb{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.93);display:none;place-items:center;padding:20px}
+.lb.open{display:grid}
+.lb img{max-height:74vh;border:4px solid var(--g)}
+.lb .acts{display:flex;gap:12px;justify-content:center;margin-top:16px}
+
+/* merch */
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.item{background:var(--cr);color:var(--k);padding:22px;transition:transform .2s}
+.item:hover{transform:translateY(-8px) rotate(.8deg)}
+.tee{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.tee svg{width:100%;height:100%;filter:drop-shadow(0 14px 14px rgba(0,0,0,.25))}
+.tee img{position:absolute;width:36%;top:33%}
+.item h3{margin-top:10px}
+.item .pr{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font:400 30px var(--d)}
+.item .btn{min-height:44px;padding:0 16px;font-size:12px}
+
+/* sponsors */
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.lv{display:grid;gap:12px;margin-top:26px}
+.lv div{border:3px solid var(--g);padding:18px 22px;transition:.2s}
+.lv div:hover{background:var(--g);color:var(--k)}
+.host{margin-top:26px;font:800 13px var(--b);letter-spacing:.18em;text-transform:uppercase}
+.host b{display:block;font:400 34px var(--d);letter-spacing:.02em;color:var(--g);margin-top:6px}
+.press{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:center;justify-content:center;padding:34px 24px;background:var(--cr);color:var(--k);font:400 30px var(--d);text-transform:uppercase}
+.press small{font:800 12px var(--b);letter-spacing:.22em}
+
+footer{padding:70px 0 50px;text-align:center}
+footer img{width:260px;margin:0 auto 22px}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;font:800 13px var(--b);letter-spacing:.16em;text-transform:uppercase;margin:18px 0}
+footer .links a{text-decoration:none}footer .links a:hover{color:var(--g)}
+.toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-30px);background:var(--g);color:var(--k);font:800 14px var(--b);letter-spacing:.08em;padding:14px 22px;z-index:10001;opacity:0;transition:.3s;pointer-events:none;text-align:center;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+.hero{padding-bottom:200px}.hero .d1{width:300px;height:300px;right:-130px;top:-70px}
+section{padding:70px 0}
+.runs,.first,.mis,.tiers,.where,.ppl,.sp,.two{grid-template-columns:1fr}
+.shop{grid-template-columns:1fr 1fr}
+.gal{grid-template-columns:1fr 1fr}
+.race{grid-template-columns:96px 1fr}.race .btn{grid-column:1/-1}
+.race .dt{font-size:40px}
+.arrow{width:46px;height:46px;top:auto;bottom:118px;transform:none}
+.stat{min-width:0;padding:8px 10px}.stat b{font-size:22px}
+.hud{padding:12px}
+.tape{font-size:19px}
+.hero .o{-webkit-text-stroke-width:2px}
+}
+@media(max-width:520px){.shop{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top"><img src="images/logo-cream.png" alt="Run It BlaKC Social Run Club"></a>
+  <ul>
+    <li><a href="#runs">Runs</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#routes">Routes</a></li>
+    <li><a href="#races">Races</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#merch">Merch</a></li>
+    <li><a href="#sponsors">Sponsors</a></li>
+  </ul>
+  <a class="btn" href="#join">Join Free</a>
+</nav>
+
+<header class="hero green" id="top">
+  <div class="dots d1"></div><div class="dots d2"></div>
+  <div class="wrap" style="position:relative">
+    <img class="logo" src="images/logo-black.png" alt="Run It BlaKC Social Run Club">
+    <h1><span>All Faces.</span><span class="o">All Paces.</span></h1>
+    <p class="lede" style="font-weight:600">Kansas City's social run club. Walk it, jog it or run it. Nobody finishes alone.</p>
+    <div class="next"><i class="pulse"></i>Next run <b id="nxName">Saturday 8AM</b> starts in <b id="nxIn">--</b></div>
+    <div class="row">
+      <a class="btn" href="#join">Become a Member</a>
+      <a class="btn alt" href="#routes">Pick Your Route</a>
+    </div>
+  </div>
+  <div class="tapes">
+    <div class="tape k"><div id="t1"></div></div>
+    <div class="tape w"><div id="t2"></div></div>
+  </div>
+</header>
+
+<section id="runs" class="on-k">
+  <div class="wrap">
+    <span class="eyebrow">Every week</span>
+    <h2 class="rv">Two runs.<br>One starting line.</h2>
+    <p class="lede rv">We meet at Ruby Jean's Juicery, 3000 Troost Ave, Kansas City, MO. Around here we call it 3000 Truth.</p>
+    <div class="runs">
+      <div class="run rv">
+        <div class="day">Truth<br>Tuesdays</div><div class="t">6PM</div>
+        <ul><li>Up to 2 miles</li><li>Ruby Jean's Juicery, 3000 Truth</li><li>Walkers, joggers and runners</li></ul>
+      </div>
+      <div class="run f rv">
+        <div class="day">Saturdays</div><div class="t">8AM</div>
+        <ul><li>Up to 6 miles</li><li>Ruby Jean's Juicery, 3000 Truth</li><li>Stay after and connect</li></ul>
+      </div>
+    </div>
+    <div class="first">
+      <div class="rv"><b>01</b><h3>Show up</h3><p>No sign-up needed for your first run. Come a few minutes early and say hello.</p></div>
+      <div class="rv"><b>02</b><h3>Pick your pace</h3><p>Walk, jog or run. Choose your distance and move with your group.</p></div>
+      <div class="rv"><b>03</b><h3>Hit the tunnel</h3><p>Finishers line up and cheer in everyone behind them. Every single time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="mission" class="green">
+  <div class="dots" style="width:420px;height:420px;right:-120px;bottom:-120px"></div>
+  <div class="wrap mis">
+    <div>
+      <span class="eyebrow">The mission</span>
+      <h2 class="rv">More than a run club. A movement.</h2>
+      <p class="lede rv" style="font-weight:600">Run It BlaKC started in May 2024 to give Kansas City's Black community a place to move together, feel safe and build trust. Everybody is welcome. Every finisher gets celebrated.</p>
+      <div class="row rv" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:28px"><a class="btn" href="#join">Run With Us</a><a class="btn alt" href="#sponsors">Back the Mission</a></div>
+    </div>
+    <div class="pill">
+      <div class="rv"><h3>Health</h3><p>We move to change the numbers on obesity and high blood pressure in our community.</p></div>
+      <div class="rv"><h3>Safety</h3><p>A space where you can show up, breathe and feel secure with your people around you.</p></div>
+      <div class="rv"><h3>Community</h3><p>Free water at every run, school supply drives and real connection after the miles.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="routes" class="on-k">
+  <div class="wrap">
+    <div class="rhead">
+      <div><span class="eyebrow">Route select</span><h2>Choose your course</h2></div>
+      <span class="insert">SWIPE TO SELECT &#9654;</span>
+    </div>
+    <div class="stage" id="stage">
+      <canvas id="cv"></canvas>
+      <div class="hud">
+        <div>
+          <div><span class="lvl" id="rLvl">EASY</span><div class="rname" id="rName">Truth Tuesday</div></div>
+          <div class="count"><span id="rIdx">01</span>/03</div>
+        </div>
+        <div class="stats">
+          <div class="stat"><small>DISTANCE</small><b id="rDist">2.0 MI</b></div>
+          <div class="stat"><small>WALK</small><b id="rW">36 MIN</b></div>
+          <div class="stat"><small>JOG</small><b id="rJ">24 MIN</b></div>
+          <div class="stat"><small>RUN</small><b id="rR">18 MIN</b></div>
+          <div class="stat"><small>DIFFICULTY</small><div class="meter" id="rMeter"></div></div>
+        </div>
+      </div>
+      <button class="arrow l" id="prev" aria-label="Previous route">&#9664;</button>
+      <button class="arrow r" id="nextR" aria-label="Next route">&#9654;</button>
+    </div>
+    <div class="rfoot">
+      <div class="pips" id="pips"></div>
+      <a class="btn" id="runThis" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Ruby+Jean%27s+Juicery+3000+Troost+Ave+Kansas+City+MO">Run This Route</a>
+    </div>
+    <p class="rnote">Every route starts and ends at Ruby Jean's Juicery. Drag the course to spin it.</p>
+  </div>
+</section>
+
+<section id="join" class="green">
+  <div class="wrap">
+    <span class="eyebrow">Membership</span>
+    <h2 class="rv">Join the club.<br>Fuel the movement.</h2>
+    <p class="lede rv" style="font-weight:600">Running with us is always free. A monthly contribution keeps the events coming and the impact growing.</p>
+    <div class="tiers">
+      <div class="tier rv">
+        <h3>Free Member</h3>
+        <div class="price">$0</div>
+        <ul><li>Every weekly run</li><li>Run and event updates first</li><li>Finisher spotlight eligibility</li><li>Access to the photo gallery</li></ul>
+        <a class="btn" style="background:var(--g);color:var(--k);border-color:var(--g)" href="#signup" data-tier="Free Member">Join Free</a>
+      </div>
+      <div class="tier p rv">
+        <span class="tag">POWERS THE CLUB</span>
+        <h3>Pace Setter</h3>
+        <div class="price"><span id="amt">$10</span> <small>/ MONTH</small></div>
+        <div class="amts" id="amts"><button>$5</button><button class="on">$10</button><button>$25</button><button>$50</button></div>
+        <ul><li>Everything in Free</li><li>Funds community events and races</li><li>Grows our impact across Kansas City</li><li>Covers marketing to reach new runners</li><li>Member pricing on merch</li></ul>
+        <a class="btn" style="background:var(--g);color:var(--k);border-color:var(--g)" href="#signup" data-tier="Pace Setter">Contribute Monthly</a>
+      </div>
+    </div>
+    <div class="where rv">
+      <div><h3>Where your contribution goes</h3><p style="margin-top:10px;font-weight:600">Every dollar goes back into the runs, the events and the neighborhoods we move through.</p>
+      <a class="btn alt" style="margin-top:18px" target="_blank" rel="noopener" href="https://cash.app/$RunItBlaKC">Give Once</a></div>
+      <div>
+        <div class="bar"><span>Events and race days</span><i style="--w:100%"></i></div>
+        <div class="bar"><span>Community impact</span><i style="--w:82%"></i></div>
+        <div class="bar"><span>Marketing and outreach</span><i style="--w:58%"></i></div>
+      </div>
+    </div>
+    <div id="signup" style="margin-top:60px;background:var(--k);color:var(--cr);padding:34px" class="on-k rv">
+      <h3 style="margin-bottom:18px">Sign up in under a minute</h3>
+      <form data-msg="You're in. See you at 3000 Truth.">
+        <div class="two"><input required placeholder="First and last name"><input required type="email" placeholder="Email"></div>
+        <div class="two"><input type="tel" placeholder="Phone for run day texts"><select id="tierSel"><option>Free Member</option><option>Pace Setter: $10 a month</option></select></div>
+        <label class="ck"><input type="checkbox" required><span>I agree to the participant waiver and want run updates.</span></label>
+        <button class="btn">Join Run It BlaKC</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="races" class="on-k">
+  <div class="wrap">
+    <span class="eyebrow">2027 race calendar</span>
+    <h2 class="rv">We train together.<br>We finish together.</h2>
+    <p class="lede rv">Pick a race, train with the club and look for the green at the finish line.</p>
+    <div style="margin-top:40px">
+      <div class="race rv"><div class="dt">APR 10<small>SATURDAY</small></div><div><h3>Rock the Parkway</h3><p>Half Marathon and 5K. Kansas City, MO.</p></div><a class="btn alt" href="#join">Train With Us</a></div>
+      <div class="race rv"><div class="dt">MAY 22<small>SATURDAY</small></div><div><h3>Hospital Hill Run</h3><p>Half Marathon, 10K and 5K. Crown Center, Kansas City, MO.</p></div><a class="btn alt" href="#join">Train With Us</a></div>
+      <div class="race rv"><div class="dt">OCT 30<small>SATURDAY</small></div><div><h3>Kansas City Marathon</h3><p>Marathon, half marathon, 10K and 5K. Kansas City, MO.</p></div><a class="btn alt" href="#join">Train With Us</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="people" class="green">
+  <div class="wrap">
+    <span class="eyebrow">The people</span>
+    <h2 class="rv">Founder and finishers</h2>
+    <div class="ppl">
+      <div class="founder rv">
+        <div class="big">JAI</div>
+        <span class="lvl">FOUNDER</span>
+        <h3 style="margin-top:12px">Najai "Jai" Southall</h3>
+        <blockquote>"All paces and all faces."</blockquote>
+        <p>Jai holds a degree in exercise science and kinesiology. She challenged herself to run a mile every day for a year, wanted more people to run with, and built the club Kansas City was missing.</p>
+      </div>
+      <div class="cards">
+        <div class="card rv"><div class="medal">5K</div><div><small>Finisher spotlight</small><h3>First 5K</h3><p>From the first Tuesday walk to a finish line.</p></div></div>
+        <div class="card rv"><div class="medal">13.1</div><div><small>Finisher spotlight</small><h3>First Half Marathon</h3><p>Saturday long runs turned into race day.</p></div></div>
+        <div class="card rv"><div class="medal">26.2</div><div><small>Finisher spotlight</small><h3>Marathon Finisher</h3><p>The full distance, with the club at the tunnel.</p></div></div>
+        <a class="btn" href="#join">Crossed a Finish Line? Tell Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="on-k">
+  <div class="wrap">
+    <span class="eyebrow">Gallery</span>
+    <h2 class="rv">Find yourself.<br>Save the shot.</h2>
+    <p class="lede rv">New photos after every run. Tap one to open it, then save it straight to your phone.</p>
+    <div class="gal" id="gal"></div>
+    <div style="margin-top:26px"><a class="btn alt" target="_blank" rel="noopener" href="https://www.instagram.com/runitblakc/">Follow @runitblakc</a></div>
+  </div>
+</section>
+
+<section id="merch" class="char on-k">
+  <div class="wrap">
+    <span class="eyebrow">Merch</span>
+    <h2 class="rv">Wear the club</h2>
+    <div class="shop">
+      <div class="item rv"><div class="tee"><svg viewBox="0 0 200 200"><path fill="#0B0B0B" d="M70 22 40 34 8 66l24 28 18-14v98h100V80l18 14 24-28-32-32-30-12c-6 14-44 14-50 0z"/></svg><img src="images/logo-cream.png" alt=""></div><h3>Club Tee, Black</h3><div class="pr">$30<button class="btn" data-toast="Added. Shop opens at launch.">Add to Bag</button></div></div>
+      <div class="item rv"><div class="tee"><svg viewBox="0 0 200 200"><path fill="#11F68E" d="M70 22 40 34 8 66l24 28 18-14v98h100V80l18 14 24-28-32-32-30-12c-6 14-44 14-50 0z"/></svg><img src="images/logo-black.png" alt=""></div><h3>Club Tee, Mint</h3><div class="pr">$30<button class="btn" data-toast="Added. Shop opens at launch.">Add to Bag</button></div></div>
+      <div class="item rv"><div class="tee"><svg viewBox="0 0 200 200"><path fill="#2C2B2B" d="M70 22 40 34 4 150l26 8 20-62v82h100V96l20 62 26-8L160 34l-30-12c-6 14-44 14-50 0z"/></svg><img src="images/logo-cream.png" alt=""></div><h3>Finish Tunnel Crew</h3><div class="pr">$55<button class="btn" data-toast="Added. Shop opens at launch.">Add to Bag</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="sponsors" class="on-k">
+  <div class="wrap sp">
+    <div>
+      <span class="eyebrow">Sponsors</span>
+      <h2 class="rv">Put your brand<br>in the movement</h2>
+      <p class="lede rv">Reach an engaged Kansas City community twice a week, at every event and across 9,000+ followers on Instagram.</p>
+      <div class="lv">
+        <div class="rv"><h3>Water Stop</h3><p>Fuel a month of runs. Your name at the hydration table.</p></div>
+        <div class="rv"><h3>Mile Marker</h3><p>Sponsor an event or race day, with on-site and social features.</p></div>
+        <div class="rv"><h3>Finish Line</h3><p>Season partner. Your brand on the gear, the site and the tunnel.</p></div>
+      </div>
+      <div class="host rv">Home base partner<b>Ruby Jean's Juicery</b></div>
+    </div>
+    <div class="rv" style="background:var(--c);padding:34px;align-self:start">
+      <h3 style="margin-bottom:18px">Become a sponsor</h3>
+      <form data-msg="Got it. The team will reach out soon.">
+        <input required placeholder="Your name">
+        <input required placeholder="Business or organization">
+        <input required type="email" placeholder="Email">
+        <select><option>Water Stop</option><option>Mile Marker</option><option>Finish Line</option><option>Let's talk</option></select>
+        <textarea rows="4" placeholder="How do you want to show up?"></textarea>
+        <button class="btn">Send Sponsor Request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="press"><small>AS SEEN ON</small><span>KCTV5</span><span>Visit KC</span><span>Axios Kansas City</span><span>KCtoday</span></div>
+
+<footer>
+  <div class="wrap">
+    <img src="images/logo-cream.png" alt="Run It BlaKC Social Run Club">
+    <p>Ruby Jean's Juicery, 3000 Troost Ave, Kansas City, MO<br>Tuesdays 6PM and Saturdays 8AM</p>
+    <div class="links"><a href="#runs">Runs</a><a href="#routes">Routes</a><a href="#join">Membership</a><a href="#merch">Merch</a><a href="#sponsors">Sponsors</a><a target="_blank" rel="noopener" href="https://www.instagram.com/runitblakc/">Instagram</a></div>
+    <p style="opacity:.6;font-size:14px">&copy; 2026 Run It BlaKC Social Run Club. All faces, all paces.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb"><div><img id="lbImg" alt="Run It BlaKC photo"><div class="acts on-k"><a class="btn" id="lbSave" download="run-it-blakc.png">Save Photo</a><button class="btn alt" id="lbX">Close</button></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* tapes */
+const t="RUN IT BLAKC &nbsp;|&nbsp; SOCIAL RUN CLUB &nbsp;|&nbsp; RUBY JEAN'S JUICERY &nbsp;|&nbsp; 3000 TRUTH &nbsp;|&nbsp; ALL FACES ALL PACES &nbsp;|&nbsp; ";
+$('#t1').innerHTML=t.repeat(8);$('#t2').innerHTML="TRUTH TUESDAYS 6PM &nbsp;|&nbsp; SATURDAYS 8AM &nbsp;|&nbsp; WALK IT &nbsp;|&nbsp; JOG IT &nbsp;|&nbsp; RUN IT &nbsp;|&nbsp; ".repeat(8);
+
+/* next run countdown, Kansas City time */
+function tick(){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const d=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday),now=d*1440+(+p.hour%24)*60+ +p.minute;
+  const runs=[[2*1440+18*60,'Truth Tuesday 6PM'],[6*1440+8*60,'Saturday 8AM']];
+  let best=null;for(const [m,n] of runs){let diff=(m-now+10080)%10080;if(!best||diff<best[0])best=[diff,n]}
+  const dd=Math.floor(best[0]/1440),hh=Math.floor(best[0]%1440/60),mm=best[0]%60;
+  $('#nxName').textContent=best[1];$('#nxIn').textContent=(dd?dd+'D ':'')+hh+'H '+mm+'M';
+}
+tick();setInterval(tick,30000);
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(e=>io.observe(e));
+
+/* toast + forms */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2600)}
+$$('form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();toast(f.dataset.msg);f.reset()}));
+$$('[data-toast]').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.toast)));
+$$('#amts button').forEach(b=>b.addEventListener('click',()=>{$$('#amts button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#amt').textContent=b.textContent;$('#tierSel').options[1].textContent='Pace Setter: '+b.textContent+' a month'}));
+$$('[data-tier]').forEach(b=>b.addEventListener('click',()=>{$('#tierSel').selectedIndex=b.dataset.tier=='Free Member'?0:1}));
+
+/* ROUTES. Swap each pts array for the club's real course (Strava export) when ready. */
+const ROUTES=[
+ {lvl:'EASY',name:'Truth Tuesday',mi:2,diff:2,pts:[[0,0],[4,0],[4,-3],[0,-3],[-3,-3],[-3,0]]},
+ {lvl:'MEDIUM',name:'The Middle Four',mi:4,diff:4,pts:[[0,0],[5,0],[5,-3],[2,-3],[2,-6],[-3,-6],[-3,-2],[-6,-2],[-6,2],[-2,2],[-2,0]]},
+ {lvl:'ADVANCED',name:'Saturday Six',mi:6,diff:6,pts:[[0,0],[6,0],[6,-4],[3,-4],[3,-7],[7,-7],[7,-10],[-1,-10],[-1,-6],[-5,-6],[-5,-9],[-8,-9],[-8,-2],[-4,-2],[-4,3],[1,3],[1,1],[0,1]]}
+];
+function smooth(p,n){for(let k=0;k<n;k++){const q=[];for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];q.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25],[a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}p=q}return p}
+ROUTES.forEach(r=>{const xs=r.pts.map(p=>p[0]),zs=r.pts.map(p=>p[1]);const cx=(Math.min(...xs)+Math.max(...xs))/2,cz=(Math.min(...zs)+Math.max(...zs))/2,sp=Math.max(Math.max(...xs)-Math.min(...xs),Math.max(...zs)-Math.min(...zs));
+  r.start=[(r.pts[0][0]-cx)/sp*10,(r.pts[0][1]-cz)/sp*10];r.path=smooth(r.pts,3).map(p=>[(p[0]-cx)/sp*10,(p[1]-cz)/sp*10])});
+const cv=$('#cv'),cx=cv.getContext('2d');let cur=0,yaw=.6,spin=.004,slide=0,W,H,run=0,vis=false;
+function size(){const r=cv.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;cx.setTransform(dp,0,0,dp,0,0)}
+addEventListener('resize',size);size();
+function pr(x,y,z){const c=Math.cos(yaw),s=Math.sin(yaw),xr=x*c-z*s,zr=x*s+z*c,P=1.02,D=19,zv=D+zr*Math.cos(P),f=Math.min(W,H*1.5)*1.05;return[W/2+slide+f*xr/zv,H*.56-f*(zr*Math.sin(P)+y*Math.cos(P))/zv,f/zv]}
+function line(pts,close){cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));if(close)cx.closePath();cx.stroke()}
+function draw(){
+  if(!vis){requestAnimationFrame(draw);return}
+  const R=ROUTES[cur];cx.clearRect(0,0,W,H);yaw+=spin;slide*=.82;
+  cx.lineWidth=1;cx.strokeStyle='rgba(17,246,142,.16)';
+  for(let i=-9;i<=9;i+=1.5){line([pr(i,0,-9),pr(i,0,9)]);line([pr(-9,0,i),pr(9,0,i)])}
+  const P=R.path.map(p=>pr(p[0],0,p[1]));
+  cx.lineJoin='round';cx.lineCap='round';
+  cx.strokeStyle='rgba(17,246,142,.18)';cx.lineWidth=26;line(P,1);
+  cx.strokeStyle='#0d3a26';cx.lineWidth=15;line(P,1);
+  cx.shadowColor='#11F68E';cx.shadowBlur=18;cx.strokeStyle='#11F68E';cx.lineWidth=5;line(P,1);cx.shadowBlur=0;
+  cx.setLineDash([10,14]);cx.strokeStyle='rgba(236,232,222,.7)';cx.lineWidth=1.5;line(P,1);cx.setLineDash([]);
+  /* mile posts */
+  for(let m=1;m<R.mi;m++){const p=R.path[Math.floor(R.path.length*m/R.mi)],a=pr(p[0],0,p[1]),b=pr(p[0],1.1,p[1]);cx.strokeStyle='#ECE8DE';cx.lineWidth=2;line([a,b]);cx.fillStyle='#ECE8DE';cx.font='800 '+Math.max(10,b[2]*.42)+'px Archivo,sans-serif';cx.textAlign='center';cx.fillText('MI '+m,b[0],b[1]-6)}
+  /* start flag */
+  const a=pr(R.start[0],0,R.start[1]),b=pr(R.start[0],2.2,R.start[1]);cx.strokeStyle='#fff';cx.lineWidth=3;line([a,b]);
+  cx.fillStyle='#11F68E';cx.fillRect(b[0],b[1],b[2]*3.4,b[2]*1.1);cx.fillStyle='#0B0B0B';cx.font='800 '+b[2]*.62+'px Archivo,sans-serif';cx.textAlign='left';cx.fillText('START',b[0]+b[2]*.3,b[1]+b[2]*.8);
+  /* runner */
+  run=(run+.0016*6/R.mi)%1;const n=R.path.length,fi=run*n,i0=Math.floor(fi),q=fi-i0,A=R.path[i0],B=R.path[(i0+1)%n],rp=pr(A[0]+(B[0]-A[0])*q,.25,A[1]+(B[1]-A[1])*q);
+  cx.shadowColor='#fff';cx.shadowBlur=24;cx.fillStyle='#fff';cx.beginPath();cx.arc(rp[0],rp[1],Math.max(5,rp[2]*.3),0,7);cx.fill();cx.shadowBlur=0;
+  requestAnimationFrame(draw)}
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);draw();
+function show(i,dir){cur=(i+3)%3;const R=ROUTES[cur];slide=(dir||0)*W;
+  $('#rLvl').textContent=R.lvl;$('#rName').textContent=R.name;$('#rIdx').textContent='0'+(cur+1);
+  $('#rDist').textContent=R.mi.toFixed(1)+' MI';$('#rW').textContent=R.mi*18+' MIN';$('#rJ').textContent=R.mi*12+' MIN';$('#rR').textContent=R.mi*9+' MIN';
+  $('#rMeter').innerHTML=[1,2,3,4,5,6].map(k=>'<i class="'+(k<=R.diff?'on':'')+'"></i>').join('');
+  $$('#pips button').forEach((b,k)=>b.classList.toggle('on',k==cur))}
+$('#pips').innerHTML=ROUTES.map(r=>'<button>'+r.lvl+'</button>').join('');
+$$('#pips button').forEach((b,k)=>b.addEventListener('click',()=>show(k,k>cur?1:-1)));
+$('#prev').onclick=()=>show(cur-1,-1);$('#nextR').onclick=()=>show(cur+1,1);
+let sx=null,sy0,drag=0;const st=$('#stage');
+st.addEventListener('pointerdown',e=>{if(e.target.closest('.arrow'))return;sx=e.clientX;sy0=e.clientX;drag=0});
+addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-sy0;sy0=e.clientX;drag=e.clientX-sx;yaw+=dx*.006});
+addEventListener('pointerup',()=>{if(sx===null)return;if(Math.abs(drag)>W*.22)show(cur+(drag<0?1:-1),drag<0?1:-1);sx=null});
+st.addEventListener('keydown',e=>{if(e.key=='ArrowRight')show(cur+1,1);if(e.key=='ArrowLeft')show(cur-1,-1)});st.tabIndex=0;
+show(0);
+
+/* gallery tiles */
+const TILES=['Truth Tuesday','Saturday 8AM','Finish Tunnel','All Faces','3000 Truth','All Paces','Race Day','Run It BlaKC'];
+const logoK=new Image(),logoC=new Image();logoK.src='images/logo-black.png';logoC.src='images/logo-cream.png';
+function tile(c,label,i){const s=c.width=c.height=900,x=c.getContext('2d'),gr=i%3!=1;
+  x.fillStyle=gr?'#11F68E':'#0B0B0B';x.fillRect(0,0,s,s);
+  x.fillStyle=gr?'#0B0B0B':'#11F68E';const ox=(i*311)%s,oy=(i*197)%s;
+  for(let a=0;a<s;a+=18)for(let b=0;b<s;b+=18){const d=Math.hypot(a-ox,b-oy),r=Math.max(0,8-d/52);if(r>.4){x.beginPath();x.arc(a,b,r,0,7);x.fill()}}
+  x.save();x.translate(s/2,s/2);x.rotate(-.07);x.fillStyle=gr?'#0B0B0B':'#ECE8DE';x.font='400 150px Anton,Impact,sans-serif';x.textAlign='center';
+  const w=label.toUpperCase().split(' '),mid=Math.ceil(w.length/2),l=[w.slice(0,mid).join(' '),w.slice(mid).join(' ')].filter(Boolean);
+  l.forEach((tx,k)=>x.fillText(tx,0,(k-(l.length-1)/2)*150+50));x.restore();
+  const lg=gr?logoK:logoC;if(lg.complete&&lg.naturalWidth)x.drawImage(lg,40,s-40-230*lg.naturalHeight/lg.naturalWidth,230,230*lg.naturalHeight/lg.naturalWidth)}
+function buildGal(){const g=$('#gal');g.innerHTML='';TILES.forEach((l,i)=>{const b=document.createElement('button'),c=document.createElement('canvas');b.setAttribute('aria-label','Open photo: '+l);tile(c,l,i);b.appendChild(c);b.onclick=()=>{const u=c.toDataURL('image/png');$('#lbImg').src=u;$('#lbSave').href=u;$('#lb').classList.add('open')};g.appendChild(b)})}
+Promise.all([document.fonts.ready,new Promise(r=>logoK.onload=r),new Promise(r=>logoC.onload=r)]).then(buildGal);buildGal();
+$('#lbX').onclick=()=>$('#lb').classList.remove('open');$('#lb').addEventListener('click',e=>{if(e.target.id=='lb')$('#lb').classList.remove('open')});
+</script>
+
+<!-- Standard proposal banner -->
+<div id="sb-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0A0B0F;color:#fff;border-top:5px solid #11F68E;box-shadow:0 -10px 40px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:18px 24px;font-family:Montserrat,system-ui,sans-serif;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px;text-align:left">
+<span style="font:700 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9CDD6">Built for Run It BlaKC by <span style="color:#11F68E">Sensei Brands</span></span>
+<span id="sb-line" style="font:700 26px Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.1;text-wrap:balance">Your site's <span style="color:#11F68E">already built.</span> Say the word and <span style="color:#11F68E">it's yours.</span></span>
+</div>
+<a id="sb-btn" href="#" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;background:#11F68E;color:#0A0B0F;font:700 17px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;white-space:nowrap">Make It Mine</a>
+</div>
+<style>
+#sb-bar{animation:sbUp .7s cubic-bezier(.2,.9,.3,1.2) .8s both}
+#sb-btn{transition:background .2s,color .2s,transform .2s;animation:sbPulse 2.4s ease-out 2s infinite}
+#sb-btn:hover{background:#fff!important;color:#0A0B0F!important;transform:translateY(-2px) scale(1.04);animation:none}
+@keyframes sbUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes sbPulse{0%{box-shadow:0 0 0 0 rgba(17,246,142,.75)}70%{box-shadow:0 0 0 18px rgba(17,246,142,0)}100%{box-shadow:0 0 0 0 rgba(17,246,142,0)}}
+@media(prefers-reduced-motion:reduce){#sb-bar,#sb-btn{animation:none}}
+</style>
+<style>body{padding-bottom:100px}@media(max-width:900px){body{padding-bottom:190px}#sb-bar>div{text-align:center!important}#sb-line{font-size:20px!important}}</style>
+</body>
+</html>
