@@ -430,13 +430,19 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 #top .hero-in{padding-bottom:calc(var(--bar,110px) + 26px)!important}
 @media(max-width:640px){#top{min-height:0!important;height:auto!important;padding-top:max(118px,calc(100svh - var(--bar,190px) - 300px))!important}#top .hero-in{padding-bottom:34px!important}#top .scrim{background:linear-gradient(180deg,rgba(32,6,22,.35) 0%,rgba(32,6,22,.12) 12%,rgba(32,6,22,.8) 32%,rgba(32,6,22,.97) 100%)!important}#perks{padding:52px 0 64px!important}}
 
-/* two-line headlines: big first line, second line fitted to the same width underneath */
+/* two-tone headlines: white line, then the pink line on its own; the shorter line is sized up to match the longer one */
 .l1,.l2{display:block;white-space:nowrap}
-#top h1{font-size:min(62px,calc((100vw - 64px)/9.7))!important;display:inline-block}
-#top h1 .l2{font-size:.69em;margin-top:.12em}
-#join h2{font-size:min(62px,calc((100vw - 64px)/14.8))!important}
+.l2{margin-top:.08em}
+#top h1{font-size:min(50px,calc((100vw - 64px)/11.6))!important}
+.hero-in>p.fine,#join p.fine,p.fine{font-size:10.5px!important}
 
 .fine{font-size:10.5px!important;line-height:1.45!important;opacity:.8;max-width:420px!important}
+
+/* gallery banner proportions: smaller logo, one-line headline, tighter stack */
+.ghero.g2 .spinv{width:min(420px,68vw)!important;margin:-18px 0 -26px!important}
+.ghero.g2 h2{white-space:nowrap;font-size:min(46px,calc((100vw - 64px)/14.6))!important}
+.ghero.g2 .hero-in{gap:12px!important}
+.ghero.g2 .hero-in>p{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -709,10 +715,14 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 // header
 const hd=document.getElementById('hd'),mob=document.getElementById('mob');
 // keep the hero text clear of the banner, and fit the headline's second line under the first
-function fitHero(){const bar=document.getElementById('sb-bar');if(bar)document.documentElement.style.setProperty('--bar',bar.offsetHeight+'px');
- const l1=document.querySelector('#top .l1'),l2=document.querySelector('#top .l2');if(!l1||!l2)return;l2.style.fontSize='';
- const w=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};const a=w(l1),b=w(l2);
- if(a&&b)l2.style.fontSize=(parseFloat(getComputedStyle(l2).fontSize)*a/b).toFixed(2)+'px'}
+window.fitHero=fitHero;function fitHero(){const bar=document.getElementById('sb-bar');if(bar)document.documentElement.style.setProperty('--bar',bar.offsetHeight+'px');
+ const w=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};
+ document.querySelectorAll('section h1,section h2').forEach(h=>{const c=h.querySelector(':scope > .chrome');if(!c||h.closest('.ghero'))return;let l1=h.querySelector(':scope > .l1');
+  if(!l1){const t=h.firstChild;if(!t||t.nodeType!==3||!t.textContent.trim()||/-\s*$/.test(t.textContent))return;l1=document.createElement('span');l1.className='l1';l1.textContent=t.textContent.trim();h.replaceChild(l1,t);c.classList.add('l2')}
+  l1.style.fontSize=c.style.fontSize='';const s=parseFloat(getComputedStyle(h).fontSize),ps=getComputedStyle(h.parentElement),avail=h.parentElement.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight);
+  const a=w(l1),b=w(c);if(!a||!b||!avail)return;const long=Math.max(a,b),k=Math.min(.86,avail/long),r=Math.min(long/Math.min(a,b),1.4);
+  (a<=b?l1:c).style.fontSize=(s*k*r).toFixed(2)+'px';(a<=b?c:l1).style.fontSize=(s*k).toFixed(2)+'px'})}
+if(/[?&]tune\b/.test(location.search)){const t=document.createElement('script');t.src='tune.js';document.body.appendChild(t)}
 addEventListener('load',fitHero);addEventListener('resize',fitHero);document.fonts&&document.fonts.ready.then(fitHero);
 const sc=()=>hd.classList.toggle('solid',scrollY>40||mob.classList.contains('open'));addEventListener('scroll',sc,{passive:true});sc();
 document.getElementById('burger').onclick=()=>{mob.classList.toggle('open');sc()};
