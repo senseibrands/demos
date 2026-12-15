@@ -339,6 +339,29 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 .checks input{accent-color:#FF2E93;width:18px;height:18px;flex:none}
 @media(max-width:1080px){.vids,.adds{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:640px){.vids{gap:10px}.adds{gap:12px}.checks{grid-template-columns:1fr}.add div{padding:14px}}
+
+/* events: featured night beside the flyer picker */
+.evgrid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:stretch}
+.evgrid .feat{grid-template-columns:minmax(0,300px) 1fr;gap:40px;padding:26px;align-items:center;height:100%}
+.evgrid .feat .fly img{width:100%}
+.evside{display:flex;flex-direction:column;gap:12px}
+.evside .hint{margin:0 0 2px}
+.evgrid .pick{display:flex;flex-direction:column;gap:12px;margin:0;flex:1}
+.evgrid .pick button{flex:1;flex-direction:row;align-items:center;padding:12px}
+.evgrid .pick img{width:58px;height:72px;aspect-ratio:auto}
+/* promo team */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.tphoto{position:relative;border-radius:26px;overflow:hidden;min-height:560px}
+.tphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.tphoto:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,8,32,0) 30%,rgba(42,8,32,.95) 82%)}
+.tphoto ul{position:absolute;z-index:2;left:0;right:0;bottom:0;list-style:none;margin:0;padding:30px;display:grid;gap:12px}
+.tphoto li{display:flex;gap:12px;color:#fff;font-weight:500;font-size:17px;text-wrap:balance}
+.tphoto li:before{content:"✦";color:var(--pink)}
+.tform{display:flex;flex-direction:column}
+.tform .card{margin:0;flex:1;display:flex;flex-direction:column;justify-content:center}
+.tform h3{font-size:24px;color:#fff;margin-bottom:20px}
+@media(max-width:1080px){.evgrid{grid-template-columns:minmax(0,1fr)}.evgrid .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.evgrid .pick button{min-width:0}.evgrid .pick span{min-width:0}.tgrid{grid-template-columns:1fr}.tphoto{min-height:460px}}
+@media(max-width:720px){.evgrid .feat{grid-template-columns:1fr;gap:20px;padding:18px}.evgrid .feat .fly{max-width:300px}.evgrid .pick button{padding:10px;gap:10px}.evgrid .pick img{width:46px;height:58px}.evgrid .pick b{font-size:11.5px;overflow-wrap:anywhere}.evgrid .pick small{font-size:10px;letter-spacing:.12em}.evgrid .feat>div{min-width:0}.tphoto ul{padding:20px}.tphoto li{font-size:15.5px}}
 </style>
 </head>
 <body>
@@ -395,12 +418,13 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 
 <section id="events" class="b-dark">
   <div class="wrap">
-    <div class="sec-head rv">
+    <div class="sec-head center rv">
       <span class="eyebrow">What's poppin next</span>
       <h2>Pull up. <span class="chrome">Bring the girls.</span></h2>
       <p>The next night out, with everything you need to lock in your section before it's gone.</p>
     </div>
-    <div class="feat rv" id="feat">
+    <div class="evgrid rv">
+    <div class="feat" id="feat">
       <a class="fly" id="ev-fly" href="images/flyer-onelife-dec15.jpg" data-lb><img id="ev-img" src="images/flyer-onelife-dec15.jpg" alt="One Life Tuesday flyer"></a>
       <div>
         <span class="tag" id="ev-tag"></span>
@@ -411,8 +435,11 @@ section{border-top:1px solid rgba(255,46,147,.35)}
         <div class="row" id="ev-cta"></div>
       </div>
     </div>
-    <p class="hint rv">Tap a flyer to see that night</p>
-    <div class="pick rv" id="pick"></div>
+      <div class="evside">
+        <p class="hint">Tap a flyer to see that night</p>
+        <div class="pick" id="pick"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -511,31 +538,36 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 </section>
 
 <section id="team" class="b-light">
-  <div class="wrap split">
-    <div class="duo rv"><img src="images/patio-besos.jpg" alt="Americus out in Kansas City" loading="lazy"><img src="images/mosaic.jpg" alt="Americus at an event" loading="lazy"></div>
-    <div class="rv">
-      <div class="sec-head" style="margin-bottom:0">
-        <span class="eyebrow">Street team</span>
-        <h2>Join the <span class="chrome">Promo Team.</span></h2>
-        <p>Know everybody? Good. Help pack the room and move like family at every Always Poppin event.</p>
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Street team</span>
+      <h2>Join the <span class="chrome">Promo Team.</span></h2>
+      <p>Know everybody? Good. Help pack the room and move like family at every Always Poppin event.</p>
+    </div>
+    <div class="tgrid rv">
+      <div class="tphoto">
+        <img src="images/patio-besos.jpg" alt="Americus out in Kansas City" loading="lazy">
+        <ul>
+          <li>Skip the line and walk in with the team</li>
+          <li>First call on free sections for your people</li>
+          <li>Team merch before anybody else gets it</li>
+          <li>Perks that grow with every group you bring</li>
+        </ul>
       </div>
-      <ul class="plist">
-        <li>Skip the line and walk in with the team</li>
-        <li>First call on free sections for your people</li>
-        <li>Team merch before anybody else gets it</li>
-        <li>Perks that grow with every group you bring</li>
-      </ul>
-      <form class="card" data-ok="Application in. Americus will hit you back soon.">
-        <div class="grid2">
-          <label class="f">Full name<input type="text" name="name" required></label>
-          <label class="f">Phone<input type="tel" name="phone" required></label>
-          <label class="f full">Instagram handle<input type="text" name="ig" placeholder="@"></label>
-          <label class="f full">How many people can you bring out?<select name="crew"><option>5 to 10</option><option>10 to 20</option><option>20 or more</option></select></label>
-          <label class="f full">Why you?<textarea name="why"></textarea></label>
-        </div>
-        <button class="btn" type="submit" style="margin-top:20px;width:100%">Apply for the team</button>
-      </form>
-      <div class="ok" style="margin-top:24px"></div>
+      <div class="tform">
+        <form class="card" data-ok="Application in. Americus will hit you back soon.">
+          <h3>Apply in a minute</h3>
+          <div class="grid2">
+            <label class="f">Full name<input type="text" name="name" required></label>
+            <label class="f">Phone<input type="tel" name="phone" required></label>
+            <label class="f full">Instagram handle<input type="text" name="ig" placeholder="@"></label>
+            <label class="f full">How many people can you bring out?<select name="crew"><option>5 to 10</option><option>10 to 20</option><option>20 or more</option></select></label>
+            <label class="f full">Why you?<textarea name="why"></textarea></label>
+          </div>
+          <button class="btn" type="submit" style="margin-top:20px;width:100%">Apply for the team</button>
+        </form>
+        <div class="ok" style="margin-top:24px"></div>
+      </div>
     </div>
   </div>
 </section>
