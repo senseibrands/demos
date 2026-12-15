@@ -408,6 +408,23 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 
 /* rendered 3D logo turntable; its black background drops out over the banner */
 .spinv{display:block;width:min(620px,84vw);aspect-ratio:3/2;mix-blend-mode:screen;margin:-30px 0 -40px;pointer-events:none}
+
+/* smaller headline sizes, desktop and phone */
+.hero-in h1,.ghero h1,.ghero h2,#join h2{font-size:clamp(28px,4.3vw,62px)!important}
+.sec-head h2{font-size:clamp(26px,3.5vw,50px)!important}
+.b-hot .sec-head h2{font-size:clamp(26px,3.2vw,46px)!important}
+.split .sec-head h2{font-size:clamp(24px,2.7vw,38px)!important}
+#blog h1,.phead h1,#about h1{font-size:clamp(26px,3.6vw,50px)!important}
+.feat h3{font-size:clamp(24px,2.5vw,36px)!important}
+@media(max-width:640px){
+ .hero-in h1,.ghero h1,.ghero h2,#join h2{font-size:27px!important}
+ .sec-head h2,.b-hot .sec-head h2,.split .sec-head h2,#blog h1,.phead h1,#about h1{font-size:25px!important}
+ .hero-in>p,.sec-head p,#join p,.phead p{font-size:15.5px!important}
+ .eyebrow{font-size:11px!important;letter-spacing:.2em}
+ .feat h3{font-size:23px!important}
+ .popbox h3{font-size:26px!important}
+ .about p{font-size:16px}
+}
 </style>
 </head>
 <body>

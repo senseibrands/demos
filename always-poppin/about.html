@@ -551,6 +551,23 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 @media(max-width:1080px){.tgrid{grid-template-columns:1fr}.tphoto{min-height:460px}}
 @media(max-width:720px){.tphoto ul{padding:20px}.tphoto li{font-size:15.5px}}
 #hd{background:rgba(32,6,22,.86);backdrop-filter:blur(14px)}
+
+/* smaller headline sizes, desktop and phone */
+.hero-in h1,.ghero h1,.ghero h2,#join h2{font-size:clamp(28px,4.3vw,62px)!important}
+.sec-head h2{font-size:clamp(26px,3.5vw,50px)!important}
+.b-hot .sec-head h2{font-size:clamp(26px,3.2vw,46px)!important}
+.split .sec-head h2{font-size:clamp(24px,2.7vw,38px)!important}
+#blog h1,.phead h1,#about h1{font-size:clamp(26px,3.6vw,50px)!important}
+.feat h3{font-size:clamp(24px,2.5vw,36px)!important}
+@media(max-width:640px){
+ .hero-in h1,.ghero h1,.ghero h2,#join h2{font-size:27px!important}
+ .sec-head h2,.b-hot .sec-head h2,.split .sec-head h2,#blog h1,.phead h1,#about h1{font-size:25px!important}
+ .hero-in>p,.sec-head p,#join p,.phead p{font-size:15.5px!important}
+ .eyebrow{font-size:11px!important;letter-spacing:.2em}
+ .feat h3{font-size:23px!important}
+ .popbox h3{font-size:26px!important}
+ .about p{font-size:16px}
+}
 </style>
 </head>
 <body>
