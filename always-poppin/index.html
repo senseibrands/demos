@@ -362,6 +362,36 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 .tform h3{font-size:24px;color:#fff;margin-bottom:20px}
 @media(max-width:1080px){.evgrid{grid-template-columns:minmax(0,1fr)}.evgrid .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.evgrid .pick button{min-width:0}.evgrid .pick span{min-width:0}.tgrid{grid-template-columns:1fr}.tphoto{min-height:460px}}
 @media(max-width:720px){.evgrid .feat{grid-template-columns:1fr;gap:20px;padding:18px}.evgrid .feat .fly{max-width:300px}.evgrid .pick button{padding:10px;gap:10px}.evgrid .pick img{width:46px;height:58px}.evgrid .pick b{font-size:11.5px;overflow-wrap:anywhere}.evgrid .pick small{font-size:10px;letter-spacing:.12em}.evgrid .feat>div{min-width:0}.tphoto ul{padding:20px}.tphoto li{font-size:15.5px}}
+
+/* promo video beside the list perks */
+.pgrid{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:56px;align-items:center}
+.pvid{aspect-ratio:4/5;width:100%;box-shadow:0 30px 70px rgba(60,0,30,.45)}
+.pgrid .pk{grid-template-columns:1fr 1fr}
+.b-hot .sec-head h2{font-size:clamp(30px,3.8vw,56px)}
+/* flyer play button */
+.flywrap{position:relative}
+.fplay{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(26,5,18,.82);backdrop-filter:blur(8px);font:600 12px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;box-shadow:0 0 0 1.5px var(--pink) inset}
+.fplay i{width:34px;height:34px;border-radius:50%;background:var(--pink);display:grid;place-items:center}
+.fplay i:before{content:"";border-left:11px solid #14030B;border-block:7px solid transparent;margin-left:3px}
+.fplay:hover{background:var(--pink);color:#14030B}
+/* pop-ups */
+#pop{position:fixed;inset:0;z-index:9995;background:rgba(26,5,18,.86);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px 24px 140px}
+.popbox{position:relative;width:min(520px,100%);background:#34102A;border:1.5px solid var(--pink);border-radius:26px;padding:44px 34px 36px;text-align:center;box-shadow:0 30px 90px rgba(255,46,147,.35)}
+.popbox h3{font-size:clamp(30px,5vw,46px);margin:14px 0 12px}
+.popbox p{margin:0 0 22px;color:var(--mute)}
+.popbox{max-width:100%;min-width:0;margin:auto}
+#pop{overflow-y:auto}
+.popbox .eyebrow{display:block;text-wrap:balance}
+.popbox .grid2{text-align:left}
+.popbox .grid2>*{min-width:0}
+.popbox .f input,.popbox .f select{width:100%;min-width:0}
+.popx{all:unset;cursor:pointer;position:absolute;right:16px;top:10px;font:400 34px/1 Inter,sans-serif;color:#fff;padding:6px}
+@media(max-width:1080px){.pgrid{grid-template-columns:1fr;gap:36px}.pvid{max-width:420px;margin:0 auto}}
+@media(max-width:640px){.pgrid .pk{grid-template-columns:1fr}.popbox{padding:40px 20px 26px}#pop{padding-bottom:210px}}
+
+.item{min-width:0}.item b,.item span{overflow-wrap:anywhere}
+@media(max-width:1080px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.buy button{padding:0 12px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -374,7 +404,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
     <button id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<div id="mob"><a href="#events">Events</a><a href="#videos">Videos</a><a href="#book">Book a Section</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#social">Social</a><a href="about.html">About</a><a href="#join" style="color:var(--pink)">Get on the list</a></div>
+<div id="mob"><a href="#events">Events</a><a href="#book">Book a Section</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#social">Social</a><a href="about.html">About</a><a href="#join" style="color:var(--pink)">Get on the list</a></div>
 
 <section id="top">
   <div class="panels">
@@ -402,16 +432,19 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 <div class="mq"><div id="mqt"></div></div>
 
 <section id="perks" class="b-hot">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow">Why get on the list</span>
-      <h2>The list <span class="chrome">eats first.</span></h2>
-    </div>
-    <div class="pk rv">
-      <div><i>01</i><b>Free sections</b><span>Sections go to the list before they ever hit Instagram.</span></div>
-      <div><i>02</i><b>Bottle giveaways</b><span>Know the cutoff time and be inside when the bottle gets called.</span></div>
-      <div><i>03</i><b>The weekly move</b><span>One text with where, when and who's on the sound.</span></div>
-      <div><i>04</i><b>Birthday setup</b><span>Tell Americus your date and she sets the whole night up.</span></div>
+  <div class="wrap pgrid">
+    <button class="vid pvid rv" type="button" data-poster="images/neon-club.jpg" data-video="" aria-label="Play the promo video"><img src="images/neon-club.jpg" alt="" loading="lazy"><i class="pl"></i><span class="cap"><small>Promo video</small><b>See what the list gets you</b></span></button>
+    <div class="rv">
+      <div class="sec-head" style="margin-bottom:30px">
+        <span class="eyebrow">Why get on the list</span>
+        <h2>The list <span class="chrome">eats first.</span></h2>
+      </div>
+      <div class="pk">
+        <div><i>01</i><b>Free sections</b><span>Sections go to the list before they ever hit Instagram.</span></div>
+        <div><i>02</i><b>Bottle giveaways</b><span>Know the cutoff time and be inside when the bottle gets called.</span></div>
+        <div><i>03</i><b>The weekly move</b><span>One text with where, when and who's on the sound.</span></div>
+        <div><i>04</i><b>Birthday setup</b><span>Tell Americus your date and she sets the whole night up.</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -425,7 +458,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
     </div>
     <div class="evgrid rv">
     <div class="feat" id="feat">
-      <a class="fly" id="ev-fly" href="images/flyer-onelife-dec15.jpg" data-lb><img id="ev-img" src="images/flyer-onelife-dec15.jpg" alt="One Life Tuesday flyer"></a>
+      <div class="flywrap"><a class="fly" id="ev-fly" href="images/flyer-onelife-dec15.jpg" data-lb><img id="ev-img" src="images/flyer-onelife-dec15.jpg" alt="One Life Tuesday flyer"></a><button class="fplay" id="ev-play" type="button"><i></i><span id="ev-playlbl">Play teaser</span></button></div>
       <div>
         <span class="tag" id="ev-tag"></span>
         <h3 id="ev-title"></h3>
@@ -443,23 +476,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
   </div>
 </section>
 
-<section id="videos" class="b-mag">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow">Teasers and recaps</span>
-      <h2>Watch <span class="chrome">the night.</span></h2>
-      <p>See what you're walking into, and what you missed last time.</p>
-    </div>
-    <div class="vids rv">
-      <button class="vid" type="button" data-poster="images/neon-club.jpg" data-video=""><img src="images/neon-club.jpg" alt="" loading="lazy"><i class="pl"></i><span class="cap"><small>Teaser</small><b>One Life Tuesday</b></span></button>
-      <button class="vid" type="button" data-poster="images/red-booth.jpg" data-video=""><img src="images/red-booth.jpg" alt="" loading="lazy"><i class="pl"></i><span class="cap"><small>Recap</small><b>Unsupervised</b></span></button>
-      <button class="vid" type="button" data-poster="images/patio-besos.jpg" data-video=""><img src="images/patio-besos.jpg" alt="" loading="lazy"><i class="pl"></i><span class="cap"><small>Recap</small><b>Shake N Bake</b></span></button>
-      <button class="vid" type="button" data-poster="images/mosaic.jpg" data-video=""><img src="images/mosaic.jpg" alt="" loading="lazy"><i class="pl"></i><span class="cap"><small>Recap</small><b>One Life Tuesday</b></span></button>
-    </div>
-  </div>
-</section>
-
-<section id="book" class="b-dark">
+<section id="book" class="b-mag">
   <div class="wrap split">
     <div class="bookimg rv"><img src="images/pink-booth.jpg" alt="Americus in a pink velvet section" loading="lazy"></div>
     <div class="rv">
@@ -495,37 +512,20 @@ section{border-top:1px solid rgba(255,46,147,.35)}
   </div>
 </section>
 
-<section id="extras" class="b-light">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow">Add to your section</span>
-      <h2>Make it <span class="chrome">extra.</span></h2>
-      <p>Pull up in style and walk in to a table that's already set. Add any of these when you book.</p>
-    </div>
-    <div class="adds rv">
-      <div class="add"><img src="images/addon-car.jpg" alt="Black SUV outside the club" loading="lazy"><div><b>Black car service</b><span>Picked up, dropped at the door and driven home after.</span></div></div>
-      <div class="add"><img src="images/addon-cake.jpg" alt="Birthday cake on a section table" loading="lazy"><div><b>Birthday cake</b><span>Brought out to your table with candles lit.</span></div></div>
-      <div class="add"><img src="images/addon-decor.jpg" alt="Section decorated with balloons and flowers" loading="lazy"><div><b>Balloons and decor</b><span>Your section dressed up before you get there.</span></div></div>
-      <div class="add"><img src="images/addon-sparklers.jpg" alt="Bottles with sparklers" loading="lazy"><div><b>Sparklers and a sign</b><span>Your bottles come out loud, with your name on it.</span></div></div>
-    </div>
-    <div class="go rv"><a class="btn" href="#book">Add these to my night</a></div>
-  </div>
-</section>
-
 <section id="gallery" class="ghero g2">
   <div class="ggrid">
     <img src="images/neon-club.jpg" alt="" loading="lazy">
     <img src="images/patio-marg.jpg" alt="" loading="lazy">
     <img src="images/pink-booth.jpg" alt="" loading="lazy">
-    <img src="images/runway-gold.jpg" alt="" loading="lazy">
+    <img src="images/flyer-shakenbake.jpg" alt="" loading="lazy">
     <img src="images/mosaic.jpg" alt="" loading="lazy">
     <img src="images/patio-besos.jpg" alt="" loading="lazy">
     <img src="images/red-booth.jpg" alt="" loading="lazy">
-    <img src="images/kcfw-runway.jpg" alt="" loading="lazy">
+    <img src="images/flyer-unsupervised.jpg" alt="" loading="lazy">
     <img src="images/color-wall.jpg" alt="" loading="lazy">
     <img src="images/mural.jpg" alt="" loading="lazy">
-    <img src="images/gold-dress.jpg" alt="" loading="lazy">
-    <img src="images/burgundy.jpg" alt="" loading="lazy">
+    <img src="images/flyer-onelife-dec8.jpg" alt="" loading="lazy">
+    <img src="images/flyer-onelife-dec15.jpg" alt="" loading="lazy">
   </div>
   <div class="scrim"></div>
   <div class="hero-in">
@@ -658,6 +658,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 </footer>
 
 <div id="lb"><img alt=""></div>
+<div id="pop"><div class="popbox"><button class="popx" type="button" aria-label="Close">×</button><div id="popin"></div></div></div>
 
 <script>
 // header
@@ -676,7 +677,7 @@ obj.innerHTML=h;
 document.getElementById('wave').innerHTML=Array.from({length:42},(_,i)=>'<i style="animation-delay:'+(-(i*37%120)/100)+'s"></i>').join('');
 // events: tap a flyer to make it the featured one
 const EV=[
- {img:'flyer-onelife-dec15',day:'Tue, Dec 15',name:'One Life Tuesday',tag:'Every Tuesday · This week',title:'One Life <span class="chrome">Tuesday</span>',meta:[['When','Tuesday, December 15'],['Time','9 PM to late'],['Where','Outsiders Social Club'],['Address','427 Westport Road, KC'],['Hosted by','Americus'],['Sounds by','DJ No Akk']],perks:['$3 Shots','$3 Tacos','$6 Margaritas','Free bottle giveaway','2 free sections'],note:'At least 3 women per group to reserve a free section. Message Americus to claim yours.',up:1},
+ {img:'flyer-onelife-dec15',day:'Tue, Dec 15',name:'One Life Tuesday',tag:'Every Tuesday · This week',title:'One Life <span class="chrome">Tuesday</span>',meta:[['When','Tuesday, December 15'],['Time','9 PM to late'],['Where','Outsiders Social Club'],['Address','427 Westport Road, KC'],['Hosted by','Americus'],['Sounds by','DJ No Akk']],perks:['$3 Shots','$3 Tacos','$6 Margaritas','Free bottle giveaway','2 free sections'],note:'At least 3 women per group to reserve a free section. Message Americus to claim yours.',up:1,video:''},
  {img:'flyer-shakenbake',day:'Sat, Dec 12',name:'Shake N Bake',tag:'Past event',title:'Shake <span class="chrome">N Bake</span>',meta:[['When','Saturday, December 12'],['Time','10 PM to late'],['Where','Outsiders Social Club'],['Address','427 Westport Road, KC'],['Sounds by','DJ Nazkar'],['The vibe','Fast nights, loud music']],perks:['Free bottle giveaway','50% off tabs until 10:50 PM'],note:'Had to be inside by 10:50 PM to qualify for the giveaway.'},
  {img:'flyer-onelife-dec8',day:'Tue, Dec 8',name:'One Life Tuesday',tag:'Past event',title:'One Life <span class="chrome">Tuesday</span>',meta:[['When','Tuesday, December 8'],['Time','9 PM to late'],['Where','Outsiders Social Club'],['Address','427 Westport Road, KC'],['Hosted by','Americus'],['Sounds by','DJ No Akk']],perks:['$3 Shots','$3 Tacos','$6 Margaritas','Free bottle giveaway','2 free sections'],note:'It runs every Tuesday. The next one is on the list first.'},
  {img:'flyer-unsupervised',day:'Sat, Dec 5',name:'Unsupervised',tag:'Past event',title:'Un<span class="chrome">supervised</span>',meta:[['When','Saturday, December 5'],['Time','10 PM to late'],['Where','Club CasaBlanca'],['Address','1715 West 9th St, KCMO'],['Hosted by','Sahricka'],['Featuring','Dr. McDaniels']],perks:['Grand reopening','Americus birthday celebration'],note:'Club CasaBlanca reopened its doors and Americus brought her birthday with it.'}
@@ -689,12 +690,22 @@ function showEv(i,fade){const e=EV[i],set=()=>{
   document.getElementById('ev-meta').innerHTML='<li>'+M.When+' · '+M.Time+'</li><li>'+M.Where+', '+M.Address+'</li>'+(who?'<li class="who">'+who+'</li>':'');
   document.getElementById('ev-perks').textContent=e.perks.join(' · ');
   document.getElementById('ev-note').textContent=e.note;
-  document.getElementById('ev-cta').innerHTML=e.up?'<a class="btn" href="https://ig.me/m/always.poppin" target="_blank" rel="noopener">Reserve a free section</a><a class="btn ghost" href="#join">Get event alerts</a>':'<a class="btn" href="#join">Don\'t miss the next one</a><a class="btn ghost" href="#gallery">See the photos</a>';
+  document.getElementById('ev-cta').innerHTML=e.up?'<button class="btn" type="button" data-pop="tickets">Get tickets</button><button class="btn ghost" type="button" data-pop="reserve">Reserve a free section</button>':'<a class="btn" href="#join">Don\'t miss the next one</a><a class="btn ghost" href="gallery.html">See the photos</a>';
+  document.getElementById('ev-playlbl').textContent=e.up?'Play teaser':'Play recap';feat.dataset.i=i;
   pick.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));feat.classList.remove('sw')};
  if(fade){feat.classList.add('sw');setTimeout(set,250)}else set()}
 pick.innerHTML=EV.map(e=>'<button type="button"><img src="images/'+e.img+'.jpg" alt=""><span><small>'+e.day+'</small><b>'+e.name+'</b></span></button>').join('');
 pick.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{showEv(i,true);if(innerWidth<1080)feat.scrollIntoView({behavior:'smooth',block:'start'})});
 showEv(0);
+document.getElementById('ev-play').onclick=()=>{const e=EV[+feat.dataset.i||0],lbx=document.getElementById('lb');lbx.innerHTML=e.video?'<video src="'+e.video+'" controls autoplay playsinline style="max-height:100%;max-width:100%;border-radius:14px"></video>':'<img alt="" src="images/'+e.img+'.jpg">';lbx.style.display='flex'};
+const pop=document.getElementById('pop'),popin=document.getElementById('popin');
+const POP={tickets:()=>'<span class="eyebrow">Tickets · '+EV[+feat.dataset.i||0].name+'</span><h3>Code: <span class="chrome">POPPIN</span></h3><p>Use this code when you get your tickets.</p><button class="btn" type="button" id="copycode">Copy code</button>',
+ reserve:()=>'<span class="eyebrow">Free section · '+EV[+feat.dataset.i||0].name+'</span><h3>Reserve <span class="chrome">your section.</span></h3><p>At least 3 women per group. Americus will text you to confirm.</p><form class="grid2" id="resform"><label class="f">Full name<input type="text" required></label><label class="f">Mobile number<input type="tel" required autocomplete="tel"></label><label class="f full">Group size<select><option>3 to 5</option><option>6 to 10</option><option>11 or more</option></select></label><button class="btn full" type="submit" style="grid-column:1/-1">Reserve my section</button></form>'};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pop]');if(b){popin.innerHTML=POP[b.dataset.pop]();pop.style.display='flex';return}
+ if(e.target.id==='copycode'){navigator.clipboard&&navigator.clipboard.writeText('POPPIN');e.target.textContent='Copied'}
+ if(e.target===pop||e.target.closest('.popx'))pop.style.display='none'});
+document.addEventListener('submit',e=>{if(e.target.id==='resform'){e.preventDefault();popin.innerHTML='<span class="eyebrow">Request in</span><h3>You\'re <span class="chrome">locked in.</span></h3><p>Americus will text you back to confirm your section.</p>'}});
+addEventListener('keydown',e=>{if(e.key==='Escape')pop.style.display='none'});
 document.querySelectorAll('.vid').forEach(v=>v.onclick=()=>{const lbx=document.getElementById('lb');if(v.dataset.video){lbx.innerHTML='<video src="'+v.dataset.video+'" poster="'+v.dataset.poster+'" controls autoplay playsinline style="max-height:100%;max-width:100%;border-radius:14px"></video>'}else{lbx.innerHTML='<img alt="" src="'+v.dataset.poster+'">'}lbx.style.display='flex'});
 // forms (demo: confirm on the page)
 document.querySelectorAll('form[data-ok]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const ok=f.nextElementSibling;ok.textContent='✦ '+f.dataset.ok;f.style.display='none';ok.style.display='block'}));

@@ -270,6 +270,9 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
 
 /* same bright pink on every headline, top to bottom */
 .chrome{text-shadow:none!important}
+
+.gal a span{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:34px 14px 12px;background:linear-gradient(180deg,rgba(26,5,18,0),rgba(26,5,18,.92));font:800 14px/1.15 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;color:#fff}
+.gal a span small{display:block;font:600 10.5px Inter,sans-serif;letter-spacing:.18em;color:var(--hot);margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -288,15 +291,15 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   <div class="panels">
     <div style="background-image:url(images/mosaic.jpg);background-position:50% 10%"></div>
     <div style="background-image:url(images/neon-club.jpg);background-position:50% 22%"></div>
-    <div style="background-image:url(images/gold-dress.jpg);background-position:50% 12%"></div>
+    <div style="background-image:url(images/patio-marg.jpg);background-position:50% 20%"></div>
     <div style="background-image:url(images/pink-booth.jpg);background-position:50% 12%"></div>
     <div style="background-image:url(images/color-wall.jpg);background-position:50% 18%"></div>
   </div>
   <div class="scrim"></div>
   <div class="hero-in">
     <span class="eyebrow">The gallery</span>
-    <h1>Every night. <span class="chrome">Every fit.</span></h1>
-    <p>Sections, runways and shoots, all in one place. Tap any photo to see it up close.</p>
+    <h1>Every night, <span class="chrome">by date.</span></h1>
+    <p>Pick a night and see who was outside. Tap any photo to see it up close.</p>
     <a class="btn" href="#photos">See the photos</a>
   </div>
 </section>
@@ -304,33 +307,25 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
 <section id="photos">
   <div class="wrap">
     <div class="chips" id="chips">
-      <button type="button" data-f="all" aria-pressed="true">All</button>
-      <button type="button" data-f="nights" aria-pressed="false">Nights out</button>
-      <button type="button" data-f="runway" aria-pressed="false">Runway</button>
-      <button type="button" data-f="shoots" aria-pressed="false">Shoots</button>
-      <button type="button" data-f="flyers" aria-pressed="false">Flyers</button>
+      <button type="button" data-f="all" aria-pressed="true">All nights</button>
+      <button type="button" data-f="dec15" aria-pressed="false">Tue, Dec 15 · One Life Tuesday</button>
+      <button type="button" data-f="dec12" aria-pressed="false">Sat, Dec 12 · Shake N Bake</button>
+      <button type="button" data-f="dec8" aria-pressed="false">Tue, Dec 8 · One Life Tuesday</button>
+      <button type="button" data-f="dec5" aria-pressed="false">Sat, Dec 5 · Unsupervised</button>
     </div>
     <div class="gal" id="gal">
-      <a href="images/neon-club.jpg" data-lb data-c="nights"><img src="images/neon-club.jpg" alt="Americus under pink neon at the club" loading="lazy"></a>
-      <a href="images/pink-booth.jpg" data-lb data-c="nights"><img src="images/pink-booth.jpg" alt="Pink velvet booth" loading="lazy"></a>
-      <a href="images/runway-gold.jpg" data-lb data-c="runway"><img src="images/runway-gold.jpg" alt="Americus on the runway in a gold gown" loading="lazy"></a>
-      <a href="images/patio-marg.jpg" data-lb data-c="nights"><img src="images/patio-marg.jpg" alt="Margaritas on the patio" loading="lazy"></a>
-      <a href="images/gold-dress.jpg" data-lb data-c="shoots"><img src="images/gold-dress.jpg" alt="Gold sequin gown" loading="lazy"></a>
-      <a href="images/mosaic.jpg" data-lb data-c="nights"><img src="images/mosaic.jpg" alt="Night out in white" loading="lazy"></a>
-      <a href="images/flyer-onelife-dec15.jpg" data-lb data-c="flyers"><img src="images/flyer-onelife-dec15.jpg" alt="One Life Tuesday flyer" loading="lazy"></a>
-      <a href="images/red-booth.jpg" data-lb data-c="nights"><img src="images/red-booth.jpg" alt="Section night in red light" loading="lazy"></a>
-      <a href="images/studio-blue.jpg" data-lb data-c="shoots"><img src="images/studio-blue.jpg" alt="Studio shoot in blue" loading="lazy"></a>
-      <a href="images/patio-besos.jpg" data-lb data-c="nights"><img src="images/patio-besos.jpg" alt="Rooftop patio night" loading="lazy"></a>
-      <a href="images/kcfw-runway.jpg" data-lb data-c="runway"><img src="images/kcfw-runway.jpg" alt="Kansas City Fashion Week runway" loading="lazy"></a>
-      <a href="images/flyer-unsupervised.jpg" data-lb data-c="flyers"><img src="images/flyer-unsupervised.jpg" alt="Unsupervised flyer" loading="lazy"></a>
-      <a href="images/color-wall.jpg" data-lb data-c="nights"><img src="images/color-wall.jpg" alt="Americus against a painted wall" loading="lazy"></a>
-      <a href="images/studio-couch.jpg" data-lb data-c="shoots"><img src="images/studio-couch.jpg" alt="Studio shoot on a white couch" loading="lazy"></a>
-      <a href="images/mural.jpg" data-lb data-c="nights"><img src="images/mural.jpg" alt="Before the doors open" loading="lazy"></a>
-      <a href="images/flyer-shakenbake.jpg" data-lb data-c="flyers"><img src="images/flyer-shakenbake.jpg" alt="Shake N Bake flyer" loading="lazy"></a>
-      <a href="images/burgundy.jpg" data-lb data-c="shoots"><img src="images/burgundy.jpg" alt="Burgundy blazer look" loading="lazy"></a>
-      <a href="images/street-red.jpg" data-lb data-c="shoots"><img src="images/street-red.jpg" alt="Americus in downtown Kansas City" loading="lazy"></a>
-      <a href="images/studio-stripe.jpg" data-lb data-c="shoots"><img src="images/studio-stripe.jpg" alt="Studio shoot in stripes" loading="lazy"></a>
-      <a href="images/flyer-onelife-dec8.jpg" data-lb data-c="flyers"><img src="images/flyer-onelife-dec8.jpg" alt="One Life Tuesday December 8 flyer" loading="lazy"></a>
+      <a href="images/flyer-onelife-dec15.jpg" data-lb data-c="dec15"><img src="images/flyer-onelife-dec15.jpg" alt="One Life Tuesday, Tue, Dec 15" loading="lazy"><span><small>Tue, Dec 15</small>One Life Tuesday</span></a>
+      <a href="images/patio-marg.jpg" data-lb data-c="dec15"><img src="images/patio-marg.jpg" alt="One Life Tuesday, Tue, Dec 15" loading="lazy"><span><small>Tue, Dec 15</small>One Life Tuesday</span></a>
+      <a href="images/patio-besos.jpg" data-lb data-c="dec15"><img src="images/patio-besos.jpg" alt="One Life Tuesday, Tue, Dec 15" loading="lazy"><span><small>Tue, Dec 15</small>One Life Tuesday</span></a>
+      <a href="images/flyer-shakenbake.jpg" data-lb data-c="dec12"><img src="images/flyer-shakenbake.jpg" alt="Shake N Bake, Sat, Dec 12" loading="lazy"><span><small>Sat, Dec 12</small>Shake N Bake</span></a>
+      <a href="images/color-wall.jpg" data-lb data-c="dec12"><img src="images/color-wall.jpg" alt="Shake N Bake, Sat, Dec 12" loading="lazy"><span><small>Sat, Dec 12</small>Shake N Bake</span></a>
+      <a href="images/mural.jpg" data-lb data-c="dec12"><img src="images/mural.jpg" alt="Shake N Bake, Sat, Dec 12" loading="lazy"><span><small>Sat, Dec 12</small>Shake N Bake</span></a>
+      <a href="images/flyer-onelife-dec8.jpg" data-lb data-c="dec8"><img src="images/flyer-onelife-dec8.jpg" alt="One Life Tuesday, Tue, Dec 8" loading="lazy"><span><small>Tue, Dec 8</small>One Life Tuesday</span></a>
+      <a href="images/mosaic.jpg" data-lb data-c="dec8"><img src="images/mosaic.jpg" alt="One Life Tuesday, Tue, Dec 8" loading="lazy"><span><small>Tue, Dec 8</small>One Life Tuesday</span></a>
+      <a href="images/flyer-unsupervised.jpg" data-lb data-c="dec5"><img src="images/flyer-unsupervised.jpg" alt="Unsupervised, Sat, Dec 5" loading="lazy"><span><small>Sat, Dec 5</small>Unsupervised</span></a>
+      <a href="images/neon-club.jpg" data-lb data-c="dec5"><img src="images/neon-club.jpg" alt="Unsupervised, Sat, Dec 5" loading="lazy"><span><small>Sat, Dec 5</small>Unsupervised</span></a>
+      <a href="images/pink-booth.jpg" data-lb data-c="dec5"><img src="images/pink-booth.jpg" alt="Unsupervised, Sat, Dec 5" loading="lazy"><span><small>Sat, Dec 5</small>Unsupervised</span></a>
+      <a href="images/red-booth.jpg" data-lb data-c="dec5"><img src="images/red-booth.jpg" alt="Unsupervised, Sat, Dec 5" loading="lazy"><span><small>Sat, Dec 5</small>Unsupervised</span></a>
     </div>
   </div>
 </section>
