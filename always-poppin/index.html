@@ -405,6 +405,9 @@ section{border-top:1px solid rgba(255,46,147,.35)}
  .evgrid .pick{position:static;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:2px 40px 12px 2px;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent)}
  .evgrid .pick button{width:230px;min-height:0}
 }
+
+/* rendered 3D logo turntable; its black background drops out over the banner */
+.spinv{display:block;width:min(620px,84vw);aspect-ratio:3/2;mix-blend-mode:screen;margin:-30px 0 -40px;pointer-events:none}
 </style>
 </head>
 <body>
@@ -542,7 +545,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
   </div>
   <div class="scrim"></div>
   <div class="hero-in">
-    <div class="stage"><div class="obj" id="obj" role="img" aria-label="Always Poppin logo spinning in 3D"></div></div>
+    <video class="spinv" autoplay loop muted playsinline preload="auto" aria-label="Always Poppin logo spinning in 3D"><source src="images/logo-spin.mp4" type="video/mp4"><source src="images/logo-spin.webm" type="video/webm"></video>
     <span class="eyebrow">Past events</span>
     <h2>You <span class="chrome">had to be there.</span></h2>
     <p>Next time, you will be.</p>
@@ -682,10 +685,6 @@ mob.querySelectorAll('a').forEach(a=>a.onclick=()=>{mob.classList.remove('open')
 // marquee
 const words=['One Life Tuesday','Club CasaBlanca','Laila','Outsiders Social Club','Free Sections','Bottle Giveaways','Kansas City'];
 document.getElementById('mqt').innerHTML=[...words,...words,...words,...words].map(w=>'<span>'+w+'</span><span>✦</span>').join('');
-// 3D logo: two readable faces with stacked edge layers between them
-const obj=document.getElementById('obj');let h='';
-for(const side of [0,180]){for(let z=1;z<=13;z+=2)h+='<img src="images/logo-side.webp" alt="" style="transform:rotateY('+side+'deg) translateZ('+z+'px)">';h+='<img src="images/logo.webp" alt="" style="transform:rotateY('+side+'deg) translateZ(15px)">'}
-obj.innerHTML=h;
 // podcast wave
 document.getElementById('wave').innerHTML=Array.from({length:42},(_,i)=>'<i style="animation-delay:'+(-(i*37%120)/100)+'s"></i>').join('');
 // events: tap a flyer to make it the featured one
