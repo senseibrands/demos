@@ -42,11 +42,13 @@ section{position:relative;padding:110px 0}
 #hd.solid{background:rgba(32,6,22,.86);backdrop-filter:blur(14px);border-color:var(--line)}
 #hd .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:92px;width:min(1400px,100% - 48px);margin:0 auto}
 #hd nav{display:flex;gap:30px;align-items:center}
-#hd nav.r{justify-content:flex-end}
+#hd nav.l{justify-content:flex-end}
+#hd nav.r{justify-content:flex-start}
+#hd .bar{gap:38px}
 #hd nav a{font:600 13px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--text);transition:color .2s}
 #hd nav a:hover{color:var(--pink)}
 #hd .logo img{height:84px;width:auto;margin:-4px 0;filter:drop-shadow(0 0 14px rgba(255,46,147,.5))}
-#hd .cta{min-height:42px;padding:0 20px;font-size:12px;color:#14030B}
+#hd .cta{margin-left:auto;min-height:42px;padding:0 20px;font-size:12px;color:#14030B}
 #hd .cta:hover{color:#14030B}
 #burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;justify-self:end;padding:10px}
 #burger span{display:block;height:2px;background:var(--text);margin:6px 0;border-radius:2px}
@@ -222,19 +224,48 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
  .mq div{font-size:20px}.row .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){.obj,.floor,.panels div,.mq div,.wave i,.dot{animation:none}.rv{opacity:1;transform:none}}
+
+/* what the list gets you */
+#perks{padding:84px 0 20px}
+.pk{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.pk div{background:rgba(52,16,42,.85);border:1px solid var(--line);border-radius:22px;padding:28px 24px;display:flex;flex-direction:column;gap:10px}
+.pk i{font:800 15px Archivo,sans-serif;font-style:normal;color:var(--pink);letter-spacing:.1em}
+.pk b{font:800 21px/1.1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase}
+.pk span{color:var(--mute);font-size:15.5px;line-height:1.5;text-wrap:balance}
+.steps li,.plist li{text-wrap:balance}
+/* event picker */
+.feat{transition:opacity .25s}
+.feat.sw{opacity:0}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+.pick button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:14px;align-items:center;background:rgba(52,16,42,.85);border:1.5px solid rgba(255,255,255,.1);border-radius:18px;padding:12px;transition:border-color .2s,transform .2s,background .2s}
+.pick button:hover{transform:translateY(-3px);border-color:var(--hot)}
+.pick button[aria-pressed="true"]{border-color:var(--pink);background:rgba(255,46,147,.2);box-shadow:0 10px 34px rgba(255,46,147,.3)}
+.pick img{width:64px;height:80px;object-fit:cover;border-radius:10px;flex:none}
+.pick b{display:block;font:800 16px/1.1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;margin-top:4px}
+.pick small{font:600 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--hot)}
+.hint{margin:34px 0 0;font:600 12px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+/* book a section */
+.bookimg{position:relative;border-radius:26px;overflow:hidden;height:100%;min-height:520px}
+.bookimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.steps{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px;counter-reset:s}
+.steps li{display:flex;gap:16px;align-items:flex-start;font-size:17.5px;counter-increment:s}
+.steps li:before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--pink);color:#14030B;font:800 15px Archivo,sans-serif}
+.go{display:flex;justify-content:center;margin-top:44px}
+@media(max-width:1080px){.pk{grid-template-columns:repeat(2,1fr)}.pick{grid-template-columns:repeat(2,1fr)}.bookimg{min-height:420px}}
+@media(max-width:640px){.pk{grid-template-columns:1fr}.pick{gap:10px}.pick button{flex-direction:column;align-items:flex-start;padding:10px}.pick img{width:100%;height:auto;aspect-ratio:4/5}}
 </style>
 </head>
 <body>
 
 <header id="hd">
   <div class="bar">
-    <nav class="l"><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a></nav>
+    <nav class="l"><a href="#events">Events</a><a href="#book">Book a Section</a><a href="#team">Promo Team</a></nav>
     <a class="logo" href="#top" aria-label="Always Poppin home"><img src="images/logo-sm.webp" alt="Always Poppin"></a>
     <nav class="r"><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#about">About</a><a class="btn cta" href="#join">Get on the list</a></nav>
     <button id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<div id="mob"><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#social">Social</a><a href="#about">About</a><a href="#join" style="color:var(--pink)">Get on the list</a></div>
+<div id="mob"><a href="#events">Events</a><a href="#book">Book a Section</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#social">Social</a><a href="#about">About</a><a href="#join" style="color:var(--pink)">Get on the list</a></div>
 
 <section id="top">
   <div class="panels">
@@ -261,6 +292,21 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
 
 <div class="mq"><div id="mqt"></div></div>
 
+<section id="perks">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Why get on the list</span>
+      <h2>The list <span class="chrome">eats first.</span></h2>
+    </div>
+    <div class="pk rv">
+      <div><i>01</i><b>Free sections</b><span>Sections go to the list before they ever hit Instagram.</span></div>
+      <div><i>02</i><b>Bottle giveaways</b><span>Know the cutoff time and be inside when the bottle gets called.</span></div>
+      <div><i>03</i><b>The weekly move</b><span>One text with where, when and who's on the sound.</span></div>
+      <div><i>04</i><b>Birthday setup</b><span>Tell Americus your date and she sets the whole night up.</span></div>
+    </div>
+  </div>
+</section>
+
 <section id="events">
   <div class="wrap">
     <div class="sec-head rv">
@@ -268,37 +314,50 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
       <h2>Pull up. <span class="chrome">Bring the girls.</span></h2>
       <p>The next night out, with everything you need to lock in your section before it's gone.</p>
     </div>
-    <div class="feat rv">
-      <a class="fly" href="images/flyer-onelife-dec15.jpg" data-lb><img src="images/flyer-onelife-dec15.jpg" alt="One Life Tuesday flyer, Tuesday December 15 at Outsiders Social Club"></a>
+    <div class="feat rv" id="feat">
+      <a class="fly" id="ev-fly" href="images/flyer-onelife-dec15.jpg" data-lb><img id="ev-img" src="images/flyer-onelife-dec15.jpg" alt="One Life Tuesday flyer"></a>
       <div>
-        <span class="tag">Every Tuesday · This week</span>
-        <h3>One Life <span class="chrome">Tuesday</span></h3>
-        <ul class="meta">
-          <li><small>When</small>Tuesday, December 15</li>
-          <li><small>Time</small>9 PM to late</li>
-          <li><small>Where</small>Outsiders Social Club</li>
-          <li><small>Address</small>427 Westport Road, KC</li>
-          <li><small>Hosted by</small>Americus</li>
-          <li><small>Sounds by</small>DJ No Akk</li>
-        </ul>
-        <div class="perks"><span>$3 Shots</span><span>$3 Tacos</span><span>$6 Margaritas</span><span>Free bottle giveaway</span><span>2 free sections</span></div>
-        <p style="margin:0 0 26px;color:var(--mute)">At least 3 women per group to reserve a free section. Message Americus to claim yours.</p>
-        <div class="row"><a class="btn" href="https://ig.me/m/always.poppin" target="_blank" rel="noopener">Reserve a free section</a><a class="btn ghost" href="#join">Get event alerts</a></div>
+        <span class="tag" id="ev-tag"></span>
+        <h3 id="ev-title"></h3>
+        <ul class="meta" id="ev-meta"></ul>
+        <div class="perks" id="ev-perks"></div>
+        <p id="ev-note" style="margin:0 0 26px;color:var(--mute)"></p>
+        <div class="row" id="ev-cta"></div>
       </div>
     </div>
-    <div class="past">
-      <a class="pcard rv" href="images/flyer-shakenbake.jpg" data-lb><img src="images/flyer-shakenbake.jpg" alt="Shake N Bake flyer"><div><span class="tag">Sat, Dec 12</span><b>Shake N Bake</b><span>Outsiders Social Club. Sounds by DJ Nazkar, free bottle giveaway.</span></div></a>
-      <a class="pcard rv" href="images/flyer-onelife-dec8.jpg" data-lb><img src="images/flyer-onelife-dec8.jpg" alt="One Life Tuesday December 8 flyer"><div><span class="tag">Tue, Dec 8</span><b>One Life Tuesday</b><span>Outsiders Social Club. Hosted by Americus, sounds by DJ No Akk.</span></div></a>
-      <a class="pcard rv" href="images/flyer-unsupervised.jpg" data-lb><img src="images/flyer-unsupervised.jpg" alt="Unsupervised at Club Casablanca flyer"><div><span class="tag">Sat, Dec 5</span><b>Unsupervised</b><span>Club CasaBlanca grand reopening and Americus's birthday celebration.</span></div></a>
-    </div>
+    <p class="hint rv">Tap a flyer to see that night</p>
+    <div class="pick rv" id="pick"></div>
   </div>
 </section>
 
-<section id="spin">
-  <div class="stage"><div class="obj" id="obj" role="img" aria-label="Always Poppin logo spinning in 3D"></div></div>
-  <div class="floor"></div>
-  <h2 class="chrome">The name on the flyer.</h2>
-  <p>Model. Promoter. Host. If Americus is on it, the night is already handled.</p>
+<section id="book">
+  <div class="wrap split">
+    <div class="bookimg rv"><img src="images/pink-booth.jpg" alt="Americus in a pink velvet section" loading="lazy"></div>
+    <div class="rv">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="eyebrow">Sections and birthdays</span>
+        <h2>Got something <span class="chrome">to celebrate?</span></h2>
+        <p>Skip the guessing. Tell Americus the night and she lines it up for your group.</p>
+      </div>
+      <ol class="steps">
+        <li>Send your date, your venue and your group size</li>
+        <li>Americus texts you back with what's open</li>
+        <li>Walk in with your section waiting on you</li>
+      </ol>
+      <form class="card" data-ok="Request in. Americus will text you back to lock it in.">
+        <div class="grid2">
+          <label class="f">Full name<input type="text" name="name" required></label>
+          <label class="f">Mobile number<input type="tel" name="phone" required autocomplete="tel"></label>
+          <label class="f">Date<input type="date" name="date" required></label>
+          <label class="f">Group size<select name="size"><option>3 to 5</option><option>6 to 10</option><option>11 or more</option></select></label>
+          <label class="f">Where<select name="venue"><option>Outsiders Social Club</option><option>Club CasaBlanca</option><option>Laila</option><option>Not sure yet</option></select></label>
+          <label class="f">Occasion<select name="occasion"><option>Birthday</option><option>Girls night</option><option>Celebration</option><option>Just outside</option></select></label>
+        </div>
+        <button class="btn" type="submit" style="margin-top:20px;width:100%">Request my section</button>
+      </form>
+      <div class="ok" style="margin-top:24px"></div>
+    </div>
+  </div>
 </section>
 
 <section id="gallery">
@@ -322,7 +381,15 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
       <a href="images/gold-dress.jpg" data-lb><img src="images/gold-dress.jpg" alt="Gold sequin gown" loading="lazy"></a>
       <a href="images/burgundy.jpg" data-lb><img src="images/burgundy.jpg" alt="Burgundy blazer look" loading="lazy"></a>
     </div>
+    <div class="go rv"><a class="btn" href="#join">Be in the next ones</a></div>
   </div>
+</section>
+
+<section id="spin">
+  <div class="stage"><div class="obj" id="obj" role="img" aria-label="Always Poppin logo spinning in 3D"></div></div>
+  <div class="floor"></div>
+  <h2 class="chrome">The name on the flyer.</h2>
+  <p>Model. Promoter. Host. If Americus is on it, the night is already handled.</p>
 </section>
 
 <section id="team">
@@ -491,6 +558,26 @@ for(const side of [0,180]){for(let z=1;z<=13;z+=2)h+='<img src="images/logo-side
 obj.innerHTML=h;
 // podcast wave
 document.getElementById('wave').innerHTML=Array.from({length:42},(_,i)=>'<i style="animation-delay:'+(-(i*37%120)/100)+'s"></i>').join('');
+// events: tap a flyer to make it the featured one
+const EV=[
+ {img:'flyer-onelife-dec15',day:'Tue, Dec 15',name:'One Life Tuesday',tag:'Every Tuesday · This week',title:'One Life <span class="chrome">Tuesday</span>',meta:[['When','Tuesday, December 15'],['Time','9 PM to late'],['Where','Outsiders Social Club'],['Address','427 Westport Road, KC'],['Hosted by','Americus'],['Sounds by','DJ No Akk']],perks:['$3 Shots','$3 Tacos','$6 Margaritas','Free bottle giveaway','2 free sections'],note:'At least 3 women per group to reserve a free section. Message Americus to claim yours.',up:1},
+ {img:'flyer-shakenbake',day:'Sat, Dec 12',name:'Shake N Bake',tag:'Past event',title:'Shake <span class="chrome">N Bake</span>',meta:[['When','Saturday, December 12'],['Time','10 PM to late'],['Where','Outsiders Social Club'],['Address','427 Westport Road, KC'],['Sounds by','DJ Nazkar'],['The vibe','Fast nights, loud music']],perks:['Free bottle giveaway','50% off tabs until 10:50 PM'],note:'Had to be inside by 10:50 PM to qualify for the giveaway.'},
+ {img:'flyer-onelife-dec8',day:'Tue, Dec 8',name:'One Life Tuesday',tag:'Past event',title:'One Life <span class="chrome">Tuesday</span>',meta:[['When','Tuesday, December 8'],['Time','9 PM to late'],['Where','Outsiders Social Club'],['Address','427 Westport Road, KC'],['Hosted by','Americus'],['Sounds by','DJ No Akk']],perks:['$3 Shots','$3 Tacos','$6 Margaritas','Free bottle giveaway','2 free sections'],note:'It runs every Tuesday. The next one is on the list first.'},
+ {img:'flyer-unsupervised',day:'Sat, Dec 5',name:'Unsupervised',tag:'Past event',title:'Un<span class="chrome">supervised</span>',meta:[['When','Saturday, December 5'],['Time','10 PM to late'],['Where','Club CasaBlanca'],['Address','1715 West 9th St, KCMO'],['Hosted by','Sahricka'],['Featuring','Dr. McDaniels']],perks:['Grand reopening','Americus birthday celebration'],note:'Club CasaBlanca reopened its doors and Americus brought her birthday with it.'}
+];
+const feat=document.getElementById('feat'),pick=document.getElementById('pick');
+function showEv(i,fade){const e=EV[i],set=()=>{
+  document.getElementById('ev-img').src='images/'+e.img+'.jpg';document.getElementById('ev-img').alt=e.name+' flyer';document.getElementById('ev-fly').href='images/'+e.img+'.jpg';
+  document.getElementById('ev-tag').textContent=e.tag;document.getElementById('ev-title').innerHTML=e.title;
+  document.getElementById('ev-meta').innerHTML=e.meta.map(m=>'<li><small>'+m[0]+'</small>'+m[1]+'</li>').join('');
+  document.getElementById('ev-perks').innerHTML=e.perks.map(p=>'<span>'+p+'</span>').join('');
+  document.getElementById('ev-note').textContent=e.note;
+  document.getElementById('ev-cta').innerHTML=e.up?'<a class="btn" href="https://ig.me/m/always.poppin" target="_blank" rel="noopener">Reserve a free section</a><a class="btn ghost" href="#join">Get event alerts</a>':'<a class="btn" href="#join">Don\'t miss the next one</a><a class="btn ghost" href="#gallery">See the photos</a>';
+  pick.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));feat.classList.remove('sw')};
+ if(fade){feat.classList.add('sw');setTimeout(set,250)}else set()}
+pick.innerHTML=EV.map(e=>'<button type="button"><img src="images/'+e.img+'.jpg" alt=""><span><small>'+e.day+'</small><b>'+e.name+'</b></span></button>').join('');
+pick.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{showEv(i,true);if(innerWidth<1080)feat.scrollIntoView({behavior:'smooth',block:'start'})});
+showEv(0);
 // forms (demo: confirm on the page)
 document.querySelectorAll('form[data-ok]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const ok=f.nextElementSibling;ok.textContent='✦ '+f.dataset.ok;f.style.display='none';ok.style.display='block'}));
 document.querySelectorAll('[data-bag]').forEach(b=>b.onclick=()=>{b.textContent='Added ✦';b.classList.add('ghost')});
