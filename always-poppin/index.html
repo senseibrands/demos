@@ -60,12 +60,11 @@ section{position:relative;padding:110px 0}
 .panels div{background-size:cover;background-position:center 22%;animation:kb 18s ease-in-out infinite alternate}
 .panels div:nth-child(2n){animation-delay:-9s}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
-.scrim{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 60%,rgba(32,6,22,.62),rgba(32,6,22,.05) 78%),linear-gradient(180deg,rgba(32,6,22,.5) 0%,rgba(32,6,22,0) 22%,rgba(120,14,78,.35) 62%,rgba(32,6,22,.96) 100%)}
+.scrim{position:absolute;inset:0;background:radial-gradient(72% 62% at 50% 56%,rgba(32,6,22,.94) 0%,rgba(32,6,22,.86) 45%,rgba(32,6,22,.2) 100%),linear-gradient(180deg,rgba(32,6,22,.5) 0%,rgba(32,6,22,0) 22%,rgba(120,14,78,.35) 62%,rgba(32,6,22,.96) 100%)}
 .hero-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px 150px;max-width:1080px}
-.hero-in h1{font-size:clamp(34px,5.3vw,84px);text-shadow:0 6px 40px rgba(0,0,0,.7)}
-.hero-in h1 em{font-style:normal;background:linear-gradient(180deg,#fff 0%,#FFD6EA 45%,#FF79BB 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 0 #C2186C) drop-shadow(0 0 22px rgba(255,46,147,.95));padding-right:.06em}
-.hero-in .eyebrow{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.9)}
-.hero-in>p{margin:0;font-size:clamp(17px,1.5vw,21px);max-width:640px;color:#FFE9F3;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.hero-in h1{font-size:clamp(34px,5.3vw,78px);text-shadow:0 6px 40px rgba(0,0,0,.7)}
+.hero-in .eyebrow{text-shadow:0 2px 14px rgba(0,0,0,.95)}
+.hero-in>p{margin:0;font-size:19px;max-width:560px;color:var(--mute);text-shadow:0 2px 16px rgba(0,0,0,.8)}
 .listform{display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(52,16,42,.78);backdrop-filter:blur(12px);box-shadow:0 0 0 1.5px var(--line) inset,0 20px 60px rgba(0,0,0,.5);width:min(680px,100%)}
 .listform input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:500 16px Inter,sans-serif;padding:0 18px;height:54px}
 .listform input+input{border-left:1px solid var(--line)}
@@ -253,6 +252,21 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
 .go{display:flex;justify-content:center;margin-top:44px}
 @media(max-width:1080px){.pk{grid-template-columns:repeat(2,1fr)}.pick{grid-template-columns:repeat(2,1fr)}.bookimg{min-height:420px}}
 @media(max-width:640px){.pk{grid-template-columns:1fr}.pick{gap:10px}.pick button{flex-direction:column;align-items:flex-start;padding:10px}.pick img{width:100%;height:auto;aspect-ratio:4/5}}
+
+/* gallery banner + gallery page */
+.ghero{height:100vh;min-height:680px;padding:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ghero .panels{grid-template-columns:repeat(5,1fr)}
+.ghero{align-items:center!important}
+.ghero .hero-in{padding-bottom:90px}
+.ghero h2,.ghero h1{font-size:clamp(34px,5.3vw,78px);text-shadow:0 6px 40px rgba(0,0,0,.7)}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:38px}
+.chips button{all:unset;cursor:pointer;padding:11px 22px;border-radius:999px;font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 0 1.5px var(--line) inset;transition:background .2s,color .2s}
+.chips button:hover{box-shadow:0 0 0 1.5px var(--pink) inset}
+.chips button[aria-pressed="true"]{background:var(--pink);color:#14030B;box-shadow:none}
+.gal a.hide{display:none}
+#lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,46,147,.9);color:#14030B;font:800 24px Archivo,sans-serif;cursor:pointer}
+#lb .nav.pv{left:18px}#lb .nav.nx{right:18px}
+@media(max-width:640px){.ghero .panels{grid-template-columns:repeat(2,1fr)}.ghero .panels div:nth-child(n+3){display:none}.ghero{height:100vh!important;padding-top:0!important}.ghero .hero-in{padding:60px 16px 190px}}
 </style>
 </head>
 <body>
@@ -277,7 +291,7 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   <div class="scrim"></div>
   <div class="hero-in">
     <span class="eyebrow">Kansas City nightlife, hosted by Americus</span>
-    <h1>If it's <em class="chrome">poppin</em>, you'll hear it here first.</h1>
+    <h1>If it's poppin, <span class="chrome">you'll hear it here first.</span></h1>
     <p>Every party, free section and bottle giveaway hits your phone before the flyer ever hits Instagram.</p>
     <form class="listform" data-ok="You're on the list. Watch your phone for the next drop.">
       <input type="text" name="name" placeholder="First name" required aria-label="First name">
@@ -360,28 +374,20 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<section id="gallery">
-  <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow">Past events</span>
-      <h2>You <span class="chrome">had to be there.</span></h2>
-      <p>Next time, you will be. Tap any photo to see it up close.</p>
-    </div>
-    <div class="gal rv">
-      <a href="images/neon-club.jpg" data-lb><img src="images/neon-club.jpg" alt="Americus under pink neon at the club" loading="lazy"></a>
-      <a href="images/patio-marg.jpg" data-lb><img src="images/patio-marg.jpg" alt="Margaritas on the patio" loading="lazy"></a>
-      <a href="images/pink-booth.jpg" data-lb><img src="images/pink-booth.jpg" alt="Pink velvet booth" loading="lazy"></a>
-      <a href="images/runway-gold.jpg" data-lb><img src="images/runway-gold.jpg" alt="Americus on the runway in a gold gown" loading="lazy"></a>
-      <a href="images/mosaic.jpg" data-lb><img src="images/mosaic.jpg" alt="Night out in white" loading="lazy"></a>
-      <a href="images/patio-besos.jpg" data-lb><img src="images/patio-besos.jpg" alt="Rooftop patio night" loading="lazy"></a>
-      <a href="images/red-booth.jpg" data-lb><img src="images/red-booth.jpg" alt="Section night in red light" loading="lazy"></a>
-      <a href="images/kcfw-runway.jpg" data-lb><img src="images/kcfw-runway.jpg" alt="Kansas City Fashion Week runway" loading="lazy"></a>
-      <a href="images/color-wall.jpg" data-lb><img src="images/color-wall.jpg" alt="Americus against a painted wall" loading="lazy"></a>
-      <a href="images/mural.jpg" data-lb><img src="images/mural.jpg" alt="Before the doors open" loading="lazy"></a>
-      <a href="images/gold-dress.jpg" data-lb><img src="images/gold-dress.jpg" alt="Gold sequin gown" loading="lazy"></a>
-      <a href="images/burgundy.jpg" data-lb><img src="images/burgundy.jpg" alt="Burgundy blazer look" loading="lazy"></a>
-    </div>
-    <div class="go rv"><a class="btn" href="#join">Be in the next ones</a></div>
+<section id="gallery" class="ghero">
+  <div class="panels">
+    <div style="background-image:url(images/patio-marg.jpg);background-position:50% 20%"></div>
+    <div style="background-image:url(images/red-booth.jpg);background-position:50% 10%"></div>
+    <div style="background-image:url(images/runway-gold.jpg);background-position:50% 25%"></div>
+    <div style="background-image:url(images/patio-besos.jpg);background-position:50% 25%"></div>
+    <div style="background-image:url(images/kcfw-runway.jpg);background-position:50% 15%"></div>
+  </div>
+  <div class="scrim"></div>
+  <div class="hero-in">
+    <span class="eyebrow">Past events</span>
+    <h2>You <span class="chrome">had to be there.</span></h2>
+    <p>Next time, you will be. Every night, every fit, every runway.</p>
+    <a class="btn" href="gallery.html">Open the full gallery</a>
   </div>
 </section>
 
@@ -474,22 +480,9 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<section id="social">
+<section id="social" style="padding:70px 0">
   <div class="wrap">
-    <div class="sec-head center rv">
-      <span class="eyebrow">@always.poppin</span>
-      <h2>Stay <span class="chrome">tapped in.</span></h2>
-      <p>Flyers, fits and behind the scenes, every day on Instagram and TikTok.</p>
-    </div>
-    <div class="soc rv">
-      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/studio-blue.jpg" alt="Studio shoot in blue" loading="lazy"></a>
-      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/flyer-unsupervised.jpg" alt="Unsupervised flyer" loading="lazy"></a>
-      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/gold-dress.jpg" alt="Gold gown" loading="lazy"></a>
-      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/studio-stripe.jpg" alt="Studio shoot in stripes" loading="lazy"></a>
-      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/flyer-shakenbake.jpg" alt="Shake N Bake flyer" loading="lazy"></a>
-      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/burgundy.jpg" alt="Burgundy blazer look" loading="lazy"></a>
-    </div>
-    <div class="handles rv">
+    <div class="handles rv" style="margin-top:0">
       <a class="btn" href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Follow on Instagram</a>
       <a class="btn ghost" href="https://www.tiktok.com/@always.poppin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.6 2 4.300 4.500 4.600v3.200c-1.700 0-3.200-.5-4.500-1.400v6.300c0 3.500-2.800 6.300-6.300 6.300S4 19.200 4 15.700s2.800-6.300 6.300-6.300c.3 0 .6 0 .9.100v3.300c-.3-.1-.6-.2-.9-.2-1.700 0-3.100 1.400-3.100 3.100s1.400 3.100 3.100 3.100 3.100-1.400 3.100-3.100V3z"/></svg>Follow on TikTok</a>
     </div>
