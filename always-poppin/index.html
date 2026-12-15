@@ -392,6 +392,19 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 .item{min-width:0}.item b,.item span{overflow-wrap:anywhere}
 @media(max-width:1080px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.buy button{padding:0 12px;font-size:11px}}
+
+/* event list scrolls like a wheel */
+.evside{position:relative;min-height:420px}
+.evgrid .pick{position:absolute;inset:30px 0 0 0;display:flex;flex-direction:column;gap:12px;overflow-y:auto;scroll-snap-type:y proximity;padding:2px 8px 40px 2px;scrollbar-width:thin;scrollbar-color:#FF2E93 rgba(255,255,255,.08);-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.evgrid .pick::-webkit-scrollbar{width:6px;height:6px}
+.evgrid .pick::-webkit-scrollbar-thumb{background:#FF2E93;border-radius:6px}
+.evgrid .pick::-webkit-scrollbar-track{background:rgba(255,255,255,.08);border-radius:6px}
+.evgrid .pick button{flex:none;min-height:92px;scroll-snap-align:start}
+@media(max-width:1080px){
+ .evside{min-height:0}
+ .evgrid .pick{position:static;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;padding:2px 40px 12px 2px;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent)}
+ .evgrid .pick button{width:230px;min-height:0}
+}
 </style>
 </head>
 <body>
@@ -469,7 +482,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
       </div>
     </div>
       <div class="evside">
-        <p class="hint">Tap a flyer to see that night</p>
+        <p class="hint">Scroll for more, tap to see it</p>
         <div class="pick" id="pick"></div>
       </div>
     </div>
@@ -678,6 +691,9 @@ document.getElementById('wave').innerHTML=Array.from({length:42},(_,i)=>'<i styl
 // events: tap a flyer to make it the featured one
 const EV=[
  {img:'flyer-onelife-dec15',day:'Tue, Dec 15',name:'One Life Tuesday',tag:'Every Tuesday · This week',title:'One Life <span class="chrome">Tuesday</span>',meta:[['When','Tuesday, December 15'],['Time','9 PM to late'],['Where','Outsiders Social Club'],['Address','427 Westport Road, KC'],['Hosted by','Americus'],['Sounds by','DJ No Akk']],perks:['$3 Shots','$3 Tacos','$6 Margaritas','Free bottle giveaway','2 free sections'],note:'At least 3 women per group to reserve a free section. Message Americus to claim yours.',up:1,video:''},
+ {img:'patio-besos',day:'Every Tuesday',name:'Besos Happy Hour',kind:'special',tag:'Restaurant special · Every Tuesday',title:'All Day <span class="chrome">Happy Hour</span>',meta:[['When','Every Tuesday'],['Time','4 PM to close'],['Where','Besos y Abrazos'],['Address','1323 Walnut St, KC']],perks:['50% off the entire menu'],note:'In the Power and Light District. Eat here first, then pull up to One Life Tuesday.'},
+ {img:'patio-marg',day:'Every Thursday',name:'Gózalo Thursdays',kind:'special',tag:'Restaurant special · Every Thursday',title:'Gózalo <span class="chrome">Thursdays</span>',meta:[['When','Every Thursday'],['Time','6 PM to 3 AM'],['Where','Besos y Abrazos'],['Address','1323 Walnut St, KC']],perks:['20% off dinner','Free salsa lessons','Complimentary drink tickets'],note:'Dinner deals from 6 to 8, the salsa lesson at 8, bottle and cocktail specials after 9.'},
+ {img:'patio-besos',day:'Sat and Sun',name:'Besos y Brunch',kind:'special',tag:'Restaurant special · Weekends',title:'Besos <span class="chrome">y Brunch</span>',meta:[['When','Saturday and Sunday'],['Time','11 AM to 4 PM'],['Where','Besos y Abrazos'],['Address','1323 Walnut St, KC']],perks:['Specialty brunch menu and cocktails'],note:'The day party before the night party.'},
  {img:'flyer-shakenbake',day:'Sat, Dec 12',name:'Shake N Bake',tag:'Past event',title:'Shake <span class="chrome">N Bake</span>',meta:[['When','Saturday, December 12'],['Time','10 PM to late'],['Where','Outsiders Social Club'],['Address','427 Westport Road, KC'],['Sounds by','DJ Nazkar'],['The vibe','Fast nights, loud music']],perks:['Free bottle giveaway','50% off tabs until 10:50 PM'],note:'Had to be inside by 10:50 PM to qualify for the giveaway.'},
  {img:'flyer-onelife-dec8',day:'Tue, Dec 8',name:'One Life Tuesday',tag:'Past event',title:'One Life <span class="chrome">Tuesday</span>',meta:[['When','Tuesday, December 8'],['Time','9 PM to late'],['Where','Outsiders Social Club'],['Address','427 Westport Road, KC'],['Hosted by','Americus'],['Sounds by','DJ No Akk']],perks:['$3 Shots','$3 Tacos','$6 Margaritas','Free bottle giveaway','2 free sections'],note:'It runs every Tuesday. The next one is on the list first.'},
  {img:'flyer-unsupervised',day:'Sat, Dec 5',name:'Unsupervised',tag:'Past event',title:'Un<span class="chrome">supervised</span>',meta:[['When','Saturday, December 5'],['Time','10 PM to late'],['Where','Club CasaBlanca'],['Address','1715 West 9th St, KCMO'],['Hosted by','Sahricka'],['Featuring','Dr. McDaniels']],perks:['Grand reopening','Americus birthday celebration'],note:'Club CasaBlanca reopened its doors and Americus brought her birthday with it.'}
@@ -690,12 +706,13 @@ function showEv(i,fade){const e=EV[i],set=()=>{
   document.getElementById('ev-meta').innerHTML='<li>'+M.When+' · '+M.Time+'</li><li>'+M.Where+', '+M.Address+'</li>'+(who?'<li class="who">'+who+'</li>':'');
   document.getElementById('ev-perks').textContent=e.perks.join(' · ');
   document.getElementById('ev-note').textContent=e.note;
-  document.getElementById('ev-cta').innerHTML=e.up?'<button class="btn" type="button" data-pop="tickets">Get tickets</button><button class="btn ghost" type="button" data-pop="reserve">Reserve a free section</button>':'<a class="btn" href="#join">Don\'t miss the next one</a><a class="btn ghost" href="gallery.html">See the photos</a>';
+  document.getElementById('ev-cta').innerHTML=e.up?'<button class="btn" type="button" data-pop="tickets">Get tickets</button><button class="btn ghost" type="button" data-pop="reserve">Reserve a free section</button>':e.kind==='special'?'<a class="btn" href="#join">Text me the specials</a><a class="btn ghost" href="#book">Book a section</a>':'<a class="btn" href="#join">Don\'t miss the next one</a><a class="btn ghost" href="gallery.html">See the photos</a>';
+  document.getElementById('ev-play').style.display=e.kind==='special'?'none':'';
   document.getElementById('ev-playlbl').textContent=e.up?'Play teaser':'Play recap';feat.dataset.i=i;
   pick.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));feat.classList.remove('sw')};
  if(fade){feat.classList.add('sw');setTimeout(set,250)}else set()}
 pick.innerHTML=EV.map(e=>'<button type="button"><img src="images/'+e.img+'.jpg" alt=""><span><small>'+e.day+'</small><b>'+e.name+'</b></span></button>').join('');
-pick.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{showEv(i,true);if(innerWidth<1080)feat.scrollIntoView({behavior:'smooth',block:'start'})});
+pick.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{showEv(i,true);b.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});
 showEv(0);
 document.getElementById('ev-play').onclick=()=>{const e=EV[+feat.dataset.i||0],lbx=document.getElementById('lb');lbx.innerHTML=e.video?'<video src="'+e.video+'" controls autoplay playsinline style="max-height:100%;max-width:100%;border-radius:14px"></video>':'<img alt="" src="images/'+e.img+'.jpg">';lbx.style.display='flex'};
 const pop=document.getElementById('pop'),popin=document.getElementById('popin');
