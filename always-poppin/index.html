@@ -428,6 +428,12 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 
 /* phone hero: no empty band under the sign-up */
 @media(max-width:640px){#top{min-height:0!important;height:auto!important}#top .hero-in{padding-bottom:34px!important}#perks{padding:52px 0 64px!important}}
+
+/* two-line headlines: white line, then the pink line on its own, sized to fit */
+.l2{display:block;white-space:nowrap;margin-top:.1em}
+#top h1 .l2{font-size:min(.74em,4.25vw)}
+#join h2 .l2{font-size:1em}
+@media(max-width:640px){#join h2{font-size:min(27px,5.5vw)!important}}
 </style>
 </head>
 <body>
@@ -452,7 +458,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
   <div class="scrim"></div>
   <div class="hero-in">
     <span class="eyebrow">Kansas City nightlife, hosted by Americus</span>
-    <h1>If it's poppin, <span class="chrome">you'll hear it here first.</span></h1>
+    <h1>If it's poppin, <span class="chrome l2">you'll hear it here first.</span></h1>
     <p>Every party, free section and bottle giveaway hits your phone before the flyer ever hits Instagram.</p>
     <form class="listform" data-ok="You're on the list. Watch your phone for the next drop.">
       <input type="text" name="name" placeholder="First name" required aria-label="First name">
@@ -672,7 +678,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 <section id="join" class="b-mag">
   <div class="wrap">
     <span class="eyebrow">The list</span>
-    <h2>Don't hear about it <span class="chrome">the next day.</span></h2>
+    <h2>Don't hear about it <span class="chrome l2">the next day.</span></h2>
     <p style="margin:0 auto;max-width:560px;color:var(--mute);font-size:19px">One text when something's poppin. Free sections, giveaways and early access go to the list first.</p>
     <form class="listform" data-ok="You're on the list. Watch your phone for the next drop.">
       <input type="text" name="name" placeholder="First name" required aria-label="First name">
