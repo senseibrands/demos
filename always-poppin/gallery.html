@@ -22,7 +22,7 @@ p{text-wrap:pretty}
 h1,h2,h3{font-family:Archivo,Impact,sans-serif;font-weight:800;font-stretch:125%;line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:-.015em}
 .mq div,.pcard b,.item b,.creds div,.cover div,#mob a{font-stretch:112%}
 .wrap{width:min(1240px,100% - 48px);margin:0 auto}
-.chrome{background:linear-gradient(180deg,#FFD3E8 0%,#FF7DBC 28%,#FF2E93 52%,#B80F58 74%,#FF8CC4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,46,147,.45))}
+.chrome{background:linear-gradient(180deg,#FFC2E0 0%,#FF6DB5 30%,#FF2E93 60%,#FF4FA3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,46,147,.45))}
 .eyebrow{font:600 13px Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--hot);display:inline-flex;align-items:center;gap:10px}
 .eyebrow:before{content:"✦";font-size:15px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;font:700 15px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#14030B;background:linear-gradient(180deg,#FF8CC4,#FF2E93 55%,#D9146F);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 10px 34px rgba(255,46,147,.45);transition:transform .2s,box-shadow .2s,filter .2s;white-space:nowrap}
@@ -267,6 +267,9 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
 #lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,46,147,.9);color:#14030B;font:800 24px Archivo,sans-serif;cursor:pointer}
 #lb .nav.pv{left:18px}#lb .nav.nx{right:18px}
 @media(max-width:640px){.ghero .panels{grid-template-columns:repeat(2,1fr)}.ghero .panels div:nth-child(n+3){display:none}.ghero{height:100vh!important;padding-top:0!important}.ghero .hero-in{padding:60px 16px 190px}}
+
+/* same bright pink on every headline, top to bottom */
+.chrome{text-shadow:none!important}
 </style>
 </head>
 <body>
@@ -275,11 +278,11 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   <div class="bar">
     <nav class="l"><a href="index.html#events">Events</a><a href="index.html#book">Book a Section</a><a href="index.html#team">Promo Team</a></nav>
     <a class="logo" href="index.html#top" aria-label="Always Poppin home"><img src="images/logo-sm.webp" alt="Always Poppin"></a>
-    <nav class="r"><a href="index.html#merch">Merch</a><a href="index.html#pod">Podcast</a><a href="index.html#about">About</a><a class="btn cta" href="index.html#join">Get on the list</a></nav>
+    <nav class="r"><a href="index.html#merch">Merch</a><a href="index.html#pod">Podcast</a><a href="about.html">About</a><a class="btn cta" href="index.html#join">Get on the list</a></nav>
     <button id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<div id="mob"><a href="index.html#events">Events</a><a href="index.html#book">Book a Section</a><a href="index.html#gallery">Gallery</a><a href="index.html#team">Promo Team</a><a href="index.html#merch">Merch</a><a href="index.html#pod">Podcast</a><a href="index.html#social">Social</a><a href="index.html#about">About</a><a href="index.html#join" style="color:var(--pink)">Get on the list</a></div>
+<div id="mob"><a href="index.html#events">Events</a><a href="index.html#book">Book a Section</a><a href="index.html#gallery">Gallery</a><a href="index.html#team">Promo Team</a><a href="index.html#merch">Merch</a><a href="index.html#pod">Podcast</a><a href="index.html#social">Social</a><a href="about.html">About</a><a href="index.html#join" style="color:var(--pink)">Get on the list</a></div>
 
 <section id="top" class="ghero">
   <div class="panels">
@@ -344,7 +347,7 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
 <footer>
   <div class="wrap">
     <img src="images/logo-sm.webp" alt="Always Poppin">
-    <nav><a href="index.html#events">Events</a><a href="index.html#gallery">Gallery</a><a href="index.html#team">Promo Team</a><a href="index.html#merch">Merch</a><a href="index.html#pod">Podcast</a><a href="index.html#about">About</a></nav>
+    <nav><a href="index.html#events">Events</a><a href="index.html#gallery">Gallery</a><a href="index.html#team">Promo Team</a><a href="index.html#merch">Merch</a><a href="index.html#pod">Podcast</a><a href="about.html">About</a></nav>
     <p>Bookings: <a href="mailto:americuscountsbookings@gmail.com">americuscountsbookings@gmail.com</a></p>
     <p>© 2026 Always Poppin · Kansas City, Missouri</p>
   </div>

@@ -22,7 +22,7 @@ p{text-wrap:pretty}
 h1,h2,h3{font-family:Archivo,Impact,sans-serif;font-weight:800;font-stretch:125%;line-height:1.02;margin:0;text-transform:uppercase;letter-spacing:-.015em}
 .mq div,.pcard b,.item b,.creds div,.cover div,#mob a{font-stretch:112%}
 .wrap{width:min(1240px,100% - 48px);margin:0 auto}
-.chrome{background:linear-gradient(180deg,#FFD3E8 0%,#FF7DBC 28%,#FF2E93 52%,#B80F58 74%,#FF8CC4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,46,147,.45))}
+.chrome{background:linear-gradient(180deg,#FFC2E0 0%,#FF6DB5 30%,#FF2E93 60%,#FF4FA3 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,46,147,.45))}
 .eyebrow{font:600 13px Inter,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--hot);display:inline-flex;align-items:center;gap:10px}
 .eyebrow:before{content:"✦";font-size:15px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;font:700 15px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#14030B;background:linear-gradient(180deg,#FF8CC4,#FF2E93 55%,#D9146F);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 10px 34px rgba(255,46,147,.45);transition:transform .2s,box-shadow .2s,filter .2s;white-space:nowrap}
@@ -287,6 +287,30 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 .b-light .ok{color:#2A0820}
 #perks{padding:96px 0}
 #spin{background:radial-gradient(60% 70% at 50% 45%,#C2186C 0%,#3A0C2A 55%,#1A0512 100%)!important}
+
+/* simpler event card */
+.feat{grid-template-columns:minmax(0,330px) 1fr;gap:48px;padding:28px}
+.feat h3{font-size:clamp(26px,2.9vw,42px);margin:10px 0 16px}
+.meta{display:block;margin:0 0 16px}
+.meta li{border:0;padding:1px 0;font-weight:500;font-size:17px}
+.meta li.who{color:var(--mute);font-size:15.5px;margin-top:6px}
+.perks{display:block;margin:0 0 8px;font-weight:600;color:var(--hot);font-size:15.5px}
+#ev-note{font-size:14.5px;margin-bottom:22px!important}
+.meta li,.perks,#ev-note{text-wrap:balance}
+@media(max-width:1080px){.feat{grid-template-columns:minmax(0,260px) 1fr;gap:30px}}
+@media(max-width:720px){.feat{grid-template-columns:1fr;gap:22px;padding:18px}.feat .fly{max-width:320px}}
+/* gallery banner: photo grid behind the spinning logo */
+.ggrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(2,1fr);gap:6px}
+.ggrid img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ghero.g2{height:auto;min-height:100vh;padding:110px 0 130px}
+.ghero.g2 .scrim{background:radial-gradient(60% 62% at 50% 50%,rgba(32,6,22,.9) 0%,rgba(32,6,22,.72) 55%,rgba(32,6,22,.45) 100%)}
+.ghero.g2 .hero-in{gap:14px;padding-bottom:0}
+.ghero.g2 .stage{padding:0;margin:-10px 0 -34px}
+.ghero.g2 .obj{width:min(560px,78vw)}
+@media(max-width:640px){.ggrid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}.ghero.g2{height:auto!important;padding:90px 0 60px!important}.ghero.g2 .hero-in{padding:0 16px}}
+
+/* same bright pink on every headline, top to bottom */
+.chrome{text-shadow:none!important}
 </style>
 </head>
 <body>
@@ -295,11 +319,11 @@ section{border-top:1px solid rgba(255,46,147,.35)}
   <div class="bar">
     <nav class="l"><a href="#events">Events</a><a href="#book">Book a Section</a><a href="#team">Promo Team</a></nav>
     <a class="logo" href="#top" aria-label="Always Poppin home"><img src="images/logo-sm.webp" alt="Always Poppin"></a>
-    <nav class="r"><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#about">About</a><a class="btn cta" href="#join">Get on the list</a></nav>
+    <nav class="r"><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="about.html">About</a><a class="btn cta" href="#join">Get on the list</a></nav>
     <button id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<div id="mob"><a href="#events">Events</a><a href="#book">Book a Section</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#social">Social</a><a href="#about">About</a><a href="#join" style="color:var(--pink)">Get on the list</a></div>
+<div id="mob"><a href="#events">Events</a><a href="#book">Book a Section</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#social">Social</a><a href="about.html">About</a><a href="#join" style="color:var(--pink)">Get on the list</a></div>
 
 <section id="top">
   <div class="panels">
@@ -394,28 +418,29 @@ section{border-top:1px solid rgba(255,46,147,.35)}
   </div>
 </section>
 
-<section id="gallery" class="ghero">
-  <div class="panels">
-    <div style="background-image:url(images/patio-marg.jpg);background-position:50% 20%"></div>
-    <div style="background-image:url(images/red-booth.jpg);background-position:50% 10%"></div>
-    <div style="background-image:url(images/runway-gold.jpg);background-position:50% 25%"></div>
-    <div style="background-image:url(images/patio-besos.jpg);background-position:50% 25%"></div>
-    <div style="background-image:url(images/kcfw-runway.jpg);background-position:50% 15%"></div>
+<section id="gallery" class="ghero g2">
+  <div class="ggrid">
+    <img src="images/neon-club.jpg" alt="" loading="lazy">
+    <img src="images/patio-marg.jpg" alt="" loading="lazy">
+    <img src="images/pink-booth.jpg" alt="" loading="lazy">
+    <img src="images/runway-gold.jpg" alt="" loading="lazy">
+    <img src="images/mosaic.jpg" alt="" loading="lazy">
+    <img src="images/patio-besos.jpg" alt="" loading="lazy">
+    <img src="images/red-booth.jpg" alt="" loading="lazy">
+    <img src="images/kcfw-runway.jpg" alt="" loading="lazy">
+    <img src="images/color-wall.jpg" alt="" loading="lazy">
+    <img src="images/mural.jpg" alt="" loading="lazy">
+    <img src="images/gold-dress.jpg" alt="" loading="lazy">
+    <img src="images/burgundy.jpg" alt="" loading="lazy">
   </div>
   <div class="scrim"></div>
   <div class="hero-in">
+    <div class="stage"><div class="obj" id="obj" role="img" aria-label="Always Poppin logo spinning in 3D"></div></div>
     <span class="eyebrow">Past events</span>
     <h2>You <span class="chrome">had to be there.</span></h2>
-    <p>Next time, you will be. Every night, every fit, every runway.</p>
+    <p>Next time, you will be.</p>
     <a class="btn" href="gallery.html">Open the full gallery</a>
   </div>
-</section>
-
-<section id="spin">
-  <div class="stage"><div class="obj" id="obj" role="img" aria-label="Always Poppin logo spinning in 3D"></div></div>
-  <div class="floor"></div>
-  <h2 class="chrome">The name on the flyer.</h2>
-  <p>Model. Promoter. Host. If Americus is on it, the night is already handled.</p>
 </section>
 
 <section id="team" class="b-light">
@@ -509,27 +534,6 @@ section{border-top:1px solid rgba(255,46,147,.35)}
   </div>
 </section>
 
-<section id="about" class="b-mag">
-  <div class="wrap split about">
-    <div class="aboutimg rv"><img src="images/street-red.jpg" alt="Americus in downtown Kansas City" loading="lazy"></div>
-    <div class="rv">
-      <div class="sec-head" style="margin-bottom:26px">
-        <span class="eyebrow">About</span>
-        <h2>Hey, I'm <span class="chrome">Americus.</span></h2>
-      </div>
-      <p>Model, pose coach and promoter, based in Kansas City. I've loved fashion since I was a little girl watching runway shows and wishing that was me.</p>
-      <p>I started behind the camera as a photographer, went all in on modeling in 2021, and walked Kansas City Fashion Week in spring 2023. Knowing both sides of the lens is how I became a pose coach, helping people find their angles and their confidence.</p>
-      <p>These days I bring that same energy to the night. I host and promote for Club CasaBlanca, Laila and Outsiders Social Club, and Always Poppin is where all of it lives.</p>
-      <div class="creds">
-        <div>Model<small>Kansas City Fashion Week runway and editorial work</small></div>
-        <div>Pose Coach<small>Classes and on-set coaching for shoots</small></div>
-        <div>Promoter<small>CasaBlanca, Laila and Outsiders Social Club</small></div>
-      </div>
-      <div class="row"><a class="btn" href="mailto:americuscountsbookings@gmail.com">Book Americus</a><a class="btn ghost" href="#team">Join the Promo Team</a></div>
-    </div>
-  </div>
-</section>
-
 <section id="join" class="b-dark">
   <div class="wrap">
     <span class="eyebrow">The list</span>
@@ -548,7 +552,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 <footer>
   <div class="wrap">
     <img src="images/logo-sm.webp" alt="Always Poppin">
-    <nav><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#about">About</a></nav>
+    <nav><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="about.html">About</a></nav>
     <p>Bookings: <a href="mailto:americuscountsbookings@gmail.com">americuscountsbookings@gmail.com</a></p>
     <p>© 2026 Always Poppin · Kansas City, Missouri</p>
   </div>
@@ -582,8 +586,9 @@ const feat=document.getElementById('feat'),pick=document.getElementById('pick');
 function showEv(i,fade){const e=EV[i],set=()=>{
   document.getElementById('ev-img').src='images/'+e.img+'.jpg';document.getElementById('ev-img').alt=e.name+' flyer';document.getElementById('ev-fly').href='images/'+e.img+'.jpg';
   document.getElementById('ev-tag').textContent=e.tag;document.getElementById('ev-title').innerHTML=e.title;
-  document.getElementById('ev-meta').innerHTML=e.meta.map(m=>'<li><small>'+m[0]+'</small>'+m[1]+'</li>').join('');
-  document.getElementById('ev-perks').innerHTML=e.perks.map(p=>'<span>'+p+'</span>').join('');
+  const M=Object.fromEntries(e.meta),who=e.meta.slice(4).filter(m=>m[0]!=='The vibe').map(m=>m[0]+' '+m[1]).join(' · ');
+  document.getElementById('ev-meta').innerHTML='<li>'+M.When+' · '+M.Time+'</li><li>'+M.Where+', '+M.Address+'</li>'+(who?'<li class="who">'+who+'</li>':'');
+  document.getElementById('ev-perks').textContent=e.perks.join(' · ');
   document.getElementById('ev-note').textContent=e.note;
   document.getElementById('ev-cta').innerHTML=e.up?'<a class="btn" href="https://ig.me/m/always.poppin" target="_blank" rel="noopener">Reserve a free section</a><a class="btn ghost" href="#join">Get event alerts</a>':'<a class="btn" href="#join">Don\'t miss the next one</a><a class="btn ghost" href="#gallery">See the photos</a>';
   pick.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));feat.classList.remove('sw')};
