@@ -14,7 +14,7 @@
 :root{--pink:#FF2E93;--hot:#FF5CAB;--deep:#A7114C;--wine:#4A0C34;--ink:#200616;--panel:#34102A;--line:rgba(255,46,147,.28);--text:#FFE9F3;--mute:#FFD6E8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:linear-gradient(180deg,#200616,#3A0A2A 30%,#2A0820 60%,#200616);color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;background:#1A0512;color:var(--text);font:400 17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:var(--hot);text-decoration:none}
 h1,h2,h3,p,li{text-wrap:balance}
@@ -267,6 +267,26 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
 #lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,46,147,.9);color:#14030B;font:800 24px Archivo,sans-serif;cursor:pointer}
 #lb .nav.pv{left:18px}#lb .nav.nx{right:18px}
 @media(max-width:640px){.ghero .panels{grid-template-columns:repeat(2,1fr)}.ghero .panels div:nth-child(n+3){display:none}.ghero{height:100vh!important;padding-top:0!important}.ghero .hero-in{padding:60px 16px 190px}}
+
+/* each talking point gets its own band */
+section{border-top:1px solid rgba(255,46,147,.35)}
+#top,.ghero{border-top:0}
+.b-dark{background:#1A0512!important}
+.b-mag{background:linear-gradient(180deg,#5A0F40,#3E0B2E)!important}
+.b-hot{background:linear-gradient(180deg,#FF3D9A,#E01775)!important;border-top:0}
+.b-hot .eyebrow{color:#2A0820}
+.b-hot h2{color:#fff}
+.b-hot .chrome{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#2A0820;filter:none}
+.b-hot .pk div{background:#2A0820;border-color:transparent;box-shadow:0 18px 40px rgba(60,0,30,.35)}
+.b-light{background:#FFE6F1!important;color:#2A0820}
+.b-light h2{color:#200616}
+.b-light .chrome{background:linear-gradient(180deg,#FF2E93,#B80F58);-webkit-background-clip:text;background-clip:text;filter:none}
+.b-light .eyebrow{color:#D9146F}
+.b-light .sec-head p,.b-light .plist li,.b-light .steps li{color:#3A0C2A}
+.b-light .card{background:#2A0820;border-color:transparent;box-shadow:0 24px 60px rgba(90,16,64,.3)}
+.b-light .ok{color:#2A0820}
+#perks{padding:96px 0}
+#spin{background:radial-gradient(60% 70% at 50% 45%,#C2186C 0%,#3A0C2A 55%,#1A0512 100%)!important}
 </style>
 </head>
 <body>
@@ -306,7 +326,7 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
 
 <div class="mq"><div id="mqt"></div></div>
 
-<section id="perks">
+<section id="perks" class="b-hot">
   <div class="wrap">
     <div class="sec-head center rv">
       <span class="eyebrow">Why get on the list</span>
@@ -321,7 +341,7 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<section id="events">
+<section id="events" class="b-dark">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">What's poppin next</span>
@@ -344,7 +364,7 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<section id="book">
+<section id="book" class="b-mag">
   <div class="wrap split">
     <div class="bookimg rv"><img src="images/pink-booth.jpg" alt="Americus in a pink velvet section" loading="lazy"></div>
     <div class="rv">
@@ -398,7 +418,7 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   <p>Model. Promoter. Host. If Americus is on it, the night is already handled.</p>
 </section>
 
-<section id="team">
+<section id="team" class="b-light">
   <div class="wrap split">
     <div class="duo rv"><img src="images/patio-besos.jpg" alt="Americus out in Kansas City" loading="lazy"><img src="images/mosaic.jpg" alt="Americus at an event" loading="lazy"></div>
     <div class="rv">
@@ -428,7 +448,7 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<section id="merch">
+<section id="merch" class="b-dark">
   <div class="wrap">
     <div class="sec-head center rv">
       <span class="eyebrow">Merch · Drop 001</span>
@@ -464,7 +484,7 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<section id="pod">
+<section id="pod" class="b-mag">
   <div class="wrap split">
     <div class="cover rv"><img src="images/red-booth.jpg" alt="Americus in a red-lit booth" loading="lazy"><div><small>Always Poppin presents</small>Veri-<span class="chrome">Fried</span></div></div>
     <div class="rv">
@@ -480,7 +500,7 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<section id="social" style="padding:70px 0">
+<section id="social" class="b-dark" style="padding:64px 0">
   <div class="wrap">
     <div class="handles rv" style="margin-top:0">
       <a class="btn" href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Follow on Instagram</a>
@@ -489,7 +509,7 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<section id="about">
+<section id="about" class="b-mag">
   <div class="wrap split about">
     <div class="aboutimg rv"><img src="images/street-red.jpg" alt="Americus in downtown Kansas City" loading="lazy"></div>
     <div class="rv">
@@ -510,7 +530,7 @@ footer p{margin:6px 0;color:var(--mute);font-size:15px}
   </div>
 </section>
 
-<section id="join">
+<section id="join" class="b-dark">
   <div class="wrap">
     <span class="eyebrow">The list</span>
     <h2>Don't hear about it <span class="chrome">the next day.</span></h2>
