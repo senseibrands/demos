@@ -426,15 +426,15 @@ section{border-top:1px solid rgba(255,46,147,.35)}
  .about p{font-size:16px}
 }
 
-/* phone hero: no empty band under the sign-up */
-@media(max-width:640px){#top{min-height:0!important;height:auto!important}#top .hero-in{padding-bottom:34px!important}#perks{padding:52px 0 64px!important}}
+/* hero info sits low, ending just above the banner, whatever the banner's height */
+#top .hero-in{padding-bottom:calc(var(--bar,110px) + 26px)!important}
+@media(max-width:640px){#top{min-height:0!important;height:auto!important;padding-top:max(118px,calc(100svh - var(--bar,190px) - 196px))!important}#top .hero-in{padding-bottom:34px!important}#top .scrim{background:linear-gradient(180deg,rgba(32,6,22,.35) 0%,rgba(32,6,22,.1) 22%,rgba(32,6,22,.82) 46%,rgba(32,6,22,.97) 100%)!important}#perks{padding:52px 0 64px!important}}
 
-/* two-line headlines: smaller white line, then the big pink line on its own, sized to fit one line */
+/* two-line headlines: big first line, second line fitted to the same width underneath */
 .l1,.l2{display:block;white-space:nowrap}
-.l1{font-size:.7em;margin-bottom:.14em}
-#top h1{font-size:min(62px,calc((100vw - 64px)/14.2))!important}
-#join h2{font-size:min(62px,calc((100vw - 56px)/9))!important}
-@media(max-width:640px){.l1{font-size:.84em}#join h2{font-size:min(30px,calc((100vw - 56px)/9))!important}#join .l1{font-size:.72em}}
+#top h1{font-size:min(62px,calc((100vw - 64px)/9.7))!important;display:inline-block}
+#top h1 .l2{font-size:.69em;margin-top:.12em}
+#join h2{font-size:min(62px,calc((100vw - 64px)/14.8))!important}
 </style>
 </head>
 <body>
@@ -706,6 +706,12 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 <script>
 // header
 const hd=document.getElementById('hd'),mob=document.getElementById('mob');
+// keep the hero text clear of the banner, and fit the headline's second line under the first
+function fitHero(){const bar=document.getElementById('sb-bar');if(bar)document.documentElement.style.setProperty('--bar',bar.offsetHeight+'px');
+ const l1=document.querySelector('#top .l1'),l2=document.querySelector('#top .l2');if(!l1||!l2)return;l2.style.fontSize='';
+ const w=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().width};const a=w(l1),b=w(l2);
+ if(a&&b)l2.style.fontSize=(parseFloat(getComputedStyle(l2).fontSize)*a/b).toFixed(2)+'px'}
+addEventListener('load',fitHero);addEventListener('resize',fitHero);document.fonts&&document.fonts.ready.then(fitHero);
 const sc=()=>hd.classList.toggle('solid',scrollY>40||mob.classList.contains('open'));addEventListener('scroll',sc,{passive:true});sc();
 document.getElementById('burger').onclick=()=>{mob.classList.toggle('open');sc()};
 mob.querySelectorAll('a').forEach(a=>a.onclick=()=>{mob.classList.remove('open');sc()});
