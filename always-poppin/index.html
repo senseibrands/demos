@@ -311,6 +311,34 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 
 /* same bright pink on every headline, top to bottom */
 .chrome{text-shadow:none!important}
+
+/* headings inside two-column sections stay on two lines */
+.split .sec-head h2{font-size:clamp(26px,3vw,44px)}
+/* videos */
+.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.vid{all:unset;box-sizing:border-box;cursor:pointer;position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;display:block;box-shadow:0 0 0 1.5px rgba(255,255,255,.1)}
+.vid img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;transition:transform .6s}
+.vid:hover img{transform:scale(1.05)}
+.vid:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,5,18,.1) 40%,rgba(26,5,18,.92) 100%)}
+.vid .pl{position:absolute;z-index:2;left:50%;top:44%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:var(--pink);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,46,147,.25);transition:transform .2s}
+.vid:hover .pl{transform:translate(-50%,-50%) scale(1.1)}
+.vid .pl:before{content:"";border-left:20px solid #14030B;border-block:12px solid transparent;margin-left:5px}
+.vid .cap{position:absolute;z-index:2;left:16px;right:16px;bottom:16px;text-align:left}
+.vid .cap small{font:600 11px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--hot)}
+.vid .cap b{display:block;font:800 18px/1.1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;margin-top:4px}
+/* add-ons */
+.adds{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.add{border-radius:22px;overflow:hidden;background:#2A0820;display:flex;flex-direction:column}
+.add img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.add div{padding:20px 20px 24px;display:flex;flex-direction:column;gap:8px}
+.add b{font:800 19px/1.1 Archivo,sans-serif;font-stretch:112%;text-transform:uppercase;color:#fff}
+.add span{color:#FFD6E8;font-size:15px;line-height:1.5;text-wrap:balance}
+.checks{grid-column:1/-1;border:0;padding:0;margin:4px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks legend{font:600 12px Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:10px;padding:0}
+.checks label{display:flex;gap:10px;align-items:center;font:500 15px Inter,sans-serif;color:#fff;background:#27081C;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 14px;cursor:pointer}
+.checks input{accent-color:#FF2E93;width:18px;height:18px;flex:none}
+@media(max-width:1080px){.vids,.adds{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.vids{gap:10px}.adds{gap:12px}.checks{grid-template-columns:1fr}.add div{padding:14px}}
 </style>
 </head>
 <body>
@@ -323,7 +351,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
     <button id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<div id="mob"><a href="#events">Events</a><a href="#book">Book a Section</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#social">Social</a><a href="about.html">About</a><a href="#join" style="color:var(--pink)">Get on the list</a></div>
+<div id="mob"><a href="#events">Events</a><a href="#videos">Videos</a><a href="#book">Book a Section</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#social">Social</a><a href="about.html">About</a><a href="#join" style="color:var(--pink)">Get on the list</a></div>
 
 <section id="top">
   <div class="panels">
@@ -388,7 +416,23 @@ section{border-top:1px solid rgba(255,46,147,.35)}
   </div>
 </section>
 
-<section id="book" class="b-mag">
+<section id="videos" class="b-mag">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Teasers and recaps</span>
+      <h2>Watch <span class="chrome">the night.</span></h2>
+      <p>See what you're walking into, and what you missed last time.</p>
+    </div>
+    <div class="vids rv">
+      <button class="vid" type="button" data-poster="images/neon-club.jpg" data-video=""><img src="images/neon-club.jpg" alt="" loading="lazy"><i class="pl"></i><span class="cap"><small>Teaser</small><b>One Life Tuesday</b></span></button>
+      <button class="vid" type="button" data-poster="images/red-booth.jpg" data-video=""><img src="images/red-booth.jpg" alt="" loading="lazy"><i class="pl"></i><span class="cap"><small>Recap</small><b>Unsupervised</b></span></button>
+      <button class="vid" type="button" data-poster="images/patio-besos.jpg" data-video=""><img src="images/patio-besos.jpg" alt="" loading="lazy"><i class="pl"></i><span class="cap"><small>Recap</small><b>Shake N Bake</b></span></button>
+      <button class="vid" type="button" data-poster="images/mosaic.jpg" data-video=""><img src="images/mosaic.jpg" alt="" loading="lazy"><i class="pl"></i><span class="cap"><small>Recap</small><b>One Life Tuesday</b></span></button>
+    </div>
+  </div>
+</section>
+
+<section id="book" class="b-dark">
   <div class="wrap split">
     <div class="bookimg rv"><img src="images/pink-booth.jpg" alt="Americus in a pink velvet section" loading="lazy"></div>
     <div class="rv">
@@ -410,11 +454,34 @@ section{border-top:1px solid rgba(255,46,147,.35)}
           <label class="f">Group size<select name="size"><option>3 to 5</option><option>6 to 10</option><option>11 or more</option></select></label>
           <label class="f">Where<select name="venue"><option>Outsiders Social Club</option><option>Club CasaBlanca</option><option>Laila</option><option>Not sure yet</option></select></label>
           <label class="f">Occasion<select name="occasion"><option>Birthday</option><option>Girls night</option><option>Celebration</option><option>Just outside</option></select></label>
+          <fieldset class="checks"><legend>Add to my night</legend>
+            <label><input type="checkbox" name="car">Black car service</label>
+            <label><input type="checkbox" name="cake">Birthday cake</label>
+            <label><input type="checkbox" name="decor">Balloons and decor</label>
+            <label><input type="checkbox" name="sparklers">Sparklers and a sign</label>
+          </fieldset>
         </div>
         <button class="btn" type="submit" style="margin-top:20px;width:100%">Request my section</button>
       </form>
       <div class="ok" style="margin-top:24px"></div>
     </div>
+  </div>
+</section>
+
+<section id="extras" class="b-light">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Add to your section</span>
+      <h2>Make it <span class="chrome">extra.</span></h2>
+      <p>Pull up in style and walk in to a table that's already set. Add any of these when you book.</p>
+    </div>
+    <div class="adds rv">
+      <div class="add"><img src="images/addon-car.jpg" alt="Black SUV outside the club" loading="lazy"><div><b>Black car service</b><span>Picked up, dropped at the door and driven home after.</span></div></div>
+      <div class="add"><img src="images/addon-cake.jpg" alt="Birthday cake on a section table" loading="lazy"><div><b>Birthday cake</b><span>Brought out to your table with candles lit.</span></div></div>
+      <div class="add"><img src="images/addon-decor.jpg" alt="Section decorated with balloons and flowers" loading="lazy"><div><b>Balloons and decor</b><span>Your section dressed up before you get there.</span></div></div>
+      <div class="add"><img src="images/addon-sparklers.jpg" alt="Bottles with sparklers" loading="lazy"><div><b>Sparklers and a sign</b><span>Your bottles come out loud, with your name on it.</span></div></div>
+    </div>
+    <div class="go rv"><a class="btn" href="#book">Add these to my night</a></div>
   </div>
 </section>
 
@@ -534,7 +601,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
   </div>
 </section>
 
-<section id="join" class="b-dark">
+<section id="join" class="b-mag">
   <div class="wrap">
     <span class="eyebrow">The list</span>
     <h2>Don't hear about it <span class="chrome">the next day.</span></h2>
@@ -596,13 +663,14 @@ function showEv(i,fade){const e=EV[i],set=()=>{
 pick.innerHTML=EV.map(e=>'<button type="button"><img src="images/'+e.img+'.jpg" alt=""><span><small>'+e.day+'</small><b>'+e.name+'</b></span></button>').join('');
 pick.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{showEv(i,true);if(innerWidth<1080)feat.scrollIntoView({behavior:'smooth',block:'start'})});
 showEv(0);
+document.querySelectorAll('.vid').forEach(v=>v.onclick=()=>{const lbx=document.getElementById('lb');if(v.dataset.video){lbx.innerHTML='<video src="'+v.dataset.video+'" poster="'+v.dataset.poster+'" controls autoplay playsinline style="max-height:100%;max-width:100%;border-radius:14px"></video>'}else{lbx.innerHTML='<img alt="" src="'+v.dataset.poster+'">'}lbx.style.display='flex'});
 // forms (demo: confirm on the page)
 document.querySelectorAll('form[data-ok]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const ok=f.nextElementSibling;ok.textContent='✦ '+f.dataset.ok;f.style.display='none';ok.style.display='block'}));
 document.querySelectorAll('[data-bag]').forEach(b=>b.onclick=()=>{b.textContent='Added ✦';b.classList.add('ghost')});
 // lightbox
 const lb=document.getElementById('lb');
-document.querySelectorAll('[data-lb]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lb.firstElementChild.src=a.getAttribute('href');lb.style.display='flex'}));
-lb.onclick=()=>lb.style.display='none';addEventListener('keydown',e=>{if(e.key==='Escape')lb.style.display='none'});
+document.querySelectorAll('[data-lb]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lb.innerHTML='<img alt="" src="'+a.getAttribute('href')+'">';lb.style.display='flex'}));
+lb.onclick=()=>{lb.style.display='none';lb.innerHTML=''};addEventListener('keydown',e=>{if(e.key==='Escape')lb.style.display='none'});
 // reveal
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
