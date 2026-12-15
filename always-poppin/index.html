@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Always Poppin | Kansas City Events, Hosted by Americus</title>
+<meta name="description" content="Get on the Always Poppin list for every party, free section and bottle giveaway in Kansas City. Hosted by Americus.">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,700;1,6..96,900&family=Outfit:wght@400;500;600;700&family=Montserrat:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#FF2E93;--hot:#FF5CAB;--deep:#A7114C;--wine:#2A0716;--ink:#07060A;--panel:#120910;--line:rgba(255,46,147,.28);--text:#FFE9F3;--mute:#D9A9C0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--ink);color:var(--text);font:400 17px/1.6 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:var(--hot);text-decoration:none}
+h1,h2,h3,p,li{text-wrap:balance}
+p{text-wrap:pretty}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,serif;font-weight:900;line-height:1;margin:0;text-transform:uppercase;letter-spacing:-.01em}
+.wrap{width:min(1240px,100% - 48px);margin:0 auto}
+.chrome{background:linear-gradient(180deg,#FFD3E8 0%,#FF7DBC 28%,#FF2E93 52%,#B80F58 74%,#FF8CC4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px rgba(255,46,147,.45))}
+.eyebrow{font:600 13px Outfit,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--hot);display:inline-flex;align-items:center;gap:10px}
+.eyebrow:before{content:"✦";font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;font:700 15px Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#14030B;background:linear-gradient(180deg,#FF8CC4,#FF2E93 55%,#D9146F);box-shadow:0 0 0 1px rgba(255,255,255,.25) inset,0 10px 34px rgba(255,46,147,.45);transition:transform .2s,box-shadow .2s,filter .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 0 0 1px rgba(255,255,255,.4) inset,0 14px 44px rgba(255,46,147,.7)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:0 0 0 1.5px var(--pink) inset}
+.btn.ghost:hover{background:rgba(255,46,147,.16)}
+section{position:relative;padding:110px 0}
+.sec-head{display:flex;flex-direction:column;gap:16px;margin-bottom:54px;max-width:820px}
+.sec-head.center{align-items:center;text-align:center;margin-inline:auto}
+.sec-head h2{font-size:clamp(38px,5.4vw,76px)}
+.sec-head p{margin:0;color:var(--mute);font-size:19px;max-width:620px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+/* header: logo in the middle */
+#hd{position:fixed;inset:0 0 auto 0;z-index:900;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+#hd.solid{background:rgba(7,6,10,.86);backdrop-filter:blur(14px);border-color:var(--line)}
+#hd .bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:92px;width:min(1400px,100% - 48px);margin:0 auto}
+#hd nav{display:flex;gap:30px;align-items:center}
+#hd nav.r{justify-content:flex-end}
+#hd nav a{font:600 13px Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--text);transition:color .2s}
+#hd nav a:hover{color:var(--pink)}
+#hd .logo img{height:84px;width:auto;margin:-4px 0;filter:drop-shadow(0 0 14px rgba(255,46,147,.5))}
+#hd .cta{min-height:42px;padding:0 20px;font-size:12px;color:#14030B}
+#hd .cta:hover{color:#14030B}
+#burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;justify-self:end;padding:10px}
+#burger span{display:block;height:2px;background:var(--text);margin:6px 0;border-radius:2px}
+#mob{display:none}
+
+/* hero */
+#top{height:100vh;min-height:720px;padding:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.panels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.panels div{background-size:cover;background-position:center 22%;animation:kb 18s ease-in-out infinite alternate}
+.panels div:nth-child(2n){animation-delay:-9s}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.scrim{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 58%,rgba(7,6,10,.78),rgba(7,6,10,.2) 75%),linear-gradient(180deg,rgba(7,6,10,.7) 0%,rgba(7,6,10,.15) 24%,rgba(20,5,12,.6) 60%,rgba(7,6,10,.98) 100%)}
+.hero-in{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;padding:0 24px 150px;max-width:1080px}
+.hero-in h1{font-size:clamp(42px,6.6vw,104px);text-shadow:0 6px 40px rgba(0,0,0,.7)}
+.hero-in h1 em{font-style:italic;background:linear-gradient(180deg,#fff 0%,#FFB3D9 30%,#FF2E93 62%,#FF8CC4 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px rgba(255,46,147,.9)) drop-shadow(0 2px 2px rgba(0,0,0,.6));padding-right:.06em}
+.hero-in .eyebrow{color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.hero-in>p{margin:0;font-size:clamp(17px,1.5vw,21px);max-width:640px;color:#FFE9F3;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.listform{display:flex;gap:8px;padding:8px;border-radius:999px;background:rgba(18,9,16,.78);backdrop-filter:blur(12px);box-shadow:0 0 0 1.5px var(--line) inset,0 20px 60px rgba(0,0,0,.5);width:min(680px,100%)}
+.listform input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:500 16px Outfit,sans-serif;padding:0 18px;height:54px}
+.listform input+input{border-left:1px solid var(--line)}
+.listform input::placeholder{color:#C48BA6}
+.next{font:600 13px Outfit,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--text);display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 0 rgba(255,46,147,.8);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 12px rgba(255,46,147,0)}100%{box-shadow:0 0 0 0 rgba(255,46,147,0)}}
+.ok{display:none;font:600 16px Outfit,sans-serif;color:#fff;padding:16px 26px;border-radius:999px;background:rgba(255,46,147,.2);box-shadow:0 0 0 1.5px var(--pink) inset}
+
+/* marquee */
+.mq{overflow:hidden;border-block:1px solid var(--line);background:linear-gradient(90deg,#1B0510,#3A0A20,#1B0510);padding:18px 0}
+.mq div{display:flex;gap:44px;width:max-content;animation:mq 36s linear infinite;font:900 italic 26px "Bodoni Moda",serif;text-transform:uppercase;white-space:nowrap}
+.mq span:nth-child(2n){color:var(--pink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* events */
+.feat{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:56px;align-items:center;background:linear-gradient(135deg,#1A0710,#0D070B);border:1px solid var(--line);border-radius:28px;padding:34px}
+.feat .fly{border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(255,46,147,.25);cursor:zoom-in}
+.feat h3{font-size:clamp(34px,4.2vw,62px);margin:14px 0 18px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;margin:0 0 24px;padding:0;list-style:none}
+.meta li{border-top:1px solid var(--line);padding-top:12px;font-weight:600;font-size:18px}
+.meta small{display:block;font:600 11px Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--hot);margin-bottom:2px}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
+.perks span{padding:9px 16px;border-radius:999px;background:rgba(255,46,147,.14);box-shadow:0 0 0 1px var(--line) inset;font-weight:600;font-size:15px}
+.row{display:flex;gap:14px;flex-wrap:wrap}
+.past{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+.pcard{display:flex;gap:18px;align-items:center;background:var(--panel);border:1px solid rgba(255,255,255,.07);border-radius:20px;padding:14px;transition:border-color .2s,transform .2s;cursor:zoom-in}
+.pcard:hover{border-color:var(--pink);transform:translateY(-3px)}
+.pcard img{width:96px;height:120px;object-fit:cover;border-radius:12px;flex:none}
+.pcard b{display:block;font:900 22px "Bodoni Moda",serif;text-transform:uppercase;line-height:1.05;margin-bottom:6px}
+.pcard span{color:var(--mute);font-size:15px;line-height:1.4;display:block}
+.tag{font:600 11px Outfit,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--hot)}
+
+/* 3D logo */
+#spin{padding:90px 0 100px;background:radial-gradient(60% 70% at 50% 45%,#4A0B26 0%,#17050D 55%,var(--ink) 100%);overflow:hidden;text-align:center}
+.stage{perspective:1500px;display:flex;justify-content:center;padding:20px 0 10px}
+.obj{position:relative;width:min(780px,88vw);aspect-ratio:3/2;transform-style:preserve-3d;animation:spin 11s linear infinite}
+.obj img{position:absolute;inset:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+@keyframes spin{from{transform:rotateX(6deg) rotateY(0)}to{transform:rotateX(6deg) rotateY(360deg)}}
+.floor{width:min(520px,70vw);height:34px;margin:-18px auto 30px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,46,147,.55),transparent);filter:blur(8px);animation:fl 11s linear infinite}
+@keyframes fl{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.25)}}
+#spin h2{font-size:clamp(28px,3.6vw,52px);font-style:italic}
+#spin p{margin:14px auto 0;color:var(--mute);max-width:560px;font-size:19px}
+
+/* gallery */
+.gal{columns:4;column-gap:16px}
+.gal a{display:block;margin:0 0 16px;border-radius:16px;overflow:hidden;position:relative;break-inside:avoid;cursor:zoom-in}
+.gal img{width:100%;transition:transform .6s,filter .4s}
+.gal a:after{content:"";position:absolute;inset:0;box-shadow:0 0 0 0 var(--pink) inset;transition:box-shadow .25s;border-radius:16px}
+.gal a:hover img{transform:scale(1.06)}
+.gal a:hover:after{box-shadow:0 0 0 3px var(--pink) inset}
+#lb{position:fixed;inset:0;z-index:9990;background:rgba(7,6,10,.94);display:none;align-items:center;justify-content:center;padding:24px 24px 130px;cursor:zoom-out}
+#lb img{max-height:100%;max-width:100%;border-radius:14px;box-shadow:0 0 80px rgba(255,46,147,.4)}
+
+/* promo team */
+#team{background:linear-gradient(180deg,var(--ink),#1A0610 40%,#1A0610 60%,var(--ink))}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.duo{position:relative;height:620px}
+.duo img{position:absolute;object-fit:cover;border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.duo img:first-child{left:0;top:0;width:66%;height:82%}
+.duo img:last-child{right:0;bottom:0;width:52%;height:62%;border:5px solid var(--ink)}
+.plist{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.plist li{display:flex;gap:14px;align-items:flex-start;font-size:18px}
+.plist li:before{content:"✦";color:var(--pink);font-size:20px;line-height:1.4}
+.card{background:rgba(18,9,16,.9);border:1px solid var(--line);border-radius:26px;padding:34px;margin-top:34px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;font:600 12px Outfit,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.f.full{grid-column:1/-1}
+.f input,.f select,.f textarea{background:#0B0609;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:#fff;font:500 16px Outfit,sans-serif;padding:0 16px;height:52px;outline:0;letter-spacing:0;text-transform:none;transition:border-color .2s,box-shadow .2s}
+.f textarea{height:96px;padding:14px 16px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,46,147,.22)}
+
+/* merch */
+.shop{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.item{background:linear-gradient(180deg,#1C0A13,#0E070B);border:1px solid rgba(255,255,255,.08);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:6px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.item:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 24px 60px rgba(255,46,147,.22)}
+.mock{position:relative;aspect-ratio:1;border-radius:16px;background:radial-gradient(circle at 50% 40%,#4B0D28,#16060D 72%);display:grid;place-items:center;overflow:hidden;margin-bottom:10px}
+.mock svg{width:86%;height:86%}
+.mock img{position:absolute;filter:drop-shadow(0 0 8px rgba(255,46,147,.5))}
+.item b{font:900 22px "Bodoni Moda",serif;text-transform:uppercase}
+.item span{color:var(--mute);font-size:15px}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.buy strong{font:700 20px Outfit,sans-serif}
+.buy button{min-height:42px;padding:0 18px;font-size:12px}
+.sizes{display:flex;gap:6px;margin-top:6px}
+.sizes i{font:600 12px Outfit,sans-serif;font-style:normal;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:3px 8px;color:var(--mute)}
+
+/* podcast */
+#pod{background:radial-gradient(70% 90% at 15% 50%,#3D0A20,transparent 70%),#0B0509}
+.cover{position:relative;aspect-ratio:1;border-radius:26px;overflow:hidden;box-shadow:0 40px 100px rgba(255,46,147,.3);max-width:520px}
+.cover img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,10,.1) 30%,rgba(42,7,22,.92) 100%)}
+.cover div{position:absolute;inset:auto 0 0 0;z-index:2;padding:30px;font:900 italic clamp(44px,5vw,74px)/.9 "Bodoni Moda",serif;text-transform:uppercase}
+.cover small{display:block;font:600 13px Outfit,sans-serif;letter-spacing:.3em;margin-bottom:12px;color:#fff;font-style:normal}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.topics span{padding:10px 18px;border-radius:999px;box-shadow:0 0 0 1px var(--line) inset;font-weight:600;font-size:15px}
+.wave{display:flex;align-items:center;gap:4px;height:54px;margin:24px 0 0}
+.wave i{width:5px;border-radius:3px;background:linear-gradient(var(--hot),var(--deep));animation:wv 1.2s ease-in-out infinite}
+@keyframes wv{0%,100%{height:18%}50%{height:100%}}
+
+/* social */
+.soc{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.soc a{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:14px}
+.soc img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform .5s}
+.soc a:hover img{transform:scale(1.08)}
+.soc a:after{content:"View on Instagram";position:absolute;inset:0;display:grid;place-items:center;background:rgba(167,17,76,.78);color:#fff;font:700 12px Outfit,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:0;transition:opacity .25s;text-align:center;padding:10px}
+.soc a:hover:after{opacity:1}
+.handles{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+.handles .btn svg{width:20px;height:20px}
+
+/* about */
+.aboutimg{position:relative}
+.aboutimg img{border-radius:26px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;box-shadow:0 40px 100px rgba(0,0,0,.6)}
+.aboutimg:before{content:"";position:absolute;inset:22px -22px -22px 22px;border:2px solid var(--pink);border-radius:26px;z-index:-1}
+.about p{color:#F3D3E2;font-size:19px;margin:0 0 18px}
+.creds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0}
+.creds div{border-top:2px solid var(--pink);padding-top:12px;font:900 21px/1.15 "Bodoni Moda",serif;text-transform:uppercase}
+.creds small{display:block;font:500 14px/1.4 Outfit,sans-serif;color:var(--mute);text-transform:none;margin-top:6px}
+
+/* closing + footer */
+#join{text-align:center;padding:120px 0;background:radial-gradient(60% 80% at 50% 100%,rgba(255,46,147,.4),transparent 70%)}
+#join h2{font-size:clamp(40px,6.4vw,96px);margin-bottom:22px}
+#join .listform{margin:30px auto 0}
+footer{border-top:1px solid var(--line);padding:50px 0 60px;text-align:center}
+footer img{height:120px;margin:0 auto 18px}
+footer nav{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+footer nav a{font:600 13px Outfit,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--text)}
+footer nav a:hover{color:var(--pink)}
+footer p{margin:6px 0;color:var(--mute);font-size:15px}
+
+@media(max-width:1080px){
+ #hd nav{display:none}#burger{display:block}
+ #hd .bar{grid-template-columns:44px auto 44px;height:76px;justify-content:space-between}
+ #hd .logo{grid-column:2}#hd .logo img{height:68px}#burger{grid-column:3}
+ #mob{position:fixed;inset:76px 0 auto 0;z-index:899;background:rgba(7,6,10,.97);border-bottom:1px solid var(--line);padding:18px 24px 26px;flex-direction:column;gap:4px}
+ #mob.open{display:flex}
+ #mob a{font:900 26px "Bodoni Moda",serif;text-transform:uppercase;color:var(--text);padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+ .feat,.split{grid-template-columns:1fr;gap:34px}
+ .past{grid-template-columns:1fr}
+ .gal{columns:3}.shop{grid-template-columns:repeat(2,1fr)}.soc{grid-template-columns:repeat(3,1fr)}
+ .duo{height:520px}.cover{margin:0 auto}
+}
+@media(max-width:640px){
+ body{font-size:16px}section{padding:76px 0}.wrap{width:calc(100% - 32px)}
+ .panels{grid-template-columns:repeat(2,1fr)}.panels div:nth-child(n+3){display:none}
+ #top{height:auto;min-height:100vh;padding-top:118px}.hero-in{padding:0 16px 275px;gap:16px}.hero-in .eyebrow{letter-spacing:.14em;font-size:12px;display:block;text-wrap:balance;max-width:300px}.hero-in .eyebrow:before{margin-right:8px}
+ .listform{flex-direction:column;border-radius:26px;padding:10px}
+ .listform input+input{border-left:0;border-top:1px solid var(--line)}
+ .listform .btn{width:100%}
+ .feat{padding:18px;border-radius:22px}.meta{grid-template-columns:1fr 1fr;gap:12px 16px}.meta li{font-size:16px}
+ .gal{columns:2;column-gap:10px}.gal a{margin-bottom:10px}
+ .shop{grid-template-columns:1fr 1fr;gap:12px}.item{padding:12px}.item b{font-size:18px}.buy{flex-direction:column;align-items:flex-start;gap:8px}
+ .grid2{grid-template-columns:1fr}.card{padding:22px}.duo{height:420px}
+ .creds{grid-template-columns:1fr}.aboutimg:before{inset:14px -10px -14px 14px}
+ .mq div{font-size:20px}.row .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.obj,.floor,.panels div,.mq div,.wave i,.dot{animation:none}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="hd">
+  <div class="bar">
+    <nav class="l"><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a></nav>
+    <a class="logo" href="#top" aria-label="Always Poppin home"><img src="images/logo-sm.webp" alt="Always Poppin"></a>
+    <nav class="r"><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#about">About</a><a class="btn cta" href="#join">Get on the list</a></nav>
+    <button id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div id="mob"><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#social">Social</a><a href="#about">About</a><a href="#join" style="color:var(--pink)">Get on the list</a></div>
+
+<section id="top">
+  <div class="panels">
+    <div style="background-image:url(images/neon-club.jpg)"></div>
+    <div style="background-image:url(images/pink-booth.jpg);background-position:50% 12%"></div>
+    <div style="background-image:url(images/color-wall.jpg);background-position:50% 18%"></div>
+    <div style="background-image:url(images/mosaic.jpg);background-position:50% 10%"></div>
+  </div>
+  <div class="scrim"></div>
+  <div class="hero-in">
+    <span class="eyebrow">Kansas City nightlife, hosted by Americus</span>
+    <h1>If it's <em class="chrome">poppin</em>, you'll hear it here first.</h1>
+    <p>Every party, free section and bottle giveaway lands in your inbox before the flyer ever hits Instagram.</p>
+    <form class="listform" data-ok="You're on the list. Watch your inbox for the next drop.">
+      <input type="text" name="name" placeholder="First name" required aria-label="First name">
+      <input type="email" name="email" placeholder="Email address" required aria-label="Email address">
+      <button class="btn" type="submit">Put me on the list</button>
+    </form>
+    <div class="ok"></div>
+    <div class="next"><i class="dot"></i><span>Next up: One Life Tuesday</span><span style="color:var(--hot)">Dec 15, Outsiders Social Club</span></div>
+  </div>
+</section>
+
+<div class="mq"><div id="mqt"></div></div>
+
+<section id="events">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">What's poppin next</span>
+      <h2>Pull up. <span class="chrome">Bring the girls.</span></h2>
+      <p>The next night out, with everything you need to lock in your section before it's gone.</p>
+    </div>
+    <div class="feat rv">
+      <a class="fly" href="images/flyer-onelife-dec15.jpg" data-lb><img src="images/flyer-onelife-dec15.jpg" alt="One Life Tuesday flyer, Tuesday December 15 at Outsiders Social Club"></a>
+      <div>
+        <span class="tag">Every Tuesday · This week</span>
+        <h3>One Life <span class="chrome">Tuesday</span></h3>
+        <ul class="meta">
+          <li><small>When</small>Tuesday, December 15</li>
+          <li><small>Time</small>9 PM to late</li>
+          <li><small>Where</small>Outsiders Social Club</li>
+          <li><small>Address</small>427 Westport Road, KC</li>
+          <li><small>Hosted by</small>Americus</li>
+          <li><small>Sounds by</small>DJ No Akk</li>
+        </ul>
+        <div class="perks"><span>$3 Shots</span><span>$3 Tacos</span><span>$6 Margaritas</span><span>Free bottle giveaway</span><span>2 free sections</span></div>
+        <p style="margin:0 0 26px;color:var(--mute)">At least 3 women per group to reserve a free section. Message Americus to claim yours.</p>
+        <div class="row"><a class="btn" href="https://ig.me/m/always.poppin" target="_blank" rel="noopener">Reserve a free section</a><a class="btn ghost" href="#join">Get event alerts</a></div>
+      </div>
+    </div>
+    <div class="past">
+      <a class="pcard rv" href="images/flyer-shakenbake.jpg" data-lb><img src="images/flyer-shakenbake.jpg" alt="Shake N Bake flyer"><div><span class="tag">Sat, Dec 12</span><b>Shake N Bake</b><span>Outsiders Social Club. Sounds by DJ Nazkar, free bottle giveaway.</span></div></a>
+      <a class="pcard rv" href="images/flyer-onelife-dec8.jpg" data-lb><img src="images/flyer-onelife-dec8.jpg" alt="One Life Tuesday December 8 flyer"><div><span class="tag">Tue, Dec 8</span><b>One Life Tuesday</b><span>Outsiders Social Club. Hosted by Americus, sounds by DJ No Akk.</span></div></a>
+      <a class="pcard rv" href="images/flyer-unsupervised.jpg" data-lb><img src="images/flyer-unsupervised.jpg" alt="Unsupervised at Club Casablanca flyer"><div><span class="tag">Sat, Dec 5</span><b>Unsupervised</b><span>Club CasaBlanca grand reopening and Americus's birthday celebration.</span></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="spin">
+  <div class="stage"><div class="obj" id="obj" role="img" aria-label="Always Poppin logo spinning in 3D"></div></div>
+  <div class="floor"></div>
+  <h2 class="chrome">The name on the flyer.</h2>
+  <p>Model. Promoter. Host. If Americus is on it, the night is already handled.</p>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Past events</span>
+      <h2>You <span class="chrome">had to be there.</span></h2>
+      <p>Next time, you will be. Tap any photo to see it up close.</p>
+    </div>
+    <div class="gal rv">
+      <a href="images/neon-club.jpg" data-lb><img src="images/neon-club.jpg" alt="Americus under pink neon at the club" loading="lazy"></a>
+      <a href="images/patio-marg.jpg" data-lb><img src="images/patio-marg.jpg" alt="Margaritas on the patio" loading="lazy"></a>
+      <a href="images/pink-booth.jpg" data-lb><img src="images/pink-booth.jpg" alt="Pink velvet booth" loading="lazy"></a>
+      <a href="images/runway-gold.jpg" data-lb><img src="images/runway-gold.jpg" alt="Americus on the runway in a gold gown" loading="lazy"></a>
+      <a href="images/mosaic.jpg" data-lb><img src="images/mosaic.jpg" alt="Night out in white" loading="lazy"></a>
+      <a href="images/patio-besos.jpg" data-lb><img src="images/patio-besos.jpg" alt="Rooftop patio night" loading="lazy"></a>
+      <a href="images/red-booth.jpg" data-lb><img src="images/red-booth.jpg" alt="Section night in red light" loading="lazy"></a>
+      <a href="images/kcfw-runway.jpg" data-lb><img src="images/kcfw-runway.jpg" alt="Kansas City Fashion Week runway" loading="lazy"></a>
+      <a href="images/color-wall.jpg" data-lb><img src="images/color-wall.jpg" alt="Americus against a painted wall" loading="lazy"></a>
+      <a href="images/mural.jpg" data-lb><img src="images/mural.jpg" alt="Before the doors open" loading="lazy"></a>
+      <a href="images/gold-dress.jpg" data-lb><img src="images/gold-dress.jpg" alt="Gold sequin gown" loading="lazy"></a>
+      <a href="images/burgundy.jpg" data-lb><img src="images/burgundy.jpg" alt="Burgundy blazer look" loading="lazy"></a>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap split">
+    <div class="duo rv"><img src="images/patio-besos.jpg" alt="Americus out in Kansas City" loading="lazy"><img src="images/mosaic.jpg" alt="Americus at an event" loading="lazy"></div>
+    <div class="rv">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="eyebrow">Street team</span>
+        <h2>Join the <span class="chrome">Promo Team.</span></h2>
+        <p>Know everybody? Good. Help pack the room and move like family at every Always Poppin event.</p>
+      </div>
+      <ul class="plist">
+        <li>Skip the line and walk in with the team</li>
+        <li>First call on free sections for your people</li>
+        <li>Team merch before anybody else gets it</li>
+        <li>Perks that grow with every group you bring</li>
+      </ul>
+      <form class="card" data-ok="Application in. Americus will hit you back soon.">
+        <div class="grid2">
+          <label class="f">Full name<input type="text" name="name" required></label>
+          <label class="f">Phone<input type="tel" name="phone" required></label>
+          <label class="f">Email<input type="email" name="email" required></label>
+          <label class="f">Instagram handle<input type="text" name="ig" placeholder="@"></label>
+          <label class="f full">How many people can you bring out?<select name="crew"><option>5 to 10</option><option>10 to 20</option><option>20 or more</option></select></label>
+          <label class="f full">Why you?<textarea name="why"></textarea></label>
+        </div>
+        <button class="btn" type="submit" style="margin-top:20px;width:100%">Apply for the team</button>
+      </form>
+      <div class="ok" style="margin-top:24px"></div>
+    </div>
+  </div>
+</section>
+
+<section id="merch">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">Merch · Drop 001</span>
+      <h2>Wear it <span class="chrome">like you mean it.</span></h2>
+      <p>The logo everybody keeps asking about, on pieces made for the function.</p>
+    </div>
+    <div class="shop rv">
+      <div class="item">
+        <div class="mock"><svg viewBox="0 0 200 200"><path d="M62 28c8 10 24 15 38 15s30-5 38-15l44 22-16 36-22-9v98H56V77l-22 9-16-36z" fill="#0B0A0D" stroke="#3a2a33" stroke-width="1.5"/></svg><img src="images/logo-sm.webp" alt="" style="width:44%;top:36%"></div>
+        <b>The Logo Tee</b><span>Heavyweight black tee, chrome pink print.</span>
+        <div class="sizes"><i>S</i><i>M</i><i>L</i><i>XL</i><i>2X</i></div>
+        <div class="buy"><strong>$35</strong><button class="btn" data-bag>Add to bag</button></div>
+      </div>
+      <div class="item">
+        <div class="mock"><svg viewBox="0 0 200 200"><path d="M70 30c6-12 54-12 60 0l42 24c8 30 12 70 12 110h-28l-4-60v76H48v-76l-4 60H16c0-40 4-80 12-110z" fill="#0B0A0D" stroke="#3a2a33" stroke-width="1.5"/><path d="M70 30c4 22 20 34 30 34s26-12 30-34" fill="none" stroke="#3a2a33" stroke-width="1.5"/><path d="M72 150h56v20H72z" fill="none" stroke="#3a2a33" stroke-width="1.5"/></svg><img src="images/logo-sm.webp" alt="" style="width:46%;top:40%"></div>
+        <b>The Afters Hoodie</b><span>Oversized fleece for the ride home.</span>
+        <div class="sizes"><i>S</i><i>M</i><i>L</i><i>XL</i><i>2X</i></div>
+        <div class="buy"><strong>$65</strong><button class="btn" data-bag>Add to bag</button></div>
+      </div>
+      <div class="item">
+        <div class="mock"><svg viewBox="0 0 200 200"><path d="M34 122c0-44 30-74 66-74s66 30 66 74z" fill="#0B0A0D" stroke="#3a2a33" stroke-width="1.5"/><path d="M34 122c40-10 100-10 150 14-8 10-20 14-34 12-30-10-80-14-116-8z" fill="#141217" stroke="#3a2a33" stroke-width="1.5"/><circle cx="100" cy="48" r="4" fill="#3a2a33"/></svg><img src="images/logo-sm.webp" alt="" style="width:40%;top:35%"></div>
+        <b>Poppin Dad Hat</b><span>Embroidered logo, adjustable strap.</span>
+        <div class="sizes"><i>One size</i></div>
+        <div class="buy"><strong>$30</strong><button class="btn" data-bag>Add to bag</button></div>
+      </div>
+      <div class="item">
+        <div class="mock"><svg viewBox="0 0 200 200"><path d="M52 60h96l10 110H42z" fill="#0B0A0D" stroke="#3a2a33" stroke-width="1.5"/><path d="M76 78V52c0-30 48-30 48 0v26" fill="none" stroke="#3a2a33" stroke-width="5"/></svg><img src="images/logo-sm.webp" alt="" style="width:42%;top:46%"></div>
+        <b>Section Tote</b><span>Fits the heels, the flats and the snacks.</span>
+        <div class="sizes"><i>One size</i></div>
+        <div class="buy"><strong>$25</strong><button class="btn" data-bag>Add to bag</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pod">
+  <div class="wrap split">
+    <div class="cover rv"><img src="images/red-booth.jpg" alt="Americus in a red-lit booth" loading="lazy"><div><small>Always Poppin presents</small>Very <span class="chrome">Fried</span></div></div>
+    <div class="rv">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="eyebrow">The podcast</span>
+        <h2>Very <span class="chrome">Fried.</span></h2>
+        <p>Low lights, pink everything and zero filter. Americus and her people get comfortable and say what the group chat is thinking.</p>
+      </div>
+      <div class="wave" aria-hidden="true" id="wave"></div>
+      <div class="topics"><span>Pop culture</span><span>Relationship scenarios</span><span>Girl advice</span><span>Modeling tips</span><span>Nail tech talk</span><span>Storytimes</span><span>Is it AP Verified?</span></div>
+      <div class="row"><a class="btn" href="#join">Tell me when it drops</a><a class="btn ghost" href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener">Pitch a guest</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="social">
+  <div class="wrap">
+    <div class="sec-head center rv">
+      <span class="eyebrow">@always.poppin</span>
+      <h2>Stay <span class="chrome">tapped in.</span></h2>
+      <p>Flyers, fits and behind the scenes, every day on Instagram and TikTok.</p>
+    </div>
+    <div class="soc rv">
+      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/studio-blue.jpg" alt="Studio shoot in blue" loading="lazy"></a>
+      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/flyer-unsupervised.jpg" alt="Unsupervised flyer" loading="lazy"></a>
+      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/gold-dress.jpg" alt="Gold gown" loading="lazy"></a>
+      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/studio-stripe.jpg" alt="Studio shoot in stripes" loading="lazy"></a>
+      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/flyer-shakenbake.jpg" alt="Shake N Bake flyer" loading="lazy"></a>
+      <a href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><img src="images/burgundy.jpg" alt="Burgundy blazer look" loading="lazy"></a>
+    </div>
+    <div class="handles rv">
+      <a class="btn" href="https://www.instagram.com/always.poppin/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Follow on Instagram</a>
+      <a class="btn ghost" href="https://www.tiktok.com/@always.poppin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.4 2.6 2 4.300 4.500 4.600v3.200c-1.700 0-3.200-.5-4.500-1.400v6.300c0 3.500-2.800 6.300-6.300 6.300S4 19.200 4 15.700s2.800-6.300 6.300-6.300c.3 0 .6 0 .9.100v3.300c-.3-.1-.6-.2-.9-.2-1.700 0-3.100 1.400-3.100 3.100s1.400 3.100 3.100 3.100 3.100-1.400 3.100-3.100V3z"/></svg>Follow on TikTok</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap split about">
+    <div class="aboutimg rv"><img src="images/street-red.jpg" alt="Americus in downtown Kansas City" loading="lazy"></div>
+    <div class="rv">
+      <div class="sec-head" style="margin-bottom:26px">
+        <span class="eyebrow">About</span>
+        <h2>Hey, I'm <span class="chrome">Americus.</span></h2>
+      </div>
+      <p>Model, pose coach and promoter, based in Kansas City. I've loved fashion since I was a little girl watching runway shows and wishing that was me.</p>
+      <p>I started behind the camera as a photographer, went all in on modeling in 2021, and walked Kansas City Fashion Week in spring 2023. Knowing both sides of the lens is how I became a pose coach, helping people find their angles and their confidence.</p>
+      <p>These days I bring that same energy to the night. I host and promote for Club CasaBlanca, Laila and Outsiders Social Club, and Always Poppin is where all of it lives.</p>
+      <div class="creds">
+        <div>Model<small>Kansas City Fashion Week runway and editorial work</small></div>
+        <div>Pose Coach<small>Classes and on-set coaching for shoots</small></div>
+        <div>Promoter<small>CasaBlanca, Laila and Outsiders Social Club</small></div>
+      </div>
+      <div class="row"><a class="btn" href="mailto:americuscountsbookings@gmail.com">Book Americus</a><a class="btn ghost" href="#team">Join the Promo Team</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <span class="eyebrow">The list</span>
+    <h2>Don't hear about it <span class="chrome">the next day.</span></h2>
+    <p style="margin:0 auto;max-width:560px;color:var(--mute);font-size:19px">One email when something's poppin. Free sections, giveaways and early access go to the list first.</p>
+    <form class="listform" data-ok="You're on the list. Watch your inbox for the next drop.">
+      <input type="text" name="name" placeholder="First name" required aria-label="First name">
+      <input type="email" name="email" placeholder="Email address" required aria-label="Email address">
+      <button class="btn" type="submit">Put me on the list</button>
+    </form>
+    <div class="ok" style="margin:30px auto 0;width:max-content;max-width:100%"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="images/logo-sm.webp" alt="Always Poppin">
+    <nav><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#team">Promo Team</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#about">About</a></nav>
+    <p>Bookings: <a href="mailto:americuscountsbookings@gmail.com">americuscountsbookings@gmail.com</a></p>
+    <p>© 2026 Always Poppin · Kansas City, Missouri</p>
+  </div>
+</footer>
+
+<div id="lb"><img alt=""></div>
+
+<script>
+// header
+const hd=document.getElementById('hd'),mob=document.getElementById('mob');
+const sc=()=>hd.classList.toggle('solid',scrollY>40||mob.classList.contains('open'));addEventListener('scroll',sc,{passive:true});sc();
+document.getElementById('burger').onclick=()=>{mob.classList.toggle('open');sc()};
+mob.querySelectorAll('a').forEach(a=>a.onclick=()=>{mob.classList.remove('open');sc()});
+// marquee
+const words=['One Life Tuesday','Club CasaBlanca','Laila','Outsiders Social Club','Free Sections','Bottle Giveaways','Kansas City'];
+document.getElementById('mqt').innerHTML=[...words,...words,...words,...words].map(w=>'<span>'+w+'</span><span>✦</span>').join('');
+// 3D logo: two readable faces with stacked edge layers between them
+const obj=document.getElementById('obj');let h='';
+for(const side of [0,180]){for(let z=1;z<=13;z+=2)h+='<img src="images/logo-side.webp" alt="" style="transform:rotateY('+side+'deg) translateZ('+z+'px)">';h+='<img src="images/logo.webp" alt="" style="transform:rotateY('+side+'deg) translateZ(15px)">'}
+obj.innerHTML=h;
+// podcast wave
+document.getElementById('wave').innerHTML=Array.from({length:42},(_,i)=>'<i style="animation-delay:'+(-(i*37%120)/100)+'s"></i>').join('');
+// forms (demo: confirm on the page)
+document.querySelectorAll('form[data-ok]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const ok=f.nextElementSibling;ok.textContent='✦ '+f.dataset.ok;f.style.display='none';ok.style.display='block'}));
+document.querySelectorAll('[data-bag]').forEach(b=>b.onclick=()=>{b.textContent='Added ✦';b.classList.add('ghost')});
+// lightbox
+const lb=document.getElementById('lb');
+document.querySelectorAll('[data-lb]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();lb.firstElementChild.src=a.getAttribute('href');lb.style.display='flex'}));
+lb.onclick=()=>lb.style.display='none';addEventListener('keydown',e=>{if(e.key==='Escape')lb.style.display='none'});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+
+<!-- Standard proposal banner -->
+<div id="sb-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0A0B0F;color:#fff;border-top:5px solid #FF2E93;box-shadow:0 -10px 40px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:18px 24px;font-family:Montserrat,system-ui,sans-serif;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px;text-align:left">
+<span style="font:700 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9CDD6">Built for Always Poppin by <span style="color:#FF2E93">Sensei Brands</span></span>
+<span id="sb-line" style="font:700 26px Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.1;text-wrap:balance">Your site's <span style="color:#FF2E93">already built.</span> Say the word and <span style="color:#FF2E93">it's yours.</span></span>
+</div>
+<a id="sb-btn" href="#" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;background:#FF2E93;color:#0A0B0F;font:700 17px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;white-space:nowrap">Make It Mine</a>
+</div>
+<style>
+#sb-bar{animation:sbUp .7s cubic-bezier(.2,.9,.3,1.2) .8s both}
+#sb-btn{transition:background .2s,color .2s,transform .2s;animation:sbPulse 2.4s ease-out 2s infinite}
+#sb-btn:hover{background:#fff!important;color:#0A0B0F!important;transform:translateY(-2px) scale(1.04);animation:none}
+@keyframes sbUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes sbPulse{0%{box-shadow:0 0 0 0 rgba(255,46,147,.75)}70%{box-shadow:0 0 0 18px rgba(255,46,147,0)}100%{box-shadow:0 0 0 0 rgba(255,46,147,0)}}
+@media(prefers-reduced-motion:reduce){#sb-bar,#sb-btn{animation:none}}
+</style>
+<style>body{padding-bottom:100px}@media(max-width:900px){body{padding-bottom:190px}#sb-bar>div{text-align:center!important}#sb-line{font-size:20px!important}}</style>
+</body>
+</html>
