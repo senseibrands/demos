@@ -11,7 +11,7 @@ function throwSplat(box,x,y,size,c,delay,turn=R(-4,4)){const s=splat(c);Object.a
 
 // hero corners
 const top=$('#top'),paint=$('#paint'),W=innerWidth,big=Math.max(230,Math.min(W*.36,540));
-[[1,8,1,'pink'],[99,14,1.05,'lime'],[100,84,1.1,'purple'],[62,103,.75,'yellow']].forEach(([x,y,s,c],i)=>throwSplat(paint,x+'%',y+'%',big*s,c,150+i*130));
+[[2,27,1,'pink'],[98,30,1.05,'lime'],[99,74,1,'purple']].forEach(([x,y,s,c],i)=>throwSplat(paint,x+'%',y+'%',big*s,c,150+i*130));
 let extra=[];top.addEventListener('pointerdown',e=>{if(e.target.closest('a,button')||document.body.classList.contains('tune-edit'))return;const b=top.getBoundingClientRect();extra.push(throwSplat(paint,e.clientX-b.left+'px',e.clientY-b.top+'px',R(200,380),pick(PAINT),0));if(extra.length>8)extra.shift().remove()});
 
 // slideshow: a coat of paint hits first, then the next photo bursts through the same splat
@@ -25,8 +25,8 @@ const face=()=>{hold.innerHTML=stopped?'&#9654;':'&#10074;&#10074;';hold.setAttr
 hold.onclick=()=>{stopped=!stopped;face();tick();if(!stopped)next()};document.addEventListener('visibilitychange',tick);face();
 
 // paint down the page
-$$('.cat .list').forEach((l,i)=>{const s=splat(['orange','lime','yellow','blue','lime'][i%5]);s.loading='lazy';s.classList.add('corner');l.prepend(s)});
-[['#specials','pink','l'],['#specials','blue','r'],['#club','orange','r'],['.reel','yellow','l'],['.reel','pink','r'],['#visit .v-in','purple','r']].forEach(([q,c,k])=>{const s=splat(c);s.loading='lazy';s.classList.add('corner',k);$(q).prepend(s)});
+$$('.cat .list').forEach((l,i)=>{const s=splat(['orange','lime','yellow','blue','lime'][i%5]);s.loading='lazy';s.classList.add('corner');l.parentNode.append(s)});
+[['#specials','pink','l'],['#specials','blue','r'],['#club','orange','r'],['.reel','yellow','l'],['.reel','pink','r'],['#visit','purple','r']].forEach(([q,c,k])=>{const s=splat(c);s.loading='lazy';s.classList.add('corner',k);$(q).prepend(s)});
 
 // headline letters
 $$('[data-pop],.list h2').forEach(h=>{let k=0;const go=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w?' ':'');return}const o=document.createElement('span');o.className='w';[...w].forEach(x=>{const l=document.createElement('span');l.className='l';l.textContent=x;l.style.setProperty('--i',k);l.style.setProperty('--lc',PAL[k%6]);k++;o.append(l)});f.append(o)});c.replaceWith(f)}else go(c)})};go(h)});
