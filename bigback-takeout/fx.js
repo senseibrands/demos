@@ -5,8 +5,8 @@ const PAL=['#EF2B2D','#FFC815','#A8DC2C','#F7579F','#45B4F3','#FF7A1A','#8A46E8'
 const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
 
 const PAINT=['red','yellow','lime','pink','blue','orange','purple'];
-function splat(c){const s=new Image();s.src='images/splat-'+c+'.webp';s.alt='';s.className='splat';return s}
-function throwSplat(box,x,y,size,c,delay,turn=R(-14,14)){const s=splat(c);Object.assign(s.style,{left:x,top:y,width:size+'px'});const f=`rotate(${turn}deg) scaleX(${Math.random()<.5?-1:1})`;s.style.transform='translate(-50%,-50%) '+f;box.append(s);
+function splat(c){const s=new Image();s.src='images/spray-'+c+'.webp';s.alt='';s.className='splat';return s}
+function throwSplat(box,x,y,size,c,delay,turn=R(-4,4)){const s=splat(c);Object.assign(s.style,{left:x,top:y,width:size+'px'});const f=`rotate(${turn}deg) scaleX(${Math.random()<.5?-1:1})`;s.style.transform='translate(-50%,-50%) '+f;box.append(s);
   if(!still)s.animate([{transform:'translate(-50%,-50%) scale(.05) '+f,opacity:0},{transform:'translate(-50%,-50%) scale(1.14) '+f,opacity:1,offset:.5},{transform:'translate(-50%,-50%) '+f}],{duration:330,delay,easing:'cubic-bezier(.1,.9,.3,1)',fill:'backwards'});return s}
 
 // hero corners
@@ -16,7 +16,7 @@ let extra=[];top.addEventListener('pointerdown',e=>{if(e.target.closest('a,butto
 
 // slideshow: a coat of paint hits first, then the next photo bursts through the same splat
 const sl=$$('#slides .sl'),hold=$('#hold');let at=0,busy=0,timer=0,stopped=still;
-function next(){if(busy)return;busy=1;const cur=sl[at];at=(at+1)%sl.length;const nx=sl[at],m=`url(images/mask-${1+at%3}.webp)`,coat=document.createElement('div');coat.className='coat';coat.style.background=PAL[at%PAL.length];
+function next(){if(busy)return;busy=1;const cur=sl[at];at=(at+1)%sl.length;const nx=sl[at],m=`url(images/spraymask-${1+at%3}.webp)`,coat=document.createElement('div');coat.className='coat';coat.style.background=PAL[at%PAL.length];
   const pos=pick(['38% 45%','62% 42%','50% 55%']);[coat,nx].forEach(x=>{x.style.webkitMask=x.style.mask=m+' no-repeat '+pos});cur.after(coat);$('#slides').append(coat,nx);nx.classList.add('on');
   const o={duration:900,easing:'cubic-bezier(.3,.05,.5,1)',fill:'both'},k=[{maskSize:'0px 0px',webkitMaskSize:'0px 0px'},{maskSize:'62vmax 62vmax',webkitMaskSize:'62vmax 62vmax',offset:.38,easing:'cubic-bezier(.6,0,.9,.6)'},{maskSize:'420vmax 420vmax',webkitMaskSize:'420vmax 420vmax'}];
   coat.animate(k,o);const an=nx.animate(k,{...o,delay:170});an.onfinish=()=>{an.cancel();nx.style.webkitMask=nx.style.mask='none';coat.remove();cur.classList.remove('on');busy=0}}
