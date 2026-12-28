@@ -115,5 +115,5 @@ new IntersectionObserver(([e])=>{$('#fab').classList.toggle('off',e.isIntersecti
 // keep floating buttons above the bottom banner
 const bar=()=>{const b=$('#sb-bar');document.documentElement.style.setProperty('--bar',(b?b.offsetHeight:0)+'px')};addEventListener('load',bar);addEventListener('resize',bar);if(document.fonts)document.fonts.ready.then(bar);
 paint();status();setInterval(status,60000);
-if(/[?&]tune\b/.test(location.search)){const t=document.createElement('script');t.src='tune.js';document.body.append(t)}
+if(/[?&]tune\b/.test(location.search)){const t=document.createElement('script');t.src='tune.js?v=2';document.body.append(t)}
 })();
