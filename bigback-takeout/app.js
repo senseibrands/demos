@@ -32,7 +32,7 @@ function status(){const n=now(),d=new Date(Date.UTC(n.y,n.m-1,n.d)),wd=DN[d.getU
   $('#status').textContent=t}
 
 // page
-$('#days').innerHTML=C.specials.map(s=>`<article class="day"><img src="images/${s.photo}.webp" width="890" height="1189" loading="lazy" alt="${esc(s.alt)}"><div class="in"><h3>${esc(s.title)}</h3><p class="when">Every ${LONG[s.day]}. Order ahead any day.</p>${s.items.map(row).join('')}</div></article>`).join('');
+$('#days').innerHTML=C.specials.map((s,k)=>`<article class="day"><div class="sp" style="--m:url(images/mask-${k+1}.webp)"><img class="pt" src="images/splat-${k?"orange":"lime"}.webp" loading="lazy" alt=""><img class="in" src="images/${k?"wings-close":"hero-birria"}.webp" width="1244" height="828" loading="lazy" alt="${esc(s.alt)}"></div><div class="in"><h3>${esc(s.title)}</h3><p class="when">Every ${LONG[s.day]}. Order ahead any day.</p>${s.items.map(row).join('')}</div></article>`).join('');
 $('#tabs').innerHTML=C.menu.map(c=>`<a href="#${c.id}" style="--c:${c.color}">${esc(c.name)}</a>`).join('');
 $('#cats').innerHTML=C.menu.map(c=>`<div class="cat" id="${c.id}" style="--c:${c.color}"><button class="pic" data-item="${c.item}" aria-label="Add ${esc(IT[c.item].name)}"><img src="images/${c.photo}.webp" width="890" height="1189" loading="lazy" alt="${esc(c.alt)}"></button><div class="list"><h2>${esc(c.name)}</h2>${c.items.map(row).join('')}${c.showFlavors?`<div class="flv"><b>Pick your flavor</b><p>${C.flavors.map(esc).join(', ')}</p></div>`:''}</div></div>`).join('');
 const groups=[];DN.slice(1).concat('Sun').forEach(d=>{const h=C.hours[d],t=h?clock(mins(h[0]))+' to '+clock(mins(h[1])):'Call ahead',g=groups[groups.length-1];g&&g.t===t?g.b=d:groups.push({a:d,b:d,t})});
@@ -115,5 +115,5 @@ new IntersectionObserver(([e])=>{$('#fab').classList.toggle('off',e.isIntersecti
 // keep floating buttons above the bottom banner
 const bar=()=>{const b=$('#sb-bar');document.documentElement.style.setProperty('--bar',(b?b.offsetHeight:0)+'px')};addEventListener('load',bar);addEventListener('resize',bar);if(document.fonts)document.fonts.ready.then(bar);
 paint();status();setInterval(status,60000);
-if(/[?&]tune\b/.test(location.search)){const t=document.createElement('script');t.src='tune.js?v=2';document.body.append(t)}
+if(/[?&]tune\b/.test(location.search)){const t=document.createElement('script');t.src='tune.js?v=3';document.body.append(t)}
 })();

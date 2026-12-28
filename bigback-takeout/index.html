@@ -7,42 +7,37 @@
 <title>BigBack Takeout | Order online, Rochester NY</title>
 <meta name="description" content="Smash burgers, jerk phillys, loaded fries and wings at 459 Jay St, Rochester. Order online and pick up.">
 <link rel="icon" href="images/logo.webp">
-<link rel="preload" as="image" href="images/logo-big.webp">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="preload" as="image" href="images/hero-box.webp" media="(min-width:821px)">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
-<body>
+<body class="athero">
 <header id="hd">
-  <a class="logo" href="#top"><img src="images/logo.webp" width="658" height="327" alt="BigBack Takeout"></a>
   <nav aria-label="Main"><a href="#menu">Menu</a><a href="#specials">Specials</a><a href="#club">Text club</a><a href="#visit">Visit</a></nav>
+  <a class="logo" href="#top"><img src="images/logo-big.webp" width="1096" height="545" alt="BigBack Takeout"></a>
   <button class="btn lime bag" data-open="cart">Order <span class="n" hidden></span></button>
 </header>
 
 <main>
 <section id="top">
+  <div id="slides"><div class="sl on"><picture><source media="(max-width:820px)" srcset="images/burger-box.webp"><img src="images/hero-box.webp" width="1244" height="828" alt="Smash burger, wings and loaded fries in a takeout box" fetchpriority=high></picture></div><div class="sl"><picture><source media="(max-width:820px)" srcset="images/birria.webp"><img src="images/hero-birria.webp" width="1244" height="828" alt="Birria tacos with onions and rice"></picture></div><div class="sl"><picture><source media="(max-width:820px)" srcset="images/loaded-fries.webp"><img src="images/hero-fries.webp" width="1244" height="828" alt="Fries loaded with chicken, cheese and sauce"></picture></div><div class="sl"><picture><source media="(max-width:820px)" srcset="images/wings.webp"><img src="images/hero-wings.webp" width="1244" height="828" alt="Box of sauced wings"></picture></div><div class="sl"><picture><source media="(max-width:820px)" srcset="images/hot-honey-fries.webp"><img src="images/hero-honey.webp" width="1244" height="828" alt="Hot honey loaded fries"></picture></div><div class="sl"><picture><source media="(max-width:820px)" srcset="images/eggrolls.webp"><img src="images/hero-eggrolls.webp" width="1244" height="828" alt="Buffalo chicken dip eggrolls"></picture></div></div>
   <div id="paint" aria-hidden="true"></div>
-  <div id="stage">
-    <div class="big">
-      <img class="food b1" src="images/cut-burger.webp" alt=""><img class="food b2" src="images/cut-burger.webp" alt=""><img class="food f1" src="images/cut-fries.webp" alt=""><img class="food d1" src="images/cut-drink.webp" alt=""><img class="food d2" src="images/cut-drink.webp" alt=""><img class="food w1" src="images/cut-wings.webp" alt=""><img class="food e1" src="images/cut-eggroll.webp" alt="">
-      <img class="mark" src="images/logo-big.webp" width="1096" height="545" alt="BigBack Takeout" fetchpriority="high">
-      <span class="shine" aria-hidden="true"></span>
-    </div>
-  </div>
   <div class="hero-in">
     <h1 data-pop>Come hungry. Leave Big Back.</h1>
     <p class="sub">Smash burgers, jerk phillys, loaded fries and wings.</p>
     <div class="cta"><a class="btn lime go" href="#menu">Order pickup</a><a class="btn white" href="tel:+15853406237">Call 585-340-6237</a></div>
     <p class="status" id="status"></p>
   </div>
+  <button id="hold" aria-label="Pause slideshow">&#10074;&#10074;</button>
 </section>
-<div class="tick" aria-hidden="true"><div><span>Smash burgers</span><span>Jerk phillys</span><span>Loaded fries</span><span>Taco Tuesday</span><span>$1 Wing Wednesday</span><span>Chopped cheese</span><span>Garbage plates</span></div></div>
+<div class="check slant" aria-hidden="true"></div>
 <section class="reel" aria-label="Food photos">
   <h2 class="rb" data-pop>Tap it. Bag it. Eat it.</h2>
-  <div class="win"><div id="reel"><button class="shot" data-item="box" aria-label="Add Smash Burger Box"><img src="images/burger-box.webp" width="890" height="1189" alt=""><b>Smash Burger Box</b></button><button class="shot" data-item="f-honey" aria-label="Add Hot Honey Loaded Fries"><img src="images/hot-honey-fries.webp" width="890" height="1189" alt=""><b>Hot Honey Loaded Fries</b></button><button class="shot" data-item="t-birria" aria-label="Add Birria Tacos"><img src="images/birria.webp" width="890" height="1189" alt=""><b>Birria Tacos</b></button><button class="shot" data-item="jerkphilly" aria-label="Add Jerk Philly Sub"><img src="images/jerk-philly.webp" width="890" height="1189" alt=""><b>Jerk Philly Sub</b></button><button class="shot" data-item="eggroll" aria-label="Add Buffalo Chicken Dip Eggrolls"><img src="images/eggrolls.webp" width="890" height="1189" alt=""><b>Buffalo Chicken Dip Eggrolls</b></button><button class="shot" data-item="burrito" aria-label="Add Jerk Burrito"><img src="images/burrito.webp" width="890" height="1189" alt=""><b>Jerk Burrito</b></button><button class="shot" data-item="f-jerk" aria-label="Add Jerk Chicken Loaded Fries"><img src="images/loaded-fries.webp" width="890" height="1189" alt=""><b>Jerk Chicken Loaded Fries</b></button><button class="shot" data-item="empanada" aria-label="Add Rotel Empanadas"><img src="images/empanada.webp" width="890" height="1189" alt=""><b>Rotel Empanadas</b></button><button class="shot" data-item="smash" aria-label="Add Smash Burger"><img src="images/smash-burger.webp" width="890" height="1189" alt=""><b>Smash Burger</b></button></div></div>
+  <div id="reel"><button class="shot" data-item="box" aria-label="Add Smash Burger Box"><img src="images/burger-box.webp" width="890" height="1189" loading="lazy" alt=""><b>Smash Burger Box</b></button><button class="shot" data-item="f-honey" aria-label="Add Hot Honey Loaded Fries"><img src="images/hot-honey-fries.webp" width="890" height="1189" loading="lazy" alt=""><b>Hot Honey Loaded Fries</b></button><button class="shot" data-item="t-birria" aria-label="Add Birria Tacos"><img src="images/birria.webp" width="890" height="1189" loading="lazy" alt=""><b>Birria Tacos</b></button><button class="shot" data-item="jerkphilly" aria-label="Add Jerk Philly Sub"><img src="images/jerk-philly.webp" width="890" height="1189" loading="lazy" alt=""><b>Jerk Philly Sub</b></button><button class="shot" data-item="eggroll" aria-label="Add Buffalo Chicken Dip Eggrolls"><img src="images/eggrolls.webp" width="890" height="1189" loading="lazy" alt=""><b>Buffalo Chicken Dip Eggrolls</b></button><button class="shot" data-item="burrito" aria-label="Add Jerk Burrito"><img src="images/burrito.webp" width="890" height="1189" loading="lazy" alt=""><b>Jerk Burrito</b></button><button class="shot" data-item="f-jerk" aria-label="Add Jerk Chicken Loaded Fries"><img src="images/loaded-fries.webp" width="890" height="1189" loading="lazy" alt=""><b>Jerk Chicken Loaded Fries</b></button><button class="shot" data-item="empanada" aria-label="Add Rotel Empanadas"><img src="images/empanada.webp" width="890" height="1189" loading="lazy" alt=""><b>Rotel Empanadas</b></button></div>
 </section>
 <div class="check" aria-hidden="true"></div>
 
 <section id="specials">
-  <h2 class="rb" data-pop>Two days you don't miss</h2>
+  <h2 data-pop>Two days you don't want to miss</h2>
   <div class="days" id="days"></div>
 </section>
 
@@ -70,7 +65,7 @@
 </section>
 
 <section id="visit">
-  <img src="images/drinks.webp" width="890" height="1189" loading="lazy" alt="Red, blue and orange drinks on the counter under the BigBack Takeout sign">
+  <div class="sp" style="--m:url(images/mask-3.webp)"><img class="pt" src="images/splat-blue.webp" alt="" loading="lazy"><img class="in" src="images/drinks-close.webp" width="790" height="790" loading="lazy" alt="Red, blue and orange drinks on the counter under the BigBack Takeout sign"></div>
   <div class="v-in">
     <h2 class="rb" data-pop>Find us at 459 Jay Street</h2>
     <dl id="hours"></dl>
@@ -106,9 +101,9 @@
   </form>
 </dialog>
 <p id="live" class="sr" aria-live="polite"></p>
-<script src="config.js?v=2"></script>
-<script src="app.js?v=2"></script>
-<script src="fx.js?v=2"></script>
+<script src="config.js?v=3"></script>
+<script src="app.js?v=3"></script>
+<script src="fx.js?v=3"></script>
 <!-- Standard proposal banner. Paste before </body>. Replace BigBack Takeout, #A8DC2C (hex), 168,220,44 (r,g,b), and the button href. -->
 <div id="sb-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0A0B0F;color:#fff;border-top:5px solid #A8DC2C;box-shadow:0 -10px 40px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:18px 24px;font-family:Montserrat,system-ui,sans-serif;text-align:center">
 <div style="display:flex;flex-direction:column;gap:2px;text-align:left">

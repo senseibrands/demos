@@ -6,13 +6,12 @@
   // each control: key, label, min, max, step, how to read the current value, the CSS it writes
   const C=[
     {k:'heroH1',l:()=>'Hero headline size',min:30,max:120,step:1,get:()=>px('#top h1','fontSize'),css:v=>`#top h1{font-size:${v}px!important}`},
-    {k:'heroLogo',l:()=>'Hero logo width',min:220,max:1200,step:5,get:()=>px('#stage','width'),css:v=>`#top{--w:${v}px!important}#stage{min-width:0}`},
     {k:'heroSub',l:()=>'Hero supporting line size',min:13,max:28,step:0.5,get:()=>px('.sub','fontSize'),css:v=>`.sub{font-size:${v}px!important}`},
     {k:'h2',l:()=>'Section headline size',min:24,max:96,step:1,get:()=>px('#specials h2','fontSize'),css:v=>`section h2{font-size:${v}px!important}`},
     {k:'item',l:()=>'Menu item size',min:13,max:26,step:0.5,get:()=>px('.list .row b','fontSize'),css:v=>`.row b,.row .pr{font-size:${v}px!important}`},
     {k:'rowp',l:()=>'Space between menu items',min:4,max:32,step:1,get:()=>px('.list .row','paddingTop'),css:v=>`.row{padding-top:${v}px!important;padding-bottom:${v}px!important}`},
     {k:'gap',l:()=>'Space above and below sections',min:20,max:180,step:2,get:()=>px('#specials','paddingTop'),css:v=>`#specials,#club{padding-top:${v}px!important;padding-bottom:${v}px!important}`},
-    {k:'logo',l:()=>'Header logo height',min:36,max:72,step:1,get:()=>px('#hd .logo img','height'),css:v=>`#hd .logo img{height:${v}px!important}`},
+    {k:'logo',l:()=>'Header logo height',min:36,max:300,step:1,get:()=>px('#hd .logo img','height'),css:v=>`.athero #hd .logo img{height:${v}px!important}`},
     {k:'rad',l:()=>'Button corner roundness',min:0,max:30,step:1,get:()=>px('.btn','borderTopLeftRadius'),css:v=>`.btn{border-radius:${v}px!important}`}
   ];
   const KEY='bb-tune-v1'; let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
