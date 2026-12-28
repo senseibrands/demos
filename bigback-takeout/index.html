@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BigBack Takeout | Order online, Rochester NY</title>
+<meta name="description" content="Smash burgers, jerk phillys, loaded fries and wings at 459 Jay St, Rochester. Order online and pick up.">
+<link rel="icon" href="images/logo.webp">
+<link rel="preload" as="image" href="images/burger-box.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="hd">
+  <a class="logo" href="#top"><img src="images/logo.webp" width="658" height="327" alt="BigBack Takeout"></a>
+  <nav aria-label="Main"><a href="#menu">Menu</a><a href="#specials">Specials</a><a href="#club">Text club</a><a href="#visit">Visit</a></nav>
+  <button class="btn lime bag" data-open="cart">Order <span class="n" hidden></span></button>
+</header>
+
+<main>
+<section id="top">
+  <div class="hero-in">
+    <p class="status" id="status"></p>
+    <h1><span>Come hungry.</span> <span>Leave Big Back.</span></h1>
+    <p class="sub">Smash burgers, jerk phillys, loaded fries and wings on Jay Street. Order here and get a text when it's ready.</p>
+    <div class="cta"><a class="btn lime" href="#menu">Order pickup</a><a class="btn line" href="tel:+15853406237">Call 585-340-6237</a></div>
+  </div>
+  <div class="ph p1"><img src="images/burger-box.webp" width="890" height="1189" alt="Smash burger, wings and loaded fries in front of the BigBack Takeout sign" fetchpriority="high"></div>
+  <div class="ph p2"><img src="images/loaded-fries.webp" width="890" height="1189" alt="Loaded fries covered in chicken, cheese and sauce"></div>
+</section>
+<div class="check" aria-hidden="true"></div>
+
+<section id="specials">
+  <h2>Two days you don't miss</h2>
+  <div class="days" id="days"></div>
+</section>
+
+<section id="menu" aria-label="Menu">
+  <div class="tabs" id="tabs"></div>
+  <div id="cats"></div>
+</section>
+
+<section id="club">
+  <div class="club-in">
+    <div>
+      <h2>Get the specials by text</h2>
+      <p class="lead">Taco Tuesday, dollar wings and whatever just came off the grill. Straight to your phone.</p>
+      <form id="clubForm" novalidate>
+        <label>First name<input name="first_name" autocomplete="given-name" required></label>
+        <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="585-555-0100" required></label>
+        <label class="ck"><input type="checkbox" name="sms_marketing"><span>Text me specials from BigBack Takeout. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Not required to buy.</span></label>
+        <button class="btn ink">Join the text club</button>
+        <p class="fine"><a href="legal.html#privacy">Privacy Policy</a> and <a href="legal.html#terms">Text Terms</a></p>
+        <p class="out" role="status"></p>
+      </form>
+    </div>
+    <div class="phone" aria-hidden="true"><small>BigBack Takeout</small><p>$1 wings today! Or 25 for $20. 10 flavors, 459 Jay St.</p><p>Order ahead and skip the wait.</p><p class="me">Say less</p></div>
+  </div>
+</section>
+
+<section id="visit">
+  <img src="images/drinks.webp" width="890" height="1189" loading="lazy" alt="Red, blue and orange drinks on the counter under the BigBack Takeout sign">
+  <div class="v-in">
+    <h2>Find us at 459 Jay Street</h2>
+    <dl id="hours"></dl>
+    <p>Hours can change on holidays. Call ahead if you're not sure.</p>
+    <div class="cta"><a class="btn lime" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=459+Jay+St+Rochester+NY">Get directions</a><a class="btn line" href="tel:+15853406237">Call the shop</a></div>
+    <p class="deliv"><b>Want it delivered?</b> Find us on DoorDash and Uber Eats.</p>
+  </div>
+</section>
+</main>
+<div class="check" aria-hidden="true"></div>
+<footer>
+  <img src="images/logo.webp" width="658" height="327" alt="BigBack Takeout" loading="lazy">
+  <p>459 Jay St, Rochester, NY<br><a href="tel:+15853406237">585-340-6237</a></p>
+  <p><a href="https://www.facebook.com/profile.php?id=61579720715930" target="_blank" rel="noopener">Facebook</a><br><a href="legal.html#privacy">Privacy Policy</a><br><a href="legal.html#terms">Text Terms</a></p>
+</footer>
+
+<div id="fab"><button class="btn lime" id="fabCart" data-open="cart" hidden></button><button class="btn blue" data-open="msg">Text us</button></div>
+
+<dialog id="item" aria-labelledby="itTitle"></dialog>
+<dialog id="cart" class="side" aria-label="Your order"></dialog>
+<dialog id="msg" aria-labelledby="msgT">
+  <button class="x" data-close aria-label="Close">&times;</button>
+  <h3 id="msgT">Text us</h3>
+  <p>Ask about an order, a big tray or today's special.</p>
+  <form id="msgForm" novalidate>
+    <label>Name<input name="first_name" autocomplete="given-name" required></label>
+    <label>Mobile number<input name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="585-555-0100" required></label>
+    <label>Message<textarea name="message" rows="3" required></textarea></label>
+    <label class="ck"><input type="checkbox" name="sms_reply"><span>Reply to me by text. Message and data rates may apply. Reply STOP to opt out, HELP for help. Leave this off and we'll call you instead.</span></label>
+    <button class="btn lime">Send message</button>
+    <p class="fine"><a href="legal.html#privacy">Privacy Policy</a> and <a href="legal.html#terms">Text Terms</a></p>
+    <p class="out" role="status"></p>
+  </form>
+</dialog>
+<p id="live" class="sr" aria-live="polite"></p>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<!-- Standard proposal banner. Paste before </body>. Replace BigBack Takeout, #A8DC2C (hex), 168,220,44 (r,g,b), and the button href. -->
+<div id="sb-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0A0B0F;color:#fff;border-top:5px solid #A8DC2C;box-shadow:0 -10px 40px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:18px 24px;font-family:Montserrat,system-ui,sans-serif;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px;text-align:left">
+<span style="font:700 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9CDD6">Built for BigBack Takeout by <span style="color:#A8DC2C">Sensei Brands</span></span>
+<span id="sb-line" style="font:700 26px Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.1;text-wrap:balance">Your site's <span style="color:#A8DC2C">already built.</span> Say the word and <span style="color:#A8DC2C">it's yours.</span></span>
+</div>
+<a id="sb-btn" href="#" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;background:#A8DC2C;color:#0A0B0F;font:700 17px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;white-space:nowrap">Make It Mine</a>
+</div>
+<style>
+#sb-bar{animation:sbUp .7s cubic-bezier(.2,.9,.3,1.2) .8s both}
+#sb-btn{transition:background .2s,color .2s,transform .2s;animation:sbPulse 2.4s ease-out 2s infinite}
+#sb-btn:hover{background:#fff!important;color:#0A0B0F!important;transform:translateY(-2px) scale(1.04);animation:none}
+@keyframes sbUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes sbPulse{0%{box-shadow:0 0 0 0 rgba(168,220,44,.75)}70%{box-shadow:0 0 0 18px rgba(168,220,44,0)}100%{box-shadow:0 0 0 0 rgba(168,220,44,0)}}
+@media(prefers-reduced-motion:reduce){#sb-bar,#sb-btn{animation:none}}
+</style>
+<style>body{padding-bottom:100px}@media(max-width:900px){body{padding-bottom:190px}#sb-bar>div{text-align:center!important}#sb-line{font-size:20px!important}}</style>
+
+</body>
+</html>
