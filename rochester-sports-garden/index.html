@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Rochester Sports Garden | Indoor Sports Leagues in Rochester, NY</title>
-<link rel="icon" href="images/logo.jpg">
+<link rel="icon" href="images/logo.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Oswald:wght@700&family=Montserrat:wght@700&display=swap">
 <style>
 :root{--navy:#080B26;--card:#12163A;--line:#262B55;--blue:#1B14D6;--gold:#FFC933;--light:#F3F4FA;--ink:#080B26;--mute:#C5C8DA;--mute2:#3C4160}
@@ -38,7 +38,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .sporthero{min-height:78vh}
 .nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 28px;padding:20px clamp(20px,5vw,64px)}
 .brand{display:flex;align-items:center;gap:12px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:22px;text-transform:uppercase;letter-spacing:.04em}
-.brand img{width:64px;height:58px;object-fit:contain;background:#fff;border-radius:14px;padding:4px}
+.brand img{width:72px;height:65px;object-fit:contain}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;font-size:15px;font-weight:500}
 .links a{padding:12px 0}.links a:hover{color:var(--gold)}
 .herobody{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:24px;padding:40px clamp(20px,5vw,64px) 48px}
@@ -170,7 +170,7 @@ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function svg(k,s){return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[k]+'</svg>'}
 function route(){var h=location.hash.replace(/^#\/?/,'');return SPORTS.some(function(s){return s.id===h})?h:'home'}
 function nav(home){
-  return '<nav class="nav" aria-label="Main"><a class="brand" href="#/"><img src="images/logo.jpg" alt="Rochester Sports Garden logo"><span>Rochester Sports Garden</span></a><div class="links">'+
+  return '<nav class="nav" aria-label="Main"><a class="brand" href="#/"><img src="images/logo.png" alt="Rochester Sports Garden logo"><span>Rochester Sports Garden</span></a><div class="links">'+
   (home?'<a href="#sports" data-scroll="sports">Sports</a><a href="#events" data-scroll="events">Events &amp; Tournaments</a><a href="#more" data-scroll="more">Rentals &amp; Parties</a>':'<a href="#/">All sports</a>')+
   '<a href="#visit" data-scroll="visit">Visit</a><a href="'+login+'">Log in</a><a class="btn gold" style="min-height:46px;padding:0 22px" href="'+(home?'#sports" data-scroll="sports':'#signup" data-scroll="signup')+'">Sign up</a></div></nav>';
 }
