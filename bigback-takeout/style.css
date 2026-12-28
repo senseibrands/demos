@@ -182,3 +182,4 @@ fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}legend{font-weight:600;p
 .fx .sp.rv:not(.in) img{opacity:0}.fx .sp.in .pt{animation:blob .5s cubic-bezier(.2,.9,.3,1) both}.fx .sp.in .in{animation:blob .55s .14s cubic-bezier(.2,.9,.3,1) both}
 .fx .shot.rv:not(.in){opacity:0}.fx .shot.in{animation:boing .5s calc(var(--n)*.06s) cubic-bezier(.2,.9,.3,1) both}
 .corner{position:absolute}.corner.l{left:-12%;top:-14%}.corner.r{right:-12%;bottom:-16%}
+@media(min-width:481px) and (max-width:820px){.sl picture{height:100%}.sl img{object-position:50% 60%}.hero-in::before{inset:-44% -26% -70% -62%}}
