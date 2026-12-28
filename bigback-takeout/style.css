@@ -57,7 +57,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 #specials h2{color:#fff;text-align:center;margin-bottom:clamp(28px,4vw,52px)}
 .days{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);max-width:1240px;margin:auto}
 .day{background:var(--ink);color:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.day .sp{aspect-ratio:1/.8;width:94%;margin:0 auto}.day+.day .in[src]{object-position:50% 40%}
+.day>.top{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 58%}
 .day>.in{padding:26px 26px 14px}.day h3{font-size:clamp(28px,3vw,42px);color:var(--lime)}.day+.day h3{color:var(--yellow)}
 .day .when{color:#CFCCD8;margin:6px 0 10px}
 
