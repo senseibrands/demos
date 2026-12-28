@@ -62,7 +62,7 @@ function openItem(id){const i=IT[id],d=$('#item'),opts=(n,a,lab,first)=>`<fields
     if(needs()&&!v.get('flavor')){er.textContent='Pick a wing flavor.';$('[name=flavor]',d).focus();return}
     const cd=cartDay();if(i.day&&cd&&cd!==i.day){er.textContent=`Your order already has a ${LONG[cd]} special. Place that one first, then order this for ${LONG[i.day]}.`;return}
     const l={id,size:size(),choice:v.get('choice')||'',flavor:needs()?v.get('flavor'):'',note:v.get('note').trim(),qty:q};
-    const same=cart.find(c=>['id','size','choice','flavor','note'].every(k=>c[k]===l[k]));same?same.qty+=q:cart.push(l);save();d.close();$('#live').textContent=i.name+' added to your order'};
+    const same=cart.find(c=>['id','size','choice','flavor','note'].every(k=>c[k]===l[k]));same?same.qty+=q:cart.push(l);save();d.close();document.dispatchEvent(new CustomEvent('bb',{detail:'add'}));$('#live').textContent=i.name+' added to your order'};
   show(d)}
 
 // forms and GoHighLevel
@@ -99,7 +99,7 @@ function drawCheckout(){const d=$('#cart'),cd=cartDay(),ds=days().filter(x=>!cd|
     try{const r=await send('order',order);done(order,r)}catch(x){er.textContent=FAIL;b.disabled=false;b.textContent='Place pickup order'}}}
 function done(o,r){cart=[];save();const d=$('#cart');d.innerHTML=`<button class="x" data-close aria-label="Close">&times;</button><h3>Order in, ${esc(o.first_name)}</h3>${r==='preview'?'<p class="prev">This is a preview site. No order was sent to the kitchen.</p>':''}
   <p>Order <b>${o.order_number}</b><br>${o.pickup_day} at ${o.pickup_time}<br>459 Jay St, Rochester</p><div class="tot"><span>Pay at pickup, plus tax</span><span>$${o.subtotal}</span></div>
-  ${o.sms_order==='yes'?`<div class="phone"><small>${r==='preview'?'The texts your customer gets':'Texts on the way'}</small><p>BigBack Takeout: We got your order ${o.order_number}. Pickup ${o.pickup_day} at ${o.pickup_time}, 459 Jay St. Reply STOP to opt out.</p><p>BigBack Takeout: Order ${o.order_number} is hot and ready. Come get it!</p></div>`:`<p class="mut">We'll have it ready. Questions? Call ${C.phone}.</p>`}<button class="btn lime wide" data-close>Done</button>`;d.scrollTop=0;$('[data-close].wide',d).focus()}
+  ${o.sms_order==='yes'?`<div class="phone"><small>${r==='preview'?'The texts your customer gets':'Texts on the way'}</small><p>BigBack Takeout: We got your order ${o.order_number}. Pickup ${o.pickup_day} at ${o.pickup_time}, 459 Jay St. Reply STOP to opt out.</p><p>BigBack Takeout: Order ${o.order_number} is hot and ready. Come get it!</p></div>`:`<p class="mut">We'll have it ready. Questions? Call ${C.phone}.</p>`}<button class="btn lime wide" data-close>Done</button>`;d.scrollTop=0;$('[data-close].wide',d).focus();document.dispatchEvent(new CustomEvent('bb',{detail:'done'}))}
 
 document.addEventListener('click',e=>{const t=e.target,b=t.closest('[data-item],[data-open],[data-close],[data-go],[data-l]');
   if(t.tagName==='DIALOG'){const r=t.getBoundingClientRect();if(e.clientX&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))t.close();return}
@@ -111,7 +111,7 @@ document.addEventListener('click',e=>{const t=e.target,b=t.closest('[data-item],
   else if(s.l){const k=+s.l;cart[k].qty+=+s.q;if(cart[k].qty<1)cart.splice(k,1);save();drawCart()}});
 
 document.addEventListener('input',e=>{const i=e.target;if(i.getAttribute('aria-invalid')==='true'){i.setAttribute('aria-invalid',false);const n=i.nextElementSibling;if(n&&n.dataset.for)n.remove()}});
-new IntersectionObserver(([e])=>$('#fab').classList.toggle('off',e.isIntersecting),{rootMargin:'-55% 0px 0px'}).observe($('#top'));
+new IntersectionObserver(([e])=>{$('#fab').classList.toggle('off',e.isIntersecting);document.body.classList.toggle('athero',e.isIntersecting)},{rootMargin:'-55% 0px 0px'}).observe($('#top'));
 // keep floating buttons above the bottom banner
 const bar=()=>{const b=$('#sb-bar');document.documentElement.style.setProperty('--bar',(b?b.offsetHeight:0)+'px')};addEventListener('load',bar);addEventListener('resize',bar);if(document.fonts)document.fonts.ready.then(bar);
 paint();status();setInterval(status,60000);

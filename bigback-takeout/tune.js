@@ -6,6 +6,7 @@
   // each control: key, label, min, max, step, how to read the current value, the CSS it writes
   const C=[
     {k:'heroH1',l:()=>'Hero headline size',min:30,max:120,step:1,get:()=>px('#top h1','fontSize'),css:v=>`#top h1{font-size:${v}px!important}`},
+    {k:'heroLogo',l:()=>'Hero logo width',min:220,max:1200,step:5,get:()=>px('#stage','width'),css:v=>`#top{--w:${v}px!important}#stage{min-width:0}`},
     {k:'heroSub',l:()=>'Hero supporting line size',min:13,max:28,step:0.5,get:()=>px('.sub','fontSize'),css:v=>`.sub{font-size:${v}px!important}`},
     {k:'h2',l:()=>'Section headline size',min:24,max:96,step:1,get:()=>px('#specials h2','fontSize'),css:v=>`section h2{font-size:${v}px!important}`},
     {k:'item',l:()=>'Menu item size',min:13,max:26,step:0.5,get:()=>px('.list .row b','fontSize'),css:v=>`.row b,.row .pr{font-size:${v}px!important}`},
