@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The Hub Smokeshop | Six stores in Kansas City</title>
+<meta name="description" content="Vapes, glass, hookah and papers at six Kansas City stores. Open seven days. 21 and over.">
+<link rel="icon" href="images/logo.svg"><link rel="preload" href="fonts/kanit-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"></head>
+<body class="dark">
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gq"><div>
+<img src="images/logo.svg" alt="The Hub Smokeshop" width="290" height="144">
+<h2 id="gq">Are you 21 or older?</h2>
+<div class="gb"><button class="btn lime" id="yes">Yes, turn the lights on</button><button class="btn line" id="no">No</button></div>
+<p id="gm">You must be 21 to enter. Bring your ID to the store.</p></div></div>
+
+<header><a href="#top" class="logo"><img src="images/logo.svg" alt="The Hub Smokeshop, home" width="116" height="58"></a>
+<nav><a href="#shop">What we carry</a><a href="#stores">Stores</a><a href="#club" class="btn lime sm">Join the club</a></nav></header>
+
+<main>
+<section id="top">
+<div class="slats" aria-hidden="true"><i style="--p:url(images/wall.jpg);--o:38% 40%"></i><i style="--p:url(images/counter.jpg);--o:30% 20%"></i><i style="--p:url(images/neon-ceiling.jpg);--o:20% 30%"></i><i style="--p:url(images/glass.jpg);--o:45% 40%"></i><i style="--p:url(images/crossroads.jpg);--o:22% 62%"></i></div>
+<div class="hc"><img class="sign" src="images/logo.svg" alt="The Hub Smokeshop" width="580" height="288">
+<h1>Kansas City's one stop shop</h1>
+<p>Six stores. Open seven days a week.</p>
+<div class="gb"><a class="btn lime" href="#club">Join and spin to win</a><a class="btn line" href="#stores">Find your store</a></div></div>
+</section>
+
+<section id="club"><div class="w two">
+<div class="join"><h2>Join the club.<br>Spin the wheel.</h2>
+<p class="lead">The prize wheel from our counter is online. Sign up free, take a spin, and show your prize at the register.</p>
+<form id="cf" novalidate>
+<label>First name<input name="first_name" autocomplete="given-name" required></label>
+<label>Email<input name="email" type="email" autocomplete="email" required></label>
+<label>Date of birth<input name="date_of_birth" type="date" autocomplete="bday" required></label>
+<label>Your store<select name="home_store" required></select></label>
+<label class="ck"><input type="checkbox" name="email_marketing" required><span>I'm 21 or older and I want emails from The Hub about deals and new arrivals. I can unsubscribe any time.</span></label>
+<p class="err" role="alert"></p>
+<button class="btn black">Join and unlock my spin</button></form>
+<div id="won" hidden tabindex="-1"></div></div>
+<div class="wheelbox"><div class="pin"></div><svg id="wheel" viewBox="-200 -200 400 400" role="img" aria-label="Prize wheel with six Hub offers"></svg><button id="spin" class="hubbtn" disabled aria-label="Spin the wheel">Join<br>to spin</button></div>
+</div></section>
+
+<section id="perks"><div class="w"><h2>Why regulars sign up</h2><dl>
+<div><dt>A birthday offer</dt><dd>It lands in your inbox the week of your birthday.</dd></div>
+<div><dt>First look at new glass</dt><dd>See new pieces before they hit the shelf.</dd></div>
+<div><dt>Deals for your store</dt><dd>You hear about the location you shop at.</dd></div></dl></div></section>
+
+<section id="shop"><div class="w shop"><div><h2>What we carry</h2><ul id="cats"></ul></div>
+<figure><img id="cimg" src="images/glass.jpg" alt=""><figcaption id="ccap"></figcaption></figure></div></section>
+
+<section id="stores"><div class="w"><div class="sh"><h2>Six stores,<br>one near you</h2><p id="now"></p></div><div id="sl"></div></div></section>
+
+<section id="say"><div class="w"><h2>What people say</h2><div class="q">
+<blockquote>Nothing but great vibes and great service.<cite>Matthew F., Yelp</cite></blockquote>
+<blockquote>Been here 100+ times. Amazing vibe!!!<cite>Olli K., Foursquare</cite></blockquote>
+<blockquote>The staff is very informative and nice.<cite>Candice Y., Foursquare</cite></blockquote></div></div></section>
+
+<section id="end"><img src="images/hoodie.jpg" alt="Hub team member in a red hoodie that reads One Stop Shop" loading="lazy"><div><h2>Your first spin is waiting</h2><p>Join free, then stop by any Hub to use your prize.</p><a class="btn black" href="#club">Join the club</a></div></section>
+</main>
+<footer><p class="warn">WARNING: This product contains nicotine. Nicotine is an addictive chemical.</p><div class="w ft"><img src="images/logo.svg" alt="The Hub Smokeshop" width="150" height="75"><p>For adults 21 and over. ID required.<br>Sign-up is for store offers only. No online sales.</p><p><a href="https://www.instagram.com/thehub_kcmo/">Instagram</a><a href="https://www.facebook.com/thehubkcmo">Facebook</a><a href="tel:8164200404">816-420-0404</a></p></div></footer>
+<div id="sb-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0A0B0F;color:#fff;border-top:5px solid #C4F026;box-shadow:0 -10px 40px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:18px 24px;font-family:Montserrat,system-ui,sans-serif;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px;text-align:left">
+<span style="font:700 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9CDD6">Built for The Hub by <span style="color:#C4F026">Sensei Brands</span></span>
+<span id="sb-line" style="font:700 26px Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.1;text-wrap:balance">Your site's <span style="color:#C4F026">already built.</span> Say the word and <span style="color:#C4F026">it's yours.</span></span>
+</div>
+<a id="sb-btn" href="mailto:bj@thankyousensei.com?subject=The%20Hub%20website%20-%20Make%20it%20mine" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;background:#C4F026;color:#0A0B0F;font:700 17px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;white-space:nowrap">Make It Mine</a>
+</div>
+<style>
+#sb-bar{animation:sbUp .7s cubic-bezier(.2,.9,.3,1.2) .8s both}
+#sb-btn{transition:background .2s,color .2s,transform .2s;animation:sbPulse 2.4s ease-out 2s infinite}
+#sb-btn:hover{background:#fff!important;color:#0A0B0F!important;transform:translateY(-2px) scale(1.04);animation:none}
+@keyframes sbUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes sbPulse{0%{box-shadow:0 0 0 0 rgba(196,240,38,.75)}70%{box-shadow:0 0 0 18px rgba(196,240,38,0)}100%{box-shadow:0 0 0 0 rgba(196,240,38,0)}}
+@media(prefers-reduced-motion:reduce){#sb-bar,#sb-btn{animation:none}}
+</style>
+<style>body{padding-bottom:100px}@media(max-width:900px){body{padding-bottom:190px}#sb-bar>div{text-align:center!important}#sb-line{font-size:20px!important}}</style>
+<script src="config.js"></script><script src="app.js"></script></body></html>
