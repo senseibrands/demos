@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>StreeTgame sneaker store</title>
+<meta name="description" content="StreeTgame. Sneakers, clothing and hats from Nike, Jordan, adidas, Timberland and more, at eight stores across Upstate New York.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;900&family=Montserrat:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--r:#FF3300;--k:#0b0b0b;--g:#f4f4f4;--m:#5f5f5f;--l:#dcdcdc;--bar:104px;color-scheme:light}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:#fff;color:var(--k);font:500 16px/1.5 Urbanist,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}ul{list-style:none;padding:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--r);outline-offset:3px}
+h1,h2,h3{line-height:1.02;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:19px;letter-spacing:-.01em;line-height:1.2}
+p{text-wrap:pretty}.bal{text-wrap:balance}
+.w{max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,3.4vw,48px)}
+.sec{padding-block:clamp(48px,6vw,88px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:30px;background:var(--k);color:#fff;font-weight:700;transition:background .2s,color .2s;white-space:nowrap}
+.btn:hover{background:var(--r);color:var(--k)}.btn.wh{background:#fff;color:var(--k)}.btn.wh:hover{background:var(--r)}
+.btn.ln{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}.btn.ln:hover{background:var(--r);color:var(--k);box-shadow:none}
+.tl{font-weight:700;border-bottom:2px solid;white-space:nowrap}.tl:hover{color:#d42a00}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.util{background:var(--g);font-size:14px;font-weight:600}.util .w{display:flex;justify-content:space-between;align-items:center;min-height:38px;gap:16px}
+.util button{padding:0;min-height:38px;font-weight:700}.util nav{display:flex;gap:22px}.util nav a:hover,.util button:hover{color:#c22700}
+header{position:sticky;top:0;z-index:60;background:var(--k);color:#fff}
+header .w{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:68px;gap:20px}
+.logo img{width:clamp(150px,15vw,200px)}
+.nav{display:flex;gap:clamp(12px,1.7vw,26px);font-weight:700}.nav a{padding:10px 0;border-bottom:3px solid transparent;white-space:nowrap}.nav a:hover,.nav a.on{border-color:var(--r)}
+.ico{display:flex;justify-content:flex-end;gap:4px}.ico button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;position:relative}.ico button:hover{background:#333}
+.ico svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ico b{position:absolute;top:2px;right:0;min-width:19px;height:19px;border-radius:10px;background:var(--r);color:var(--k);font-size:12px;line-height:19px;text-align:center;font-weight:900}
+.burg{display:none}
+@media(max-width:1000px){.nav{display:none}.burg{display:grid;justify-self:start}.burg.ico{justify-content:start}}
+@media(max-width:600px){.util nav{display:none}.util .w{justify-content:center}header .w{gap:6px;min-height:62px}}
+</style>
+<div class="util"><div class="w"><button id="ustore" type="button"></button><nav aria-label="Help"><a href="#stores">Find a store</a><a href="#neighbors">Our neighbors</a><a href="#team">Careers</a><a href="#team">Contact</a></nav></div></div>
+<header><div class="w">
+<nav class="nav" aria-label="Shop"><a href="#new">New</a><a href="#men">Men</a><a href="#women">Women</a><a href="#kids">Kids</a><a href="#shoes">Shoes</a><a href="#clothing">Clothing</a><a href="#brands">Brands</a></nav>
+<div class="burg ico"><button id="bmenu" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h12"/></svg></button></div>
+<a class="logo" href="#home"><img src="images/logo.png" width="324" height="39" alt="StreeTgame"></a>
+<div class="ico"><button id="bsearch" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><button id="bfav" type="button" aria-label="Favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></svg><b id="nfav" hidden></b></button><button id="bbag" type="button" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/></svg><b id="nbag" hidden></b></button></div>
+</div></header>
+
+<main id="vhome">
+<style>
+.hero{position:relative;min-height:calc(100svh - 106px);display:flex;align-items:flex-end;color:#fff;background:#060504 url(images/hero.jpg) 30% 46%/cover}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#060504 4%,rgba(6,5,4,.8) 34%,rgba(6,5,4,0) 58%)}
+.hero .w{position:relative;width:100%;padding-bottom:calc(var(--bar) + 40px)}
+.hero .slo{width:min(460px,100%);margin-bottom:14px}
+.hero h1{font-size:clamp(36px,4.3vw,66px);text-transform:uppercase;line-height:.96}
+.hero p{font-size:clamp(17px,1.4vw,20px);margin:10px 0 20px;max-width:34em}
+.mb{display:none}.row{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:700px){.hero{background-image:url(images/hero-m.jpg);background-position:50% 0}.hero::before{background:linear-gradient(0deg,#060504 18%,rgba(6,5,4,.78) 48%,rgba(6,5,4,0) 68%)}.mb{display:inline}.hero .row{gap:8px}.hero .btn{padding:0 16px}.hero .w{padding-bottom:calc(var(--bar) + 20px)}}
+</style>
+<section class="hero" id="top"><div class="w">
+<img class="slo" src="images/slogan.png" width="1273" height="70" alt="It's a neighborhood thing">
+<h1>Upstate's go-to <br class="mb">sneaker store</h1>
+<p class="bal">Nike, Air Jordan, adidas, Timberland and more, in eight stores near you.</p>
+<div class="row"><a class="btn wh" href="#men">Shop men</a><a class="btn wh" href="#women">Shop women</a><a class="btn wh" href="#kids">Shop kids</a></div>
+</div></section>
+
+<style>
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(230px,23.4vw,340px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
+.rail>*{scroll-snap-align:start}
+.arr{display:flex;gap:8px}.arr button{width:46px;height:46px;border-radius:50%;background:var(--g);font-size:20px;font-weight:700}.arr button:hover{background:var(--r)}
+.pc{position:relative}.pc .im{aspect-ratio:1;background:var(--g);overflow:hidden}.pc img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.pc:hover img{transform:scale(1.04)}
+.pc h3{margin-top:12px}.pc h3 a::after{content:"";position:absolute;inset:0}.pc p{color:var(--m)}.pc strong{display:block;margin-top:4px;font-weight:700}
+.pc .hrt{position:absolute;z-index:2;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:#fff;font-size:21px;line-height:1}.pc .hrt[aria-pressed=true]{background:var(--r)}
+.pc .tag{position:absolute;z-index:1;top:10px;left:10px;background:#fff;padding:4px 10px;font-weight:700;font-size:14px}
+.note{color:var(--m);font-size:14px;margin-top:10px}
+</style>
+<section class="sec w"><div class="head"><h2>New in the neighborhood</h2><div class="arr"><button type="button" data-s="-1" aria-label="Previous">←</button><button type="button" data-s="1" aria-label="Next">→</button></div></div>
+<div class="rail" id="rail" tabindex="0" aria-label="New products"></div>
+<p class="note">Sample items and prices for this preview. The live store fills these from your inventory.</p></section>
+
+<style>
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cats a{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--g)}.cats img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.cats a:hover img{transform:scale(1.04)}
+.cats span{position:absolute;left:20px;bottom:20px}.cats a:hover .btn{background:var(--r)}
+@media(max-width:700px){.cats{grid-template-columns:1fr 1fr}.cats a:first-child{grid-column:1/-1;aspect-ratio:1}.cats span{left:12px;bottom:12px}}
+</style>
+<section class="w" aria-label="Shop by category"><div class="cats">
+<a href="#men"><img src="images/men.jpg" alt="Man in a green Champion jacket" loading="lazy"><span class="btn wh">Men</span></a>
+<a href="#women"><img src="images/women.jpg" alt="Woman in a mauve Jordan hoodie" loading="lazy"><span class="btn wh">Women</span></a>
+<a href="#kids"><img src="images/kids.jpg" alt="Two kids in New Balance sneakers" loading="lazy"><span class="btn wh">Kids</span></a>
+</div></section>
+
+<style>
+.bg{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--l);border:1px solid var(--l)}
+.bg a{grid-template-rows:100%;background:#fff;height:clamp(92px,10vw,140px);display:grid;place-items:center;transition:background .2s}.bg a:hover{background:var(--r)}.bg img{max-width:62%;max-height:52%;width:auto;height:auto}
+.bg .all{font-weight:900;font-size:18px;background:var(--k);color:#fff;text-align:center}.bg .all:hover{color:var(--k)}
+@media(max-width:800px){.bg{grid-template-columns:repeat(3,1fr)}}
+</style>
+<section class="sec w" id="brands"><div class="head"><h2>Shop by brand</h2></div><div class="bg" id="bgrid"></div></section>
+
+<style>
+.wall{position:relative;min-height:min(86svh,820px);display:flex;align-items:flex-end;color:#fff;background:#111 url(images/wall.jpg) 40% 50%/cover}.wall::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.95),rgba(0,0,0,.6) 45%,rgba(0,0,0,0) 80%)}
+.wall .w{position:relative;width:100%;padding-block:56px}.wall h2{font-size:clamp(36px,5.4vw,76px);text-transform:uppercase}.wall p{max-width:36em;margin:14px 0 22px;font-size:18px}
+</style>
+<section class="wall"><div class="w"><h2>See it online.<br>Lace it up tonight.</h2><p class="bal">Pick your store, check your size and have it waiting at the counter. No guessing, no wasted trip across town.</p><div class="row"><a class="btn wh" href="#all">Shop everything</a><a class="btn ln" href="#stores">Choose your store</a></div></div></section>
+
+<style>
+.sts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 14px}.st img{aspect-ratio:8/5;width:100%;object-fit:cover}.st h3{margin:14px 0 4px}.st p{color:var(--m)}.st .op{font-weight:700;color:var(--k)}.st .op::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#999;margin-right:7px}.st .op.y::before{background:#1c9c4a}
+.st .row{gap:6px 18px;margin-top:8px}.st .row>*{min-height:36px;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center}.st .row>*:hover{color:#c22700}.st.my img{border-bottom:6px solid var(--r)}
+.pill{display:flex;gap:8px;flex-wrap:wrap}.pill button{min-height:44px;padding:0 18px;border-radius:24px;background:var(--g);font-weight:700}.pill button:hover{background:var(--l)}.pill [aria-pressed=true]{background:var(--k)!important;color:#fff}
+@media(max-width:1000px){.sts{grid-template-columns:1fr 1fr}.head.sh{flex-direction:column;align-items:start}}@media(max-width:540px){.sts{grid-template-columns:1fr}}
+</style>
+<section class="sec w" id="stores"><div class="head sh"><h2>In a neighborhood near you</h2><div class="pill" id="cities" role="group" aria-label="Filter stores by city"></div></div><div class="sts" id="sts"></div></section>
+
+<style>
+.nb{background:var(--k);color:#fff}.nbt{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,64px);align-items:center;margin-bottom:44px}.nbt img{width:100%}.nbt h2{font-size:clamp(36px,4.8vw,68px)}.nbt p{margin:18px 0;font-size:18px;max-width:34em}
+.nb .rail{grid-auto-columns:clamp(260px,29vw,420px)}.ev{background:none}.ev img{aspect-ratio:3/2;width:100%;object-fit:cover}.ev time{display:block;margin-top:14px;color:#ff6a45;font-weight:700}.ev p{color:#cfcfcf;margin-top:6px}
+@media(max-width:800px){.nbt{grid-template-columns:1fr}}
+</style>
+<section class="nb sec" id="neighbors"><div class="w"><div class="nbt"><img src="images/fit.jpg" alt="A StreeTgame team member lacing a new sneaker for a child" loading="lazy"><div><h2>We show up for our neighbors</h2><p>We volunteer and give back to local youth centers and schools, because without our communities and neighbors, we wouldn't be here.</p><a class="btn wh" href="https://www.instagram.com/streetgameusa/" target="_blank" rel="noopener">Follow @streetgameusa</a></div></div><div class="rail" id="evs" tabindex="0" aria-label="Community events"></div></div></section>
+
+<style>
+.rb{background:var(--r)}.rb .head{align-items:start}.rb .head p{max-width:30em;font-size:18px;font-weight:600}.rbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.rbs a{position:relative;background:var(--k);color:#fff}.rbs img{aspect-ratio:4/5;object-fit:cover;width:100%}.rbs b{display:flex;justify-content:space-between;gap:8px;padding:14px 16px;font-size:18px}.rbs a:hover b{background:#fff;color:var(--k)}
+.rbs i{position:absolute;left:16px;top:16px;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--k);display:grid;place-items:center;font-style:normal;padding-left:3px}
+@media(max-width:900px){.rbs{grid-template-columns:1fr 1fr}.rb .head{flex-direction:column}.rbs b{flex-direction:column;gap:0;font-size:16px;padding:12px}}
+</style>
+<section class="rb sec"><div class="w"><div class="head"><h2>The Rebellionaire project</h2><p>The Air Jordan 1 "Rebellionaire" isn't about rule breakers. It's about game changers. Meet four from our own neighborhoods.</p></div><div class="rbs" id="rbs"></div></div></section>
+
+<style>
+.tm{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.tm>img{width:100%;height:100%;object-fit:cover;max-height:760px}.tm>div{padding:clamp(32px,6vw,96px);background:var(--g);display:flex;flex-direction:column;justify-content:center}.tm p{margin:16px 0;font-size:18px;max-width:34em}
+@media(max-width:800px){.tm{grid-template-columns:1fr}}
+</style>
+<section class="tm" id="team"><img src="images/crew.jpg" alt="The StreeTgame Bailey Avenue team outside the store" loading="lazy"><div><h2>Join the family</h2><p>Enjoy meeting people and serving your community? We offer flexible hours, discounts and room to grow within the company.</p><p>Want to do business with us instead? The same inbox gets you to the right person.</p><div class="row"><a class="btn" href="mailto:contact@streetgameusa.com?subject=Job%20application">Apply today</a><a class="btn ln" href="mailto:contact@streetgameusa.com?subject=Partnership">Partner with us</a></div><p><strong>contact@streetgameusa.com</strong></p></div></section>
+</main>
+
+<style>
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:22px 0 26px}.bar select{min-height:44px;padding:0 14px;border:2px solid var(--l);border-radius:24px;background:#fff;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 14px}@media(max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:700px){.grid{grid-template-columns:1fr 1fr;gap:24px 10px}.grid h3{font-size:16px}}
+.empty{padding:60px 0;font-size:18px}.empty .btn{margin-top:18px}
+</style>
+<main id="vshop" class="w sec" hidden><h1 id="stitle" style="font-size:clamp(36px,5vw,64px)"></h1><div class="bar"><div class="pill" id="types" role="group" aria-label="Filter by type"></div><select id="sort" aria-label="Sort by"><option value="">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div><div class="grid" id="grid"></div><p class="note" style="margin-top:28px">Sample items and prices for this preview. The live store fills these from your inventory.</p></main>
+
+<style>
+.pd{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(24px,4vw,64px);align-items:start}.pd>img{width:100%;aspect-ratio:1;object-fit:cover}.pd h1{font-size:clamp(32px,3.6vw,50px)}.pd .pr{font-size:24px;font-weight:700;margin:10px 0 22px}
+.sz{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin:10px 0 18px}.sz button{min-height:50px;border:2px solid var(--l);font-weight:700}.sz button:hover{border-color:var(--k)}.sz [aria-pressed=true]{background:var(--k);color:#fff;border-color:var(--k)}
+.pd .btn{width:100%;min-height:58px;font-size:18px}.pk{background:var(--g);padding:20px;margin-top:20px}.pk select{width:100%;min-height:48px;margin:10px 0;padding:0 12px;border:2px solid var(--l);background:#fff;font-weight:700}
+.er{color:#b32400;font-weight:700;min-height:24px}@media(max-width:800px){.pd{grid-template-columns:1fr}}
+</style>
+<main id="vprod" class="w sec" hidden></main>
+
+<style>
+.nl{background:var(--k);color:#fff}.nl .w{display:grid;grid-template-columns:1fr 1fr;gap:24px 60px;align-items:center;padding-block:56px}.nl form{display:flex;gap:10px}.nl input{flex:1;min-height:54px;border-radius:30px;border:0;padding:0 22px;background:#fff;color:var(--k);font-size:16px}.nl .btn{min-height:54px;background:var(--r);color:var(--k)}.nl .btn:hover{background:#fff}.nl output{display:block;margin-top:10px;min-height:24px;font-weight:600}
+footer{background:var(--k);color:#fff;border-top:1px solid #333;padding-bottom:calc(var(--bar) + 24px)}footer .c{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-block:48px}footer li a{display:inline-block;padding:6px 0;color:#cfcfcf}footer li a:hover{color:#fff;text-decoration:underline}footer h3{margin-bottom:8px}footer small{color:#aaa;font-size:14px}
+@media(max-width:800px){.nl .w{grid-template-columns:1fr}footer .c{grid-template-columns:1fr 1fr}footer .c>:first-child{grid-column:1/-1}}@media(max-width:460px){.nl form{flex-direction:column}.nl input{flex:none}}
+</style>
+<section class="nl"><div class="w"><h2>Stay in the loop with our newsletter</h2><div><form id="nf"><input id="em" type="email" required placeholder="Email address" aria-label="Email address" autocomplete="email"><button class="btn">Sign up</button></form><output id="no"></output></div></div></section>
+<footer><div class="w"><div class="c"><div><img src="images/logo.png" width="200" alt="StreeTgame"><p style="margin-top:18px;max-width:22em;color:#cfcfcf">A family atmosphere for more than 18 years, in a neighborhood near you.</p></div>
+<div><h3>Shop</h3><ul><li><a href="#men">Men</a></li><li><a href="#women">Women</a></li><li><a href="#kids">Kids</a></li><li><a href="#brands">Brands</a></li></ul></div>
+<div><h3>StreeTgame</h3><ul><li><a href="#stores">Store locations</a></li><li><a href="#neighbors">Our neighbors</a></li><li><a href="#team">Careers</a></li><li><a href="#team">Partners</a></li></ul></div>
+<div><h3>Follow</h3><ul><li><a href="https://www.instagram.com/streetgameusa/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.facebook.com/streetgameusa" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.tiktok.com/@streetgame.usa" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://twitter.com/streetgameusa" target="_blank" rel="noopener">Twitter</a></li></ul></div></div><small>© 2026 StreeTgame.</small></div></footer>
+
+<style>
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(440px,100vw);height:100dvh;max-height:none;max-width:none;color:var(--k);background:#fff}dialog::backdrop{background:rgba(0,0,0,.55)}dialog[open]{display:flex;flex-direction:column;animation:sl .25s}@keyframes sl{from{transform:translateX(60px);opacity:0}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--l)}.dh button{width:44px;height:44px;font-size:26px}.db{flex:1;overflow:auto;padding:20px}.df{padding:20px;border-top:1px solid var(--l)}.df .btn{width:100%;min-height:56px}.df p{display:flex;justify-content:space-between;font-weight:700;font-size:19px;margin-bottom:12px}.df output{display:block;margin-top:10px;font-weight:600}
+.li{display:grid;grid-template-columns:92px 1fr auto;gap:14px;margin-bottom:18px}.li img{aspect-ratio:1;object-fit:cover}.li p{color:var(--m)}.q{display:flex;align-items:center;gap:4px}.q button{width:40px;height:40px;background:var(--g);font-weight:700}.q span{min-width:28px;text-align:center}
+#dmenu{margin:0 auto 0 0}#dmenu .db a{display:block;padding:12px 0;font-size:26px;font-weight:900}#dmenu .db a.s{font-size:17px;font-weight:600}
+#dsearch{width:100%;height:min(620px,100dvh);margin:0}#dsearch input{width:100%;min-height:56px;border:0;border-bottom:3px solid var(--k);font-size:24px;font-weight:700;background:none}
+</style>
+<dialog id="dbag" aria-label="Your bag"><div class="dh"><h3>Your bag</h3><button type="button" data-x aria-label="Close">×</button></div><div class="db" id="bagl"></div><div class="df" id="bagf"><p><span>Subtotal</span><span id="sub"></span></p><button class="btn" id="chk" type="button">Checkout</button><output id="cho"></output></div></dialog>
+<dialog id="dmenu" aria-label="Menu"><div class="dh"><h3>Menu</h3><button type="button" data-x aria-label="Close">×</button></div><div class="db"><a href="#new">New</a><a href="#men">Men</a><a href="#women">Women</a><a href="#kids">Kids</a><a href="#shoes">Shoes</a><a href="#clothing">Clothing</a><a href="#brands">Brands</a><a class="s" href="#stores">Find a store</a><a class="s" href="#neighbors">Our neighbors</a><a class="s" href="#team">Careers and partners</a></div></dialog>
+<dialog id="dsearch" aria-label="Search"><div class="dh"><img src="images/logo.png" width="150" alt="StreeTgame" style="filter:brightness(0)"><button type="button" data-x aria-label="Close">×</button></div><div class="db w" style="width:100%"><input id="sq" type="search" placeholder="Search sneakers, brands, hoodies" aria-label="Search products"><div class="grid" id="sres" style="margin-top:24px"></div></div></dialog>
+
+<!-- Standard proposal banner -->
+<div id="sb-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0A0B0F;color:#fff;border-top:5px solid #FF3300;box-shadow:0 -10px 40px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:18px 24px;font-family:Montserrat,system-ui,sans-serif;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px;text-align:left">
+<span style="font:700 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9CDD6">Built for StreeTgame by <span style="color:#FF3300">Sensei Brands</span></span>
+<span id="sb-line" style="font:700 26px Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.1;text-wrap:balance">Your site's <span style="color:#FF3300">already built.</span> Say the word and <span style="color:#FF3300">it's yours.</span></span>
+</div>
+<a id="sb-btn" href="mailto:bj@thankyousensei.com?subject=StreeTgame%20website%20-%20Make%20it%20mine" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;background:#FF3300;color:#0A0B0F;font:700 17px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;white-space:nowrap">Make It Mine</a>
+</div>
+<style>
+#sb-bar{animation:sbUp .7s cubic-bezier(.2,.9,.3,1.2) .8s both}
+#sb-btn{transition:background .2s,color .2s,transform .2s;animation:sbPulse 2.4s ease-out 2s infinite}
+#sb-btn:hover{background:#fff!important;color:#0A0B0F!important;transform:translateY(-2px) scale(1.04);animation:none}
+@keyframes sbUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes sbPulse{0%{box-shadow:0 0 0 0 rgba(255,51,0,.75)}70%{box-shadow:0 0 0 18px rgba(255,51,0,0)}100%{box-shadow:0 0 0 0 rgba(255,51,0,0)}}
+@media(prefers-reduced-motion:reduce){#sb-bar,#sb-btn{animation:none}}
+</style>
+<style>@media(max-width:900px){#sb-bar{padding:12px 16px!important;gap:10px 24px!important}#sb-bar>div{text-align:center!important}#sb-line{font-size:20px!important}#sb-bar>div>span:first-child{font-size:11px!important;letter-spacing:.08em!important}#sb-btn{min-height:48px!important}}</style>
+<script>
+{
+const $=i=>document.getElementById(i),A=(s,r=document)=>[...r.querySelectorAll(s)];
+// id, brand, name, type, who, price, new, sizes
+const M=['8','8.5','9','9.5','10','10.5','11','12','13'],W=['6','6.5','7','7.5','8','8.5','9'],K=['10C','11C','12C','13C','1Y','2Y','3Y'],C=['S','M','L','XL','2XL','3XL'];
+const P=[['rebel','jordan','Air Jordan 1 "Rebellionaire"','Shoes','men',180,1,M],['timb','timberland','Timberland 6\u00a0inch wheat boot','Shoes','men',210,1,M],['pink','nike','Nike quilted fleece crew','Clothing','women',75,1,C],['nb','newbalance','New Balance silver runner','Shoes','men',155,1,M],['nf','northface','The North Face puffer jacket','Clothing','men',320,1,C],['blazer','nike','Nike Blazer Mid, pink swoosh','Shoes','women',105,1,W],['nbkids','newbalance','New Balance kids runner','Shoes','kids',95,1,K],['jhood','jordan','Jordan fleece hoodie, mauve','Clothing','women',85,0,C],['adi','adidas','adidas basketball shoe, grey','Shoes','men',120,0,M],['champ','champion','Champion half-zip anorak','Clothing','men',70,0,C],['flight','jordan','Jordan Flight tee, coral','Clothing','men',40,0,C],['chood','champion','Champion brushed-stripe hoodie','Clothing','women',65,0,C],['cap','newera','New Era 59FIFTY fitted','Hats','men',45,0,['7','7 1/8','7 1/4','7 3/8','7 1/2','7 5/8']]].map(([id,b,n,t,w,p,nw,s])=>({id,b,n,t,w,p,nw,s}));
+const B={nike:'Nike',jordan:'Jordan',adidas:'adidas',timberland:'Timberland',newbalance:'New Balance',newera:'New Era',northface:'The North Face',champion:'Champion',crocs:'Crocs',canadagoose:'Canada Goose',hoka:'HOKA',ugg:'UGG',on:'On',patagonia:'Patagonia',birkenstock:'Birkenstock',asolo:'Asolo',vans:'Vans'};
+const S=[['erie','StreeTgame Erie Blvd','2600 Erie Blvd E, Syracuse, NY 13224','315-472-1501','Syracuse','zYesaEtaDQF2XFPG7'],['destiny','StreeTgame Destiny','9090 Destiny USA Dr, Ste D204, Syracuse, NY 13204','315-475-8797','Syracuse','TziABu6iZEkqw8wMA'],['jmichael','J-Michael Shoes','173 Marshall St, Syracuse, NY 13210','','Syracuse',''],['chili','StreeTgame Chili','1309 Chili Ave, Rochester, NY 14624','585-697-1819','Rochester','hPP2eMLeNB5uqDsj7'],['eridge','StreeTgame E. Ridge','754 E. Ridge Rd, Rochester, NY 14621','585-413-3451','Rochester','aFF8bMDe7gUvZjkx6'],['bailey','StreeTgame Bailey','2801 Bailey Ave, Buffalo, NY 14215','716-248-2385','Buffalo','ZFFuJUgqey5tVETt7'],['walden','StreeTgame Walden','1 Galleria Dr C-105, Cheektowaga, NY 14225','716-684-8829','Buffalo','2DLT9bj2oQMbPJF8A'],['central','StreeTgame Central','818 Central Ave, Albany, NY 12206','518-729-5975','Albany','sY4PJtCaRc5TEY68A']].map(([id,n,a,t,c,m])=>({id,n,a,t,c,m:m?'https://goo.gl/maps/'+m:'https://g.co/kgs/2e4Tx3x'}));
+const E=[['bags','August 23, 2019','Kids book bag drive','Book bags filled with school supplies for kids at the Kathy Holt Boys & Girls Club in Rochester.'],['sha','July 31, 2021','SHA $10k basketball tournament','Our team passed out food and refreshments at the tournament and Syracuse First Responders meet and greet.'],['give','October 16, 2021','Heart of the City giveback','With Just Mix It Crew and local restaurants: donations, free food, games and giveaways in Rochester.'],['biddy','February 16, 2019','Biddy Basketball','Honor roll certificates, a donation to the Boys & Girls Club of Syracuse and free StreeTgame hoodies.'],['bills','December 29, 2019','Nominate a kid','We sent a child and two guests to a first Buffalo Bills game, with a bag full of goodies.']];
+const R=[['malik','Malik Rainey','2:46',716649829],['tyshon','Tyshon Davis','2:19',716649880],['jamel','Jamel Newsome','3:39',716649052],['qaliyjah','Q\u2019Aliyjah Lomack','3:22',716649856]];
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem('sg-'+k))??d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem('sg-'+k,JSON.stringify(v))}catch(e){}};
+let bag=ld('bag',[]),fav=ld('fav',[]),my=ld('store','erie'),city='All',type='All',view='',size='';
+const $$=n=>'$'+n.toFixed(2),st=()=>S.find(s=>s.id===my)||S[0],by=id=>P.find(p=>p.id===id);
+const card=p=>`<article class="pc"><div class="im"><img src="images/p-${p.id}.jpg" alt="${p.n.replace(/"/g,'&quot;')}" loading="lazy"></div>${p.nw?'<span class="tag">New</span>':''}<button class="hrt" type="button" data-f="${p.id}" aria-label="Save to favorites" aria-pressed="${fav.includes(p.id)}">♡</button><h3><a href="#item-${p.id}">${p.n}</a></h3><p>${({men:"Men's",women:"Women's",kids:"Kids'"})[p.w]} ${p.t.toLowerCase()}</p><strong>${$$(p.p)}</strong></article>`;
+const count=()=>{const n=bag.reduce((a,b)=>a+b.q,0);$('nbag').textContent=n;$('nbag').hidden=!n;$('nfav').textContent=fav.length;$('nfav').hidden=!fav.length};
+function drawBag(){bag=bag.filter(b=>by(b.id));$('bagl').innerHTML=bag.length?bag.map((b,i)=>{const p=by(b.id);return`<div class="li"><img src="images/p-${p.id}.jpg" alt=""><div><h3>${p.n}</h3><p>Size ${b.s}</p><div class="q"><button type="button" data-q="${i},-1" aria-label="One less">−</button><span>${b.q}</span><button type="button" data-q="${i},1" aria-label="One more">+</button></div></div><strong>${$$(p.p*b.q)}</strong></div>`}).join('')+`<p>Pick up at <strong>${st().n}</strong></p>`:'<p style="font-size:18px">Your bag is empty.</p><p style="margin-top:16px"><a class="btn" href="#all">Shop everything</a></p>';$('bagf').hidden=!bag.length;$('sub').textContent=$$(bag.reduce((a,b)=>a+by(b.id).p*b.q,0));$('cho').textContent='';count();sv('bag',bag)}
+function drawStores(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'America/New_York'})),h=d.getHours(),sun=!d.getDay();
+$('cities').innerHTML=['All','Syracuse','Rochester','Buffalo','Albany'].map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===city}">${c}</button>`).join('');
+$('sts').innerHTML=S.filter(s=>city==='All'||s.c===city).map(s=>{const j=s.id==='jmichael',o=sun?!j&&h>=12&&h<17:h>=10&&h<(j?18:20);return`<article class="st${s.id===my?' my':''}"><img src="images/store-${s.id}.jpg" alt="Inside ${s.n}" loading="lazy"><h3>${s.n}</h3><p class="op ${o?'y':''}">${o?'Open now':'Closed now'}</p><p>${s.a}</p><p>Mon to Sat 10 AM to ${j?6:8} PM<br>Sun ${j?'closed':'12 PM to 5 PM'}</p><div class="row">${s.id===my?'<span style="text-decoration:none">Your store</span>':`<button type="button" data-my="${s.id}">Make my store</button>`}<a href="${s.m}" target="_blank" rel="noopener">Directions</a>${s.t?`<a href="tel:${s.t}">${s.t}</a>`:''}</div></article>`}).join('');
+$('ustore').textContent='Your store: '+st().n}
+const stock=(p,s,z)=>{let x=7;for(const c of p+s+z)x=(x*31+c.charCodeAt(0))%997;return x%5};
+function pickup(p){const e=$('pkm');if(!e)return;const n=size?stock(p.id,my,size):-1;e.textContent=n<0?'Choose a size to check this store.':n?`Size ${size} is in stock here: ${n} left.`:`Size ${size} is out at this store. In stock at ${S.filter(s=>stock(p.id,s.id,size)).slice(0,2).map(s=>s.n.replace('StreeTgame ','')).join(' and ')||'no other store'}.`}
+function drawProd(p){size='';$('vprod').innerHTML=`<div class="pd"><img src="images/p-${p.id}.jpg" alt="${p.n.replace(/"/g,'&quot;')}"><div><p style="font-weight:700">${B[p.b]}</p><h1>${p.n}</h1><p class="pr">${$$(p.p)}</p><strong>Select a size</strong><div class="sz" id="sz">${p.s.map(z=>`<button type="button" data-z="${z}" aria-pressed="false">${z}</button>`).join('')}</div><p class="er" id="er" role="status"></p><button class="btn" id="add" type="button">Add to bag</button><div class="pk"><strong>Pick up in store</strong><select id="pks" aria-label="Pickup store">${S.map(s=>`<option value="${s.id}"${s.id===my?' selected':''}>${s.n}, ${s.a.split(', ').at(-2)}</option>`).join('')}</select><p id="pkm"></p></div><p class="note">Sample price and stock counts for this preview.</p></div></div><div class="head" style="margin-top:64px"><h2>You might also like</h2></div><div class="grid">${P.filter(q=>q!==p).sort((a,b)=>(b.w===p.w)+(b.b===p.b)-(a.w===p.w)-(a.b===p.b)).slice(0,4).map(card).join('')}</div>`;pickup(p);
+$('sz').onclick=e=>{const z=e.target.dataset.z;if(!z)return;size=z;A('button',$('sz')).forEach(b=>b.setAttribute('aria-pressed',b===e.target));$('er').textContent='';pickup(p)};
+$('pks').onchange=e=>{my=e.target.value;sv('store',my);drawStores();pickup(p)};
+$('add').onclick=()=>{if(!size){$('er').textContent='Pick a size first.';return}const x=bag.find(b=>b.id===p.id&&b.s===size);x?x.q++:bag.push({id:p.id,s:size,q:1});drawBag();$('dbag').showModal()}}
+const T={new:['New arrivals',p=>p.nw],men:['Men',p=>p.w==='men'],women:['Women',p=>p.w==='women'],kids:['Kids',p=>p.w==='kids'],shoes:['Shoes',p=>p.t==='Shoes'],clothing:['Clothing',p=>p.t==='Clothing'],all:['Everything',()=>1],favorites:['Your favorites',p=>fav.includes(p.id)]};
+function drawShop(){const br=view.startsWith('brand-')&&view.slice(6),[t,f]=br?[B[br],p=>p.b===br]:T[view];let L=P.filter(f);$('stitle').textContent=t;const ty=['All',...new Set(L.map(p=>p.t))];if(!ty.includes(type))type='All';$('types').innerHTML=ty.length>2?ty.map(x=>`<button type="button" data-t="${x}" aria-pressed="${x===type}">${x}</button>`).join(''):'';if(type!=='All')L=L.filter(p=>p.t===type);const o=$('sort').value;if(o)L=[...L].sort((a,b)=>o==='lo'?a.p-b.p:b.p-a.p);
+$('grid').innerHTML=L.map(card).join('');$('grid').style.display=L.length?'':'block';if(!L.length)$('grid').innerHTML=`<div class="empty"><p>${view==='favorites'?'Tap the heart on anything you like and it lands here.':`${t} is in our stores now. Call or stop by for sizes.`}</p><a class="btn" href="${view==='favorites'?'#all':'#stores'}">${view==='favorites'?'Shop everything':'Find a store'}</a></div>`}
+function route(){A('dialog[open]').forEach(d=>d.close());const h=location.hash.slice(1),i=h.startsWith('item-')&&by(h.slice(5)),s=T[h]||(h.startsWith('brand-')&&B[h.slice(6)]);
+$('vhome').hidden=!!(i||s);$('vshop').hidden=!s;$('vprod').hidden=!i;if(s){if(view!==h)type='All';view=h;drawShop()}if(i)drawProd(i);
+A('.nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+h));const t=!i&&!s&&h&&h!=='home'&&$(h);if(t&&$('vhome').contains(t))t.scrollIntoView();else scrollTo({top:0,behavior:'instant'})}
+$('rail').innerHTML=P.filter(p=>p.nw).map(card).join('');
+$('bgrid').innerHTML=Object.keys(B).map(b=>`<a href="#brand-${b}"><img src="images/b-${b}.png" alt="${B[b]}" loading="lazy"></a>`).join('')+'<a class="all" href="#all">Shop all</a>';
+$('evs').innerHTML=E.map(([i,d,t,x])=>`<article class="ev"><img src="images/n-${i}.jpg" alt="${t}" loading="lazy"><time>${d}</time><h3>${t}</h3><p>${x.replace(/&/g,'&amp;')}</p></article>`).join('');
+$('rbs').innerHTML=R.map(([i,n,t,v])=>`<a href="https://vimeo.com/${v}" target="_blank" rel="noopener" aria-label="Watch ${n}, ${t}"><img src="images/r-${i}.jpg" alt="${n}" loading="lazy"><i>▶</i><b><span>${n}</span><span>${t}</span></b></a>`).join('');
+document.addEventListener('click',e=>{const t=e.target.closest('button,a');if(!t)return;const d=t.dataset;
+if('x' in d)t.closest('dialog').close();
+if(d.f){fav=fav.includes(d.f)?fav.filter(x=>x!==d.f):[...fav,d.f];sv('fav',fav);A(`[data-f="${d.f}"]`).forEach(b=>b.setAttribute('aria-pressed',fav.includes(d.f)));count();if(view==='favorites'&&!$('vshop').hidden)drawShop()}
+if(d.s)$('rail').scrollBy({left:d.s*$('rail').clientWidth*.8,behavior:'smooth'});
+if(d.c){city=d.c;drawStores()}if(d.my){my=d.my;sv('store',my);drawStores()}if(d.t){type=d.t;drawShop()}
+if(d.q){const[i,n]=d.q.split(',').map(Number);bag[i].q+=n;if(!bag[i].q)bag.splice(i,1);drawBag()}
+if(t.hash&&t.hash===location.hash&&t.id!=='sb-btn')route()});
+A('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close()}));
+$('bbag').onclick=()=>{drawBag();$('dbag').showModal()};$('bmenu').onclick=()=>$('dmenu').showModal();$('bfav').onclick=()=>location.hash='favorites';$('ustore').onclick=()=>{location.hash==='#stores'?route():location.hash='stores'};
+const find=()=>{const q=$('sq').value.toLowerCase().trim();$('sres').innerHTML=(q?P.filter(p=>q.split(/\s+/).every(w=>(p.n+B[p.b]+p.t+p.w).toLowerCase().includes(w))):P.slice(0,4)).map(card).join('')||'<p>Nothing matches yet. Try a brand or "hoodie".</p>'};
+$('bsearch').onclick=()=>{find();$('dsearch').showModal();$('sq').focus()};$('sq').oninput=find;$('sort').onchange=drawShop;
+$('chk').onclick=()=>$('cho').textContent='This is a preview. Secure checkout switches on when the store goes live.';
+$('nf').onsubmit=e=>{e.preventDefault();e.target.reset();$('no').textContent='Preview only. On the live site, this adds them to your list.'};
+$('sb-btn').addEventListener('click',e=>{if(e.currentTarget.getAttribute('href')==='#')e.preventDefault()});
+const ro=new ResizeObserver(()=>document.documentElement.style.setProperty('--bar',$('sb-bar').offsetHeight+'px'));ro.observe($('sb-bar'));
+drawStores();drawBag();addEventListener('hashchange',route);route();
+if(/[?&]tune\b/.test(location.search)){const t=document.createElement('script');t.src='tune.js';document.body.appendChild(t)}
+}
+</script>
+</body>
+</html>
