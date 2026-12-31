@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s),H=window.HUB,B=document.body;
 // age gate
 const enter=()=>{B.classList.remove('dark');B.classList.add('lit');$('#gate').classList.add('off');$('#gate').inert=true;document.querySelectorAll('header,main,footer').forEach(e=>e.inert=false);setTimeout(()=>$('#gate').remove(),600)};
 let ok=false;try{ok=sessionStorage.getItem('hub21')==='1'}catch(e){}
-if(ok)enter();else{document.querySelectorAll('header,main,footer').forEach(e=>e.inert=true);$('#yes').focus()}
+if(ok)enter();else{document.querySelectorAll('header,main,footer').forEach(e=>e.inert=true);$('#gate').focus()}
 $('#yes').onclick=()=>{try{sessionStorage.setItem('hub21','1')}catch(e){}enter()};
 $('#no').onclick=()=>{$('#gq').textContent='Come back when you\'re 21';document.querySelector('#gate .gb').remove();$('#gm').textContent='This site is for adults 21 and over.'};
 addEventListener('scroll',()=>$('header').classList.toggle('on',scrollY>80),{passive:true});
@@ -13,15 +13,12 @@ const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',hour:'numeri
 const dirs=s=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent('The Hub Smoke Shop '+s.addr+' '+s.city);
 function stores(){const t=p.formatToParts(new Date()),h=+t.find(x=>x.type=='hour').value+(+t.find(x=>x.type=='minute').value)/60;let n=0;
 $('#sl').innerHTML=H.stores.map(s=>{const o=h>=s.open&&h<s.close;n+=o;
-return `<li data-id="${s.id}"><h3>${s.name}${s.isNew?'<em>New</em>':''}</h3><p>${s.addr}, ${s.city.replace(/ \d+$/,'')}<br>${o?'Open until '+h12(s.close):'Closed, opens at '+h12(s.open)}</p><div class="a"><a href="${dirs(s)}" aria-label="Directions to ${s.name}">Directions</a><a href="tel:${s.phone.replace(/-/g,'')}" aria-label="Call ${s.mainLine?'the main line about ':''}${s.name}">${s.mainLine?'Call main line':'Call'}</a></div></li>`}).join('');
-$('#now').textContent=n?(n==H.stores.length?'All six are open right now':n+' of 6 open right now'):'Closed right now. Doors open at '+h12(Math.min(...H.stores.map(s=>s.open)))}
+return `<li><h3>${s.name}${s.isNew?'<em>New</em>':''}</h3><p>${s.addr}, ${s.city.replace(/ \d+$/,'')} <span>${o?'Open until '+h12(s.close):'Opens at '+h12(s.open)}</span></p><span class="os ${o?'y':''}">${o?'Open':'Closed'}</span><div class="a"><a href="${dirs(s)}" aria-label="Directions to ${s.name}">Directions</a><a href="tel:${s.phone.replace(/-/g,'')}" aria-label="Call ${s.mainLine?'the main line about ':''}${s.name}">${s.mainLine?'Main line':'Call'}</a></div></li>`}).join('');
+$('#now').textContent=n?(n==H.stores.length?'All six are open right now':n+' of 6 open right now'):'Closed for the night. Back at it at '+h12(Math.min(...H.stores.map(s=>s.open)))}
 stores();setInterval(stores,60000);
 $('[name=home_store]').innerHTML='<option value="">Choose one</option>'+H.stores.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
 
-// photo follows the Crossroads row
-const sp=$('#sp'),ph=c=>{sp.src='images/'+(c?'crossroads':'storefront')+'.jpg';sp.alt=c?"The Hub's sign at 18th and Locust":"The Hub's lit sign over a store entrance at night"};
-new Image().src='images/crossroads.jpg';
-['mouseover','focusin'].forEach(v=>$('#sl').addEventListener(v,e=>{const l=e.target.closest('li');if(l)ph(l.dataset.id=='crossroads')}));
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)$('.bg').pause();
 
 // rewards card fills in as they type
 const F=$('#cf').elements;
