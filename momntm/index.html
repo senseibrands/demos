@@ -44,9 +44,9 @@ header{position:sticky;top:0;z-index:50;height:0}
 .hd.on .lg{opacity:1;pointer-events:auto}
 .hd .lg img{width:132px;height:auto}
 .hd nav{display:flex;gap:26px}
-.hd nav a{font:400 20px/1 "Unica One",sans-serif;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}
+.hd nav a{white-space:nowrap;font:400 20px/1 "Unica One",sans-serif;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}
 .hd nav a:hover{border-color:var(--ink)}
-.hb{background:none;border:0;padding:0 4px;min-height:44px;font:400 20px/1 "Unica One",sans-serif;cursor:pointer}
+.hb{white-space:nowrap;background:none;border:0;padding:0 4px;min-height:44px;font:400 20px/1 "Unica One",sans-serif;cursor:pointer}
 .hb b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;margin-left:6px;background:var(--ink);color:#fff;font-weight:400;font-size:17px;border-radius:13px}
 #bmenu{display:none}
 /* hero */
@@ -134,7 +134,7 @@ dialog::backdrop{background:rgba(11,17,24,.62)}
 #dstory p+p{margin-top:16px}
 #dmenu{margin:0;width:100vw;height:calc(100dvh - var(--bar));background:#FF7A1F}
 #dmenu a{display:block;padding:12px 24px;font:400 46px/1.05 "Unica One",sans-serif;text-decoration:none}
-@media(max-width:1000px){.hd nav{display:none}#bmenu{display:block}}
+@media(max-width:1180px){.hd nav{display:none}#bmenu{display:block}}
 @media(max-width:760px){
  .buy{max-width:none} body{font-size:17px}
  .ship{font-size:14px}.ship i{display:none}
