@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>momntm. | Sea moss, immunity shots and soursop tea</title>
+<meta name="description" content="Naturally crafted sea moss in six flavors, ginger turmeric shots and soursop leaf tea.">
+<link rel="icon" href="images/orange.png">
+<link rel="preload" href="fonts/unica-one.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Unica One";src:url(fonts/unica-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Anonymous Pro";src:url(fonts/anonymous-pro-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Anonymous Pro";src:url(fonts/anonymous-pro-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--ink:#0B1118;--bar:100px;--pad:clamp(20px,3.4vw,56px);--flavor:#B9DB3C}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.55 "Anonymous Pro",ui-monospace,monospace;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}img{height:auto}
+h1,h2,h3,p{margin:0}
+h2{font:400 clamp(44px,6.2vw,104px)/.94 "Unica One",sans-serif;text-wrap:balance}
+p{text-wrap:balance}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:58px;padding:0 30px;border:0;background:var(--ink);color:#fff;font:400 23px/1 "Unica One",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--ink)}
+.btn:active{transform:translateY(2px)}
+/* choices */
+.pick{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.pick label{position:relative;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:flex;align-items:center;min-height:46px;padding:0 17px;border:2px solid var(--ink);font-weight:700;font-size:16px;line-height:1.1;transition:background .15s,color .15s}
+.pick label:hover span{background:rgba(11,17,24,.12)}
+.pick input:checked+span{background:var(--ink);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--ink);outline-offset:3px}
+/* top */
+.ship{background:var(--ink);color:#fff;text-align:center;font-size:15px;padding:8px 16px;line-height:1.35}.ship i{font-style:normal}
+header{position:sticky;top:0;z-index:50;height:0}
+.hd{display:flex;align-items:center;gap:26px;height:66px;padding:0 var(--pad);transition:background .25s}
+.hd.on{background:#fff}
+.hd .lg{margin-right:auto;opacity:0;pointer-events:none;transition:opacity .25s}
+.hd.on .lg{opacity:1;pointer-events:auto}
+.hd .lg img{width:132px;height:auto}
+.hd nav{display:flex;gap:26px}
+.hd nav a{font:400 20px/1 "Unica One",sans-serif;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent}
+.hd nav a:hover{border-color:var(--ink)}
+.hb{background:none;border:0;padding:0 4px;min-height:44px;font:400 20px/1 "Unica One",sans-serif;cursor:pointer}
+.hb b{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;margin-left:6px;background:var(--ink);color:#fff;font-weight:400;font-size:17px;border-radius:13px}
+#bmenu{display:none}
+/* hero */
+#top{--u:calc(min(100vw - 2*var(--pad),(100svh - 37px - 110px - var(--bar) - 226px)*2.72)/1190);position:relative;overflow:hidden;background:var(--flavor);min-height:calc(100svh - 37px);padding:84px var(--pad) calc(var(--bar) + 26px);display:flex;flex-direction:column;justify-content:center;isolation:isolate}
+#wash{position:absolute;inset:0;z-index:-1}
+.mark{position:relative;width:calc(1190*var(--u));height:calc(290*var(--u));margin:calc(58*var(--u)) auto 0;flex:none}
+.mark svg{position:absolute;height:calc(290*var(--u));max-width:none}
+.m1{left:0;width:calc(230*var(--u))}
+.m2{left:calc(412*var(--u));width:calc(780*var(--u))}
+.jar{position:absolute;left:calc(202*var(--u));top:calc(-58*var(--u));width:calc(237*var(--u));aspect-ratio:476/850;z-index:2}
+.jar img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(calc(10*var(--u)) calc(9*var(--u)) calc(9*var(--u)) rgba(11,17,24,.34))}
+.buy{width:max(1190*var(--u),470*var(--u) + 690px);max-width:calc(100% - (100% - 1190*var(--u))/2);margin:calc(26*var(--u)) 0 0 calc((100% - 1190*var(--u))/2);padding-left:calc(470*var(--u));display:grid;grid-template-columns:1fr auto;gap:16px 28px;align-items:end}
+.fn{font:400 clamp(30px,3.5vw,58px)/.95 "Unica One",sans-serif;text-wrap:balance;min-height:1em;display:flex;align-items:flex-end}
+.pr{font:400 clamp(40px,4.4vw,72px)/.9 "Unica One",sans-serif}
+.dots{display:flex;gap:10px;grid-column:1/-1;border:0;padding:0;margin:0}
+.dots label{position:relative;flex:1;cursor:pointer}
+.dots input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.dots span{display:block;height:46px;border:2px solid var(--ink);background:var(--g);transition:transform .2s,box-shadow .2s}
+.dots label:hover span{transform:translateY(-4px)}
+.dots input:checked+span{box-shadow:0 7px 0 var(--ink);transform:translateY(-7px)}
+.dots input:focus-visible+span{outline:3px solid var(--ink);outline-offset:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px}
+/* bands */
+.band{position:relative;overflow:hidden}
+.full{min-height:min(100svh,1000px);display:flex;align-items:flex-start;padding:clamp(70px,9vh,120px) var(--pad)}
+.full>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.tx{position:relative;z-index:1;display:grid;gap:22px;justify-items:start}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.row .pr{min-width:2.1em}
+#packs{background:#FF8E9E;padding:clamp(70px,9vh,110px) var(--pad) clamp(60px,8vh,100px)}
+#packs .tx{grid-template-columns:1.5fr 1fr;gap:20px 5vw;align-items:end}#packs h2{grid-row:span 2}
+#packs ul{list-style:none;margin:clamp(30px,5vh,60px) auto 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:1.4vw;max-width:1500px}
+#packs li img{width:100%;filter:drop-shadow(12px 16px 9px rgba(60,5,20,.4));transform:rotate(var(--r,0deg));transition:transform .28s cubic-bezier(.2,.9,.3,1.3)}
+#packs li:nth-child(1){--r:-4deg}#packs li:nth-child(2){--r:2deg}#packs li:nth-child(3){--r:-1.5deg}#packs li:nth-child(4){--r:3deg}#packs li:nth-child(5){--r:-2.5deg}
+#packs li:hover img{transform:translateY(-18px) rotate(0)}
+#shots{background:#F9763A}#shots .tx{grid-template-columns:1.25fr 1fr;gap:24px 5vw;width:100%}#shots .tx>div{display:grid;gap:20px;justify-items:start}#shots h2{font-size:clamp(44px,6vw,100px)}
+#shots>img{object-position:100% 100%}
+#tea{display:grid;grid-template-columns:1.32fr 1fr;background:#EFC6A0;min-height:min(100svh,960px)}
+#tea>img{width:100%;height:100%;object-fit:cover;object-position:42% 60%}
+#tea .tx{align-content:center;padding:70px var(--pad)}
+#tea h2{font-size:clamp(42px,4.6vw,78px)}
+.ing{font:400 clamp(22px,1.9vw,30px)/1.2 "Unica One",sans-serif}
+.fine{font-size:15px;line-height:1.45}
+#juice{background:#4C9B61}
+#juice .tx{max-width:1180px;margin:0 auto;justify-items:center;text-align:center;padding:clamp(70px,9vh,120px) var(--pad) 10px}
+#juice .tx p{max-width:34em}
+#juice ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 34px;font:400 clamp(26px,2.6vw,42px)/1.1 "Unica One",sans-serif}
+#juice>img{width:100%;height:clamp(380px,56vw,900px);object-fit:cover;object-position:50% 100%;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}
+#journey{background:#F3B94A;align-items:center}
+#journey .tx{max-width:min(620px,37vw)}
+#journey>img{object-position:25% 50%}
+#journey h2{font-size:clamp(44px,5vw,88px)}
+#list{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:#fff}
+#list>img{width:100%;height:100%;min-height:600px;object-fit:cover;object-position:50% 50%}
+#list .tx{align-content:center;padding:80px var(--pad)}
+#list h2{font-size:clamp(44px,5vw,86px)}
+#list form{display:flex;flex-wrap:wrap;gap:10px;width:100%;max-width:560px}
+#list input{flex:1 1 240px;min-height:58px;padding:0 18px;border:2px solid #fff;background:transparent;color:#fff;border-radius:0}
+#list input::placeholder{color:#C9CED4}
+#list .btn{background:#FF7A1F;color:var(--ink)}#list .btn:hover{background:#fff}
+#list :focus-visible{outline-color:#FF7A1F}
+#list dl{margin:18px 0 0;display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
+#list dt{font:400 22px/1.3 "Unica One",sans-serif;color:#FF9A52}#list dd{margin:0}
+footer{padding:54px var(--pad) 60px;display:grid;grid-template-columns:auto 1fr;gap:30px 70px;align-items:start}
+footer img{width:190px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:18px}
+footer nav a{font:400 20px/1.6 "Unica One",sans-serif}
+/* dialogs */
+dialog{border:0;padding:0;color:var(--ink);background:#fff;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(11,17,24,.62)}
+#dbag{margin:0 0 0 auto;width:min(460px,100vw);height:calc(100dvh - var(--bar))}
+#dbag[open]{display:flex;flex-direction:column}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;font:400 34px/1 "Unica One",sans-serif}
+#lines{flex:1;overflow:auto;padding:0 24px}
+.ln{display:grid;grid-template-columns:62px 1fr auto;gap:16px;align-items:center;padding:16px 0;border-top:2px solid var(--ink)}
+.ln img{width:62px;height:84px;object-fit:contain}.ln img.ph{object-fit:cover}
+.ln b{display:block;font:400 23px/1.05 "Unica One",sans-serif}
+.qt{display:flex;align-items:center;gap:4px;margin-top:4px}
+.qt button{width:44px;height:44px;border:2px solid var(--ink);background:none;font-size:20px;cursor:pointer}.qt button:hover{background:var(--ink);color:#fff}.qt i{font-style:normal;min-width:32px;text-align:center}
+.ft{padding:20px 24px;border-top:2px solid var(--ink);display:grid;gap:12px}
+.ft div{display:flex;justify-content:space-between;font:400 30px/1 "Unica One",sans-serif}
+.ft .btn:hover,#dstory .btn:hover{background:#FF7A1F;color:var(--ink)}
+#dstory{margin:auto;width:min(760px,calc(100vw - 32px));max-height:calc(100dvh - var(--bar) - 40px);overflow:auto;padding:0 clamp(20px,4vw,48px) 44px}
+#dstory .dh{padding:24px 0;position:sticky;top:0;background:#fff}
+#dstory p+p{margin-top:16px}
+#dmenu{margin:0;width:100vw;height:calc(100dvh - var(--bar));background:#FF7A1F}
+#dmenu a{display:block;padding:12px 24px;font:400 46px/1.05 "Unica One",sans-serif;text-decoration:none}
+@media(max-width:1000px){.hd nav{display:none}#bmenu{display:block}}
+@media(max-width:760px){
+ .buy{max-width:none} body{font-size:17px}
+ .ship{font-size:14px}.ship i{display:none}
+ #top{--u:calc((100vw - 36px)/780);padding:62px 18px calc(var(--bar) + 18px);justify-content:flex-start;min-height:0}
+ .mark{width:100%;height:calc(810*var(--u));margin:0}
+ .m1{top:calc(196*var(--u))}
+ .m2{left:0;top:calc(500*var(--u))}
+ .jar{left:calc(212*var(--u));top:0;width:calc(270*var(--u))}
+ .buy{display:contents}
+ .fn{position:absolute;right:18px;top:78px;width:calc(37vw - 20px);min-height:0;font-size:clamp(23px,6.8vw,32px);z-index:3;text-wrap:initial}
+ .pr.main{position:absolute;right:18px;width:calc(37vw - 20px);top:calc(62px + 340*(100vw - 36px)/780);font-size:clamp(44px,13vw,60px);z-index:3}
+ .dots{margin-top:20px;gap:6px}.dots span{height:44px}
+ .opts{margin-top:14px;gap:8px 12px;flex-wrap:nowrap}.pick span{padding:0 10px;font-size:15px}.opts .pick{gap:6px;flex-wrap:nowrap}
+ .buy .btn{width:100%;margin-top:14px}
+ .full{min-height:0;padding:0 20px 56px;display:block}
+ .full>img{position:static;height:auto;margin:0 -20px 34px;width:calc(100% + 40px);max-width:none}
+ #shots>img{aspect-ratio:1/.82;object-position:86% 100%}
+ #journey>img{aspect-ratio:1/.8;object-position:88% 50%}
+ #journey .tx{max-width:none}#shots .tx{grid-template-columns:1fr}
+ #packs{padding:56px 20px 50px}#packs .tx{grid-template-columns:1fr}#packs h2{grid-row:auto}
+ #packs ul{grid-template-columns:repeat(5,58vw);gap:18px;overflow-x:auto;margin:20px -20px 0;padding:22px 24px 30px;scroll-snap-type:x mandatory}#packs li{scroll-snap-align:center}
+ #tea,#list{grid-template-columns:1fr;min-height:0}
+ #tea>img{aspect-ratio:1/.95}#tea .tx{padding:44px 20px 60px}
+ #juice>img{height:auto;aspect-ratio:1/.9}
+ #list>img{min-height:0;aspect-ratio:1/.8}#list .tx{padding:52px 20px 64px}
+ #list dl{grid-template-columns:1fr;gap:2px}#list dd{margin-bottom:12px}
+ footer{grid-template-columns:1fr;padding:44px 20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ship" id="ship">Fresh orders ship Mondays and Tuesdays</div>
+<header><div class="hd" id="hd"><a class="lg" href="#top" aria-label="momntm. back to top"><img src="images/logo.webp" alt="momntm." width="900" height="253"></a>
+<nav aria-label="Shop"><a href="#top">Sea moss</a><a href="#packs">Servings</a><a href="#shots">Immunity shots</a><a href="#tea">Soursop tea</a><a href="#juice">Juice and cleanses</a><a href="#journey">Our journey</a></nav>
+<button class="hb" id="bmenu" aria-haspopup="dialog">Menu</button><button class="hb" id="bbag" aria-haspopup="dialog">Bag<b id="cnt">0</b></button></div></header>
+<main>
+<section id="top" aria-label="Sea moss"><div id="wash"></div>
+<h1 class="vh">momntm. Naturally crafted sea moss in six flavors</h1>
+<div class="mark"><svg class="m1" viewBox="52 82 230 290" aria-hidden="true"><path d="M52 124h56v28c6-20 22-31 44-31c22 0 34 9 41 26c9-16 23-26 45-26c30 0 44 21 44 59v189h-59v-186c0-12-4-18-13-18c-10 0-15 7-15 21v183h-58v-186c0-12-4-18-13-18c-10 0-15 7-15 21v183h-57z"/></svg><svg class="m2" viewBox="464 82 780 290" aria-hidden="true"><path d="M464 124h56v28c6-20 22-31 44-31c22 0 34 9 41 26c9-16 23-26 45-26c30 0 44 21 44 59v189h-59v-186c0-12-4-18-13-18c-10 0-15 7-15 21v183h-58v-186c0-12-4-18-13-18c-10 0-15 7-15 21v183h-57z"/><path d="M698 124h56v28c6-20 22-31 44-31c30 0 43 21 43 59v189h-57v-186c0-12-4-18-13-18c-10 0-15 7-15 21v183h-58z"/><path d="M857 82H913V134H930V178H913V315C913 323 917 327 925 327H930V369C918 372 905 372 893 372C868 372 857 358 857 332V178H841V134H857Z"/><path d="M930 124h56v28c6-20 22-31 44-31c22 0 34 9 41 26c9-16 23-26 45-26c30 0 44 21 44 59v189h-59v-186c0-12-4-18-13-18c-10 0-15 7-15 21v183h-58v-186c0-12-4-18-13-18c-10 0-15 7-15 21v183h-57z"/><path d="M1170 331a36 36 0 1 0 72 0a36 36 0 1 0-72 0z"/></svg><div class="jar" id="jar"><img src="images/jar-strawberry.webp" alt="Jar of momntm. Strawberry Lime sea moss" width="476" height="850"></div></div>
+<form class="buy" id="mf"><div class="fn" id="fn" aria-live="polite">Strawberry Lime</div><div class="pr main" id="mp">$35</div>
+<fieldset class="dots" id="dots"><legend class="vh">Flavor</legend></fieldset>
+<div class="opts"><fieldset class="pick" id="msize"><legend class="vh">Size</legend></fieldset><fieldset class="pick" id="msweet"><legend class="vh">Sweetener</legend></fieldset></div>
+<button class="btn">Add to bag</button></form>
+</section>
+<section id="packs" class="band"><div class="tx"><h2>Sea moss you can tear open and go</h2><p>One serving per pack, in five flavors. Gym bag, desk drawer, glove box.</p><a class="btn" href="#list" data-note="Sea moss servings">Tell me when they drop</a></div>
+<ul><li><img src="images/pack-strawberry.webp" alt="momntm. Strawberry Lime sea moss single serving pack" width="640" height="1266" loading="lazy"></li><li><img src="images/pack-mango.webp" alt="momntm. Pineapple Mango sea moss single serving pack" width="640" height="1266" loading="lazy"></li><li><img src="images/pack-elderberry.webp" alt="momntm. Elderberry Ginger sea moss single serving pack" width="640" height="1266" loading="lazy"></li><li><img src="images/pack-soursop.webp" alt="momntm. Soursop sea moss single serving pack" width="640" height="1266" loading="lazy"></li><li><img src="images/pack-vitamin.webp" alt="momntm. Vitamin Supplements sea moss single serving pack" width="640" height="1266" loading="lazy"></li></ul></section>
+<section id="shots" class="band full"><img src="images/shots.jpg" alt="Seven momntm. ginger turmeric shots in a row with ginger, turmeric, lemon, pineapple and black pepper" width="2000" height="1125">
+<div class="tx"><h2>Seven shots. One for every morning.</h2><div><p>Ginger, turmeric, lemon, pineapple and black pepper. Fresh and ready to drink, one at a time or by the week.</p>
+<form class="row" data-buy="shots"><fieldset class="pick"><legend class="vh">Pack</legend></fieldset><div class="pr"></div><button class="btn">Add to bag</button></form></div></div></section>
+<section id="tea" class="band"><img src="images/tea.jpg" alt="Soursop leaf tea in 12 and 64 ounce bottles with soursop, cinnamon, cloves, ginger and citrus" width="1536" height="1024" loading="lazy">
+<div class="tx"><h2>Soursop leaf tea, sweetened with honey</h2><p>Earthy and aromatic. Drink it chilled, or warm it gently.</p>
+<p class="ing">Soursop leaf, mullein, sarsaparilla root, red raspberry leaf, Ceylon cinnamon, cloves, lemon, honey</p>
+<form class="row" data-buy="tea"><fieldset class="pick"><legend class="vh">Size</legend></fieldset><div class="pr"></div><button class="btn">Add to bag</button></form>
+<p class="fine">Keep refrigerated and shake well. Talk to your healthcare provider first if you are pregnant, breastfeeding, taking medication or managing a medical condition.</p></div></section>
+<section id="juice" class="band"><div class="tx"><h2>Pressed when you order it</h2><p>Whole fruits and vegetables, made to order. Get it once, or put it on subscription and stop thinking about it.</p>
+<ul aria-label="Cleanses"><li>Green cleanse</li><li>Celery cleanse</li><li>Parasite cleanse</li><li>Watermelon cleanse, in season</li></ul>
+<a class="btn" href="#list" data-note="Juice and cleanses">Tell me when they’re in</a></div>
+<img src="images/juice.jpg" alt="Green, celery and watermelon juice in momntm. bottles" width="2000" height="1125" loading="lazy"></section>
+<section id="journey" class="band full"><img src="images/roots.jpg" alt="A seedling lifted from the soil with its roots showing" width="2000" height="1125" loading="lazy">
+<div class="tx"><h2>Sometimes you have to reroot</h2><p>I finished college at 24, moved back home and felt like I’d lost my direction. So I started a podcast called Keep the Momentum and asked people what lit their fire.</p><p>The answer was at home the whole time. My grandma Grace had always pushed us to eat with intention and keep moving. In April 2020 that became KTM.</p>
+<button class="btn" id="bstory" aria-haspopup="dialog">Read the whole journey</button></div></section>
+<section id="list" class="band"><img src="images/papaya.jpg" alt="Papaya, strawberries, kiwi and lemon on yellow" width="1264" height="868" loading="lazy">
+<div class="tx"><h2>Integrity kept. Momentum gained.</h2><p id="ln">New flavors, seasonal cleanses and restocks, straight to your inbox.</p>
+<form id="nf"><label class="vh" for="em">Email address</label><input id="em" type="email" required placeholder="you@email.com" autocomplete="email"><button class="btn">Sign me up</button></form><p id="no" role="status"></p>
+<dl><dt>Ship days</dt><dd>Perishables leave Mondays and Tuesdays, so nothing sits over a weekend.</dd><dt>Where</dt><dd>Shipping rates cover the United States.</dd></dl></div></section>
+</main>
+<footer><img src="images/logo.webp" alt="momntm." width="900" height="253"><div><nav aria-label="Footer"><a href="#top">Sea moss</a><a href="#packs">Servings</a><a href="#shots">Immunity shots</a><a href="#tea">Soursop tea</a><a href="#juice">Juice and cleanses</a><a href="#journey">Our journey</a></nav><p class="fine">These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure or prevent any disease.</p><p class="fine">© 2026 keepthemomentum</p></div></footer>
+<dialog id="dbag" aria-label="Your bag"><div class="dh">Your bag<button class="hb" data-x>Close</button></div><div id="lines"></div><div class="ft" id="ft"><div><span>Subtotal</span><span id="sub"></span></div><a class="btn" id="chk" target="_blank" rel="noopener">Check out</a><p class="fine">Opens secure checkout on keepthemomentum.org. Shipping is added there.</p></div></dialog>
+<dialog id="dmenu" aria-label="Menu"><div class="dh">Menu<button class="hb" data-x>Close</button></div><a href="#top">Sea moss</a><a href="#packs">Servings</a><a href="#shots">Immunity shots</a><a href="#tea">Soursop tea</a><a href="#juice">Juice and cleanses</a><a href="#journey">Our journey</a></dialog>
+<dialog id="dstory" aria-label="Our journey"><div class="dh">Rerooting<button class="hb" data-x>Close</button></div>
+<p>Before KTM, I didn’t understand my purpose. I finished my bachelor’s degree in communication at 24 and moved back in with my parents. I was grateful for the support, but it felt like everything I’d done was for nothing.</p>
+<p>So I dug deeper. I started a podcast called Keep the Momentum to learn how people found the fuel for their fire. Every guest came back to the same things: mental and physical health, spirit and love.</p>
+<p>That year showed me why I’d come home. I was there to dig up my roots. My grandma Grace had always advocated for conscious choices about food and staying active, and that passion had been growing in me the whole time.</p>
+<p>In 2018 my family and I went raw vegan together for 10 days. It changed how I felt and what I wanted out of life. Friends started asking about the smoothies and meals I was posting, and the idea of a business took hold.</p>
+<p>In April 2020 I grew KTM into a place for other people to make their own changes, with smoothies, teas, immunity boosters and more on the way.</p>
+<p>We’re a lot like plants. Sometimes one can’t thrive where it was put, so you lift it by the roots and give it better soil. Some seasons are better than others. Stay present, stay intentional and keep the momentum.</p></dialog>
+<!-- Standard proposal banner. Paste before </body>. Replace momntm, #FF7A1F (hex), 255,122,31 (r,g,b), and the button href. -->
+<div id="sb-bar" style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#0A0B0F;color:#fff;border-top:5px solid #FF7A1F;box-shadow:0 -10px 40px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 32px;padding:18px 24px;font-family:Montserrat,system-ui,sans-serif;text-align:center">
+<div style="display:flex;flex-direction:column;gap:2px;text-align:left">
+<span style="font:700 12px Montserrat,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9CDD6">Built for momntm by <span style="color:#FF7A1F">Sensei Brands</span></span>
+<span id="sb-line" style="font:700 26px Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1.1;text-wrap:balance">Your site's <span style="color:#FF7A1F">already built.</span> Say the word and <span style="color:#FF7A1F">it's yours.</span></span>
+</div>
+<a id="sb-btn" href="mailto:bj@thankyousensei.com?subject=momntm%20website%20-%20Make%20it%20mine" style="display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;background:#FF7A1F;color:#0A0B0F;font:700 17px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-decoration:none;white-space:nowrap">Make It Mine</a>
+</div>
+<style>
+#sb-bar{animation:sbUp .7s cubic-bezier(.2,.9,.3,1.2) .8s both}
+#sb-btn{transition:background .2s,color .2s,transform .2s;animation:sbPulse 2.4s ease-out 2s infinite}
+#sb-btn:hover{background:#fff!important;color:#0A0B0F!important;transform:translateY(-2px) scale(1.04);animation:none}
+@keyframes sbUp{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes sbPulse{0%{box-shadow:0 0 0 0 rgba(255,122,31,.75)}70%{box-shadow:0 0 0 18px rgba(255,122,31,0)}100%{box-shadow:0 0 0 0 rgba(255,122,31,0)}}
+@media(prefers-reduced-motion:reduce){#sb-bar,#sb-btn{animation:none}}
+</style>
+<style>body{padding-bottom:100px}@media(max-width:900px){body{padding-bottom:190px}#sb-bar>div{text-align:center!important}#sb-line{font-size:20px!important}}</style>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
