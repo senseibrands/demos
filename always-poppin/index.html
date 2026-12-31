@@ -443,6 +443,15 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 .ghero.g2 h2{white-space:nowrap;font-size:min(46px,calc((100vw - 64px)/14.6))!important}
 .ghero.g2 .hero-in{gap:12px!important}
 .ghero.g2 .hero-in>p{margin-bottom:6px}
+
+#top .panels.solo{grid-template-columns:1fr!important}
+#top .panels.solo div{display:block!important;animation:none;background-image:url(https://d8j0ntlcm91z4.cloudfront.net/user_2zCZgVymvJEDWQKnrJy5P0V4KNp/hf_20261231_172141_061188c0-03b0-41f1-a2a5-8961ecb4d418.png),url(images/hero-wide.jpg);background-size:cover;background-position:72% 30%}
+#top .scrim{background:linear-gradient(90deg,rgba(26,5,18,.72) 0%,rgba(26,5,18,.5) 45%,rgba(26,5,18,.12) 75%,rgba(26,5,18,.25) 100%),linear-gradient(180deg,rgba(26,5,18,.45) 0%,rgba(26,5,18,0) 22%,rgba(26,5,18,0) 60%,rgba(26,5,18,.75) 100%)!important}
+@media(max-width:640px){#top .panels.solo div{background-image:url(https://d8j0ntlcm91z4.cloudfront.net/user_2zCZgVymvJEDWQKnrJy5P0V4KNp/hf_20261231_172142_9ff81751-9711-444b-95b0-c72a030fa80a.png),url(images/hero-tall.jpg);background-size:auto 150%;background-position:77% 78%}
+#top .scrim{background:linear-gradient(180deg,rgba(26,5,18,.35) 0%,rgba(26,5,18,0) 11%,rgba(26,5,18,0) 21%,rgba(26,5,18,.62) 30%,rgba(26,5,18,.9) 44%,rgba(26,5,18,.97) 100%)!important}}
+@media(min-width:1000px) and (max-width:1300px){#top .panels.solo div{background-position:88% 30%}}
+
+@media(min-width:1000px){#top{justify-content:flex-start!important}#top .hero-in{align-items:flex-start!important;text-align:left!important;margin:0 0 0 max(40px,6vw)!important;max-width:min(600px,44vw)!important;padding-left:0!important;padding-right:0!important}#top h1{font-size:min(46px,calc(44vw/11.8))!important}#top .hero-in>p{text-align:left}#top .hero-in>*{align-self:flex-start!important;text-align:left!important;justify-content:flex-start!important}}
 </style>
 </head>
 <body>
@@ -458,12 +467,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 <div id="mob"><a href="#events">Events</a><a href="#book">Book a Section</a><a href="#gallery">Gallery</a><a href="#team">Team Poppin</a><a href="#merch">Merch</a><a href="#pod">Podcast</a><a href="#social">Social</a><a href="about.html">About</a><a href="#join" style="color:var(--pink)">Get on the list</a></div>
 
 <section id="top">
-  <div class="panels">
-    <div style="background-image:url(images/neon-club.jpg)"></div>
-    <div style="background-image:url(images/pink-booth.jpg);background-position:50% 12%"></div>
-    <div style="background-image:url(images/color-wall.jpg);background-position:50% 18%"></div>
-    <div style="background-image:url(images/mosaic.jpg);background-position:50% 10%"></div>
-  </div>
+  <div class="panels solo"><div></div></div>
   <div class="scrim"></div>
   <div class="hero-in">
     <span class="eyebrow">Kansas City nightlife, hosted by Americus</span>
@@ -484,7 +488,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
 
 <section id="perks" class="b-hot">
   <div class="wrap pgrid">
-    <button class="vid pvid rv" type="button" data-poster="images/neon-club.jpg" data-video="" aria-label="Play the promo video"><img src="images/neon-club.jpg" alt="" loading="lazy"><i class="pl"></i><span class="cap"><small>Promo video</small><b>See what the list gets you</b></span></button>
+    <button class="vid pvid rv" type="button" data-poster="images/hero-full.jpg" data-video="" aria-label="Play the promo video"><img src="https://d8j0ntlcm91z4.cloudfront.net/user_2zCZgVymvJEDWQKnrJy5P0V4KNp/hf_20261231_172144_e6da0ea1-0121-45ff-9703-7ea9289bd8ad.png" onerror="this.onerror=null;this.src='images/hero-full.jpg'" alt="" loading="lazy"><i class="pl"></i><span class="cap"><small>Promo video</small><b>See what the list gets you</b></span></button>
     <div class="rv">
       <div class="sec-head" style="margin-bottom:30px">
         <span class="eyebrow">Why get on the list</span>
@@ -597,7 +601,7 @@ section{border-top:1px solid rgba(255,46,147,.35)}
     </div>
     <div class="tgrid rv">
       <div class="tphoto">
-        <img src="images/patio-besos.jpg" alt="Americus out in Kansas City" loading="lazy">
+        <img src="https://d8j0ntlcm91z4.cloudfront.net/user_2zCZgVymvJEDWQKnrJy5P0V4KNp/hf_20261231_172140_641eb15a-e3f7-44aa-985c-8217fe141b46.png" onerror="this.onerror=null;this.src='images/hero-mic.jpg'" alt="Americus on the mic at One Life Tuesday" loading="lazy">
         <ul>
           <li>Skip the line and walk in with the team</li>
           <li>First call on free sections for your people</li>
