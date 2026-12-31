@@ -5,14 +5,15 @@
   const px=(sel,prop)=>{const e=document.querySelector(sel);return e?Math.round(parseFloat(getComputedStyle(e)[prop])*10)/10:0};
   // each control: key, label, min, max, step, how to read the current value, the CSS it writes
   const C=[
-    {k:'sign',l:()=>'Hero logo width',min:180,max:1000,step:5,get:()=>px('.sign','width'),css:v=>`.sign{width:${v}px!important}`},
-    {k:'heroH1',l:()=>'Hero headline size',min:22,max:110,step:1,get:()=>px('#top h1','fontSize'),css:v=>`#top h1{font-size:${v}px!important}`},
+    {k:'sign',l:()=>'Hero logo width',min:160,max:900,step:5,get:()=>px('.sign','width'),css:v=>`.sign{width:${v}px!important}`},
+    {k:'heroH1',l:()=>'Hero headline size',min:20,max:100,step:1,get:()=>px('#top h1','fontSize'),css:v=>`#top h1{font-size:${v}px!important}`},
     {k:'heroSub',l:()=>'Hero supporting line size',min:13,max:32,step:.5,get:()=>px('#top p','fontSize'),css:v=>`#top p{font-size:${v}px!important}`},
-    {k:'wheel',l:()=>'Prize wheel size',min:240,max:680,step:5,get:()=>px('.wheelbox','width'),css:v=>`.wheelbox{width:${v}px!important}`},
+    {k:'case',l:()=>'Collection photo height',min:260,max:900,step:10,get:()=>px('.case li','height'),css:v=>`.case li{height:${v}px!important}`},
+    {k:'card',l:()=>'Rewards card width',min:260,max:640,step:5,get:()=>px('.card','width'),css:v=>`.card{width:${v}px!important}`},
     {k:'secH2',l:()=>'Section headline size',min:26,max:100,step:1,get:()=>px('#shop h2','fontSize'),css:v=>`section h2{font-size:${v}px!important}`},
-    {k:'gap',l:()=>'Space above and below sections',min:20,max:180,step:2,get:()=>px('#shop','paddingTop'),css:v=>`#club,#perks,#shop,#stores,#say{padding-top:${v}px!important;padding-bottom:${v}px!important}`}
+    {k:'gap',l:()=>'Space above and below sections',min:20,max:220,step:2,get:()=>px('#stores','paddingTop'),css:v=>`#stores,#club,#say{padding-top:${v}px!important;padding-bottom:${v}px!important}`}
   ];
-  const KEY='hub-tune-v1'; let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  const KEY='hub-tune-v2'; let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
   const base={phone:{},desktop:{}}, val={phone:Object.assign({},saved.phone),desktop:Object.assign({},saved.desktop)}, edits=saved.edits||{};
   const st=document.createElement('style'); document.head.appendChild(st);
   const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({phone:val.phone,desktop:val.desktop,edits}))}catch(e){}};
@@ -20,18 +21,18 @@
 
   const ui=document.createElement('div'); ui.id='tune';
   ui.innerHTML=`<style>
-#tune{position:fixed;z-index:10050;left:10px;top:96px;width:292px;max-height:calc(100vh - 230px);display:flex;flex-direction:column;background:rgba(12,12,12,.94);backdrop-filter:blur(10px);border:1.5px solid #C4F026;border-radius:16px;color:#fff;font:500 12px Figtree,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#tune{position:fixed;z-index:10050;left:10px;top:96px;width:292px;max-height:calc(100vh - 230px);display:flex;flex-direction:column;background:rgba(12,12,12,.94);backdrop-filter:blur(10px);border:1.5px solid #9AD4BD;border-radius:16px;color:#fff;font:500 12px Host Grotesk,system-ui,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 #tune.min{width:auto;max-height:none}#tune.min .tb,#tune.min .tf{display:none}
 #tune .th{display:flex;align-items:center;gap:8px;padding:10px 12px;cursor:pointer;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
-#tune .th i{font-style:normal;color:#C4F026}#tune .th span{margin-left:auto;color:#ddd;font-weight:500;letter-spacing:.06em;text-transform:none}
+#tune .th i{font-style:normal;color:#9AD4BD}#tune .th span{margin-left:auto;color:#ddd;font-weight:500;letter-spacing:.06em;text-transform:none}
 #tune .tb{overflow-y:auto;padding:2px 12px 8px;display:grid;gap:9px}
-#tune label{display:grid;gap:3px}#tune label div{display:flex;justify-content:space-between;gap:8px}#tune label b{color:#C4F026;font-weight:600}
-#tune input[type=range]{width:100%;accent-color:#C4F026;margin:0}
+#tune label{display:grid;gap:3px}#tune label div{display:flex;justify-content:space-between;gap:8px}#tune label b{color:#9AD4BD;font-weight:600}
+#tune input[type=range]{width:100%;accent-color:#9AD4BD;margin:0}
 #tune .tf{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 12px 12px;border-top:1px solid rgba(255,255,255,.12)}
-#tune button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:9px 6px;border-radius:9px;font:700 11px Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.1)}
-#tune button.go{background:#C4F026;color:#0b0b0b;grid-column:1/-1}#tune button.on{background:#fff;color:#0b0b0b}
+#tune button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;padding:9px 6px;border-radius:9px;font:700 11px Host Grotesk,sans-serif;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.1)}
+#tune button.go{background:#9AD4BD;color:#0b0b0b;grid-column:1/-1}#tune button.on{background:#fff;color:#0b0b0b}
 #tune .msg{grid-column:1/-1;color:#ddd;font-size:11px;line-height:1.4;min-height:15px}
-body.tune-edit [data-te]{outline:1px dashed rgba(196,240,38,.7);outline-offset:3px;cursor:text}
+body.tune-edit [data-te]{outline:1px dashed rgba(154,212,189,.7);outline-offset:3px;cursor:text}
 @media(max-width:640px){#tune{left:6px;right:6px;top:auto;bottom:calc(var(--bar,190px) + 6px);width:auto;max-height:44vh}#tune.min{right:auto}}
 </style>
 <div class="th"><i>✦</i>Tune<span id="tmode"></span></div><div class="tb" id="tbody"></div>

@@ -14,13 +14,6 @@ window.HUB = {
     { id:"nkc",        n:6, name:"North Kansas City", addr:"2419 Burlington St",    city:"North Kansas City, MO 64116", phone:"816-420-0404", mainLine:true, open:10, close:20, isNew:true }
   ],
 
-  // Prize wheel. Draft offers. Keep vape and tobacco products off the wheel.
-  prizes: [
-    { short:"10% off\nglass",      full:"10% off any glass piece" },
-    { short:"Free\nair freshener", full:"a free Hub air freshener with any purchase" },
-    { short:"15% off\nHub merch",  full:"15% off Hub merch" },
-    { short:"$5 off\n$40 glass",   full:"$5 off a glass piece of $40 or more" },
-    { short:"10% off\nhookahs",    full:"10% off any hookah" },
-    { short:"20% off\ntrays",      full:"20% off any rolling tray" }
-  ]
+  // Hub Rewards welcome offer. Draft. Keep vape and tobacco products out of it.
+  welcome: "10% off any glass piece"
 };
