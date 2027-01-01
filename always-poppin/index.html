@@ -775,7 +775,11 @@ pick.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{showEv(i,true);b.s
 showEv(0);
 document.getElementById('ev-play').onclick=()=>{const e=EV[+feat.dataset.i||0],lbx=document.getElementById('lb');lbx.innerHTML=e.video?'<video src="'+e.video+'" controls autoplay playsinline style="max-height:100%;max-width:100%;border-radius:14px"></video>':'<img alt="" src="images/'+e.img+'.jpg">';lbx.style.display='flex'};
 const pop=document.getElementById('pop'),popin=document.getElementById('popin');
-const POP={tickets:()=>'<span class="eyebrow">Tickets · '+EV[+feat.dataset.i||0].name+'</span><h3>Code: <span class="chrome">POPPIN</span></h3><p>Use this code when you get your tickets.</p><button class="btn" type="button" id="copycode">Copy code</button>',
+/* Plots ticket links. PLOTS = her main Plots page (used when an event has no link of its own).
+   Per event: add tix:'https://...' to that event in the EV list above. Use the Plots tracking link
+   named "website" so Plots counts the clicks and sales that came from this site. */
+const PLOTS='';
+const POP={tickets:()=>{const ev=EV[+feat.dataset.i||0],u=ev.tix||PLOTS;return '<span class="eyebrow">Tickets · '+ev.name+'</span><h3>Code: <span class="chrome">POPPIN</span></h3><p>Use this code when you get your tickets.</p>'+(u?'<a class="btn" href="'+u+'" target="_blank" rel="noopener" id="plotsgo">Get tickets on Plots</a><button class="btn ghost" type="button" id="copycode" style="margin-top:10px">Copy code</button>':'<button class="btn" type="button" id="copycode">Copy code</button>')},
  reserve:()=>'<span class="eyebrow">Free section · '+EV[+feat.dataset.i||0].name+'</span><h3>Reserve <span class="chrome">your section.</span></h3><p>At least 3 women per group. Americus will text you to confirm.</p><form class="grid2" id="resform"><label class="f">Full name<input type="text" required></label><label class="f">Mobile number<input type="tel" required autocomplete="tel"></label><label class="f full">Group size<select><option>3 to 5</option><option>6 to 10</option><option>11 or more</option></select></label><button class="btn full" type="submit" style="grid-column:1/-1">Reserve my section</button></form>'};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pop]');if(b){popin.innerHTML=POP[b.dataset.pop]();pop.style.display='flex';return}
  if(e.target.id==='copycode'){navigator.clipboard&&navigator.clipboard.writeText('POPPIN');e.target.textContent='Copied'}
